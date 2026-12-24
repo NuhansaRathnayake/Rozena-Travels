@@ -3,76 +3,134 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { EXPERIENCES, PACKAGES, DESTINATIONS, PHOTOS, img } from "@/lib/data";
-import { CountUp, Photo, Reveal, SectionLabel, SplitWords } from "./ui";
+import { CountUp, Magnetic, Photo } from "./ui";
+
+const fadeRight =
+  "linear-gradient(to right, #000 55%, transparent 100%), linear-gradient(to bottom, #000 70%, transparent 100%)";
 
 export default function About() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y1 = useTransform(scrollYProgress, [0, 1], [90, -90]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [-40, 120]);
-  const rot = useTransform(scrollYProgress, [0, 1], [-4, 4]);
+  const rockY = useTransform(scrollYProgress, [0, 1], [70, -70]);
+  const rockScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1, 1.08]);
+  const mistX = useTransform(scrollYProgress, [0, 1], [-60, 60]);
 
   const stats = [
     { n: PACKAGES.length, label: "Signature tours" },
     { n: DESTINATIONS.length, label: "Core destinations" },
-    { n: EXPERIENCES.length, label: "Experiences on offer" },
+    { n: EXPERIENCES.length, label: "Experiences" },
   ];
 
   return (
-    <section id="about" ref={ref} className="relative overflow-hidden bg-sand py-28 text-navy-900 md:py-40">
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 md:px-8 lg:grid-cols-2">
-        <div>
-          <SectionLabel>About Rozena</SectionLabel>
-          <h2 className="font-display text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
-            <SplitWords text="Travel is a journey that goes beyond visiting places." italic={["journey"]} />
-          </h2>
-          <Reveal delay={0.1}>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-navy-900/75">
-              We connect travelers with the real character of the island. Local guides and storytellers mix
-              adventure with authentic experiences, from tailor-made itineraries to relaxed family day tours.
-              Airport pickup and drop-off are arranged on request.
-            </p>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-ocean">
-              Based in Kandy, in the heart of Sri Lanka
-            </p>
-          </Reveal>
+    <section
+      id="about"
+      ref={ref}
+      className="relative overflow-hidden bg-gradient-to-b from-[#e9f1f1] via-[#f4f1e8] to-sand py-20 text-navy-900 md:py-0"
+    >
+      {/* misty hill-country backdrop */}
+      <motion.div style={{ x: mistX }} className="pointer-events-none absolute -inset-x-24 inset-y-0 opacity-40">
+        <Photo
+          src={img(PHOTOS.highlands, 1800)}
+          alt=""
+          className="h-full w-full bg-none [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]"
+        />
+      </motion.div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/70 via-white/10 to-white/50" />
 
-          <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-navy-900/15 pt-8">
-            {stats.map((s) => (
-              <div key={s.label}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-5xl font-semibold text-navy-900 md:text-6xl">
-                  <CountUp to={s.n} />
-                </dd>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-navy-900/60">{s.label}</p>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="relative mx-auto h-[520px] w-full max-w-lg md:h-[640px]">
-          <motion.div style={{ y: y1, rotate: rot }} className="absolute left-0 top-0 h-[78%] w-[68%] overflow-hidden rounded-[2rem] shadow-2xl shadow-navy-900/30">
-            <Photo src={img(PHOTOS.templeTooth, 900)} alt="Temple of the Tooth, Kandy" className="h-full w-full" />
-          </motion.div>
-          <motion.div style={{ y: y2 }} className="absolute bottom-0 right-0 h-[58%] w-[56%] overflow-hidden rounded-[2rem] border-8 border-sand shadow-2xl shadow-navy-900/30">
-            <Photo src={img(PHOTOS.stilt, 800)} alt="Stilt fishermen on the south coast" className="h-full w-full" />
-          </motion.div>
+      <div className="relative mx-auto grid min-h-[760px] max-w-[88rem] items-center lg:grid-cols-[1fr_1.05fr]">
+        {/* Sigiriya, fading into the mist */}
+        <div className="relative h-[380px] md:h-[520px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-[58%]">
           <motion.div
-            initial={{ scale: 0, rotate: -40 }}
-            whileInView={{ scale: 1, rotate: -12 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 160, damping: 12, delay: 0.4 }}
-            className="absolute right-2 top-6 grid h-28 w-28 place-items-center rounded-full bg-sun text-center text-xs font-extrabold uppercase leading-tight tracking-wider text-navy-950 shadow-xl"
+            style={{ y: rockY, scale: rockScale, maskImage: fadeRight, WebkitMaskImage: fadeRight, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
+            className="absolute inset-0 origin-bottom"
           >
-            Local
-            <br />
-            guides &amp;
-            <br />
-            storytellers
+            <Photo src={img(PHOTOS.sigiriya, 1600)} alt="Sigiriya rock fortress rising above the jungle" className="h-full w-full bg-none" />
           </motion.div>
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.6, duration: 0.7 }}
+            className="absolute bottom-10 left-6 rounded-full border border-white/60 bg-white/40 px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.25em] text-navy-900 backdrop-blur-md md:left-12 lg:bottom-16"
+          >
+            Sigiriya · Sri Lanka
+          </motion.span>
         </div>
+
+        {/* glass card */}
+        <motion.div
+          initial={{ opacity: 0, x: 90 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 -mt-24 px-5 md:px-8 lg:col-start-2 lg:mt-0 lg:py-24"
+        >
+          <div className="rounded-[2.5rem] border border-white/80 bg-white/45 p-8 shadow-[0_30px_80px_-20px_rgba(10,35,82,0.35)] backdrop-blur-2xl md:p-12">
+            <div className="flex items-end justify-between gap-6">
+              <h2 className="font-display text-5xl font-medium leading-none tracking-tight md:text-6xl">About Us</h2>
+              <svg viewBox="0 0 260 60" className="mb-2 hidden h-12 flex-1 sm:block" aria-hidden>
+                <defs>
+                  <linearGradient id="about-trail" x1="0" x2="1">
+                    <stop offset="0" stopColor="#0a2352" stopOpacity="0.1" />
+                    <stop offset="0.6" stopColor="#139c9c" />
+                    <stop offset="1" stopColor="#f7941d" />
+                  </linearGradient>
+                </defs>
+                <motion.path
+                  d="M2 50 C 70 50, 110 50, 160 38 S 220 14, 238 14"
+                  fill="none"
+                  stroke="url(#about-trail)"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.6, delay: 0.5, ease: "easeInOut" }}
+                />
+                <motion.g
+                  initial={{ opacity: 0, x: -30, y: 20 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 1.7, type: "spring", stiffness: 140, damping: 12 }}
+                >
+                  <path d="M258 8 232 20l10 3 3 10 13-25Z" fill="#f7941d" />
+                </motion.g>
+              </svg>
+            </div>
+
+            <p className="mt-8 text-[1.05rem] leading-[1.85] text-navy-900/80 md:text-lg">
+              At Rozena Travels, we see travel as a journey that goes beyond visiting places. It is about connecting
+              with the real character of Sri Lanka. Our local guides and storytellers mix adventure with authentic
+              experiences, from tailor-made itineraries to relaxed family day tours, so every trip becomes a
+              meaningful encounter.
+            </p>
+
+            <dl className="mt-9 grid grid-cols-3 gap-4 border-y border-navy-900/10 py-6">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="font-display text-4xl font-medium md:text-5xl">
+                    <CountUp to={s.n} />
+                  </dd>
+                  <p className="mt-1 text-[0.7rem] font-semibold uppercase tracking-wider text-navy-900/55">{s.label}</p>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-9 flex flex-wrap items-center gap-6">
+              <Magnetic>
+                <a
+                  href="#tours"
+                  className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-ocean via-navy-800 to-navy-950 px-9 py-4 text-sm font-bold uppercase tracking-widest text-white shadow-xl shadow-navy-900/30 transition-shadow hover:shadow-2xl"
+                >
+                  See our tours
+                  <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+                </a>
+              </Magnetic>
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-ocean">Based in Kandy</p>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
