@@ -31,12 +31,16 @@ export default function About() {
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/70 via-white/10 to-white/50" />
 
+      {/* soft hand-off from the hero above and into the tours section below */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-56 bg-gradient-to-b from-navy-950 via-navy-950/55 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-48 bg-gradient-to-b from-transparent to-navy-950" />
+
       <div className="mx-auto grid min-h-[760px] max-w-[88rem] items-center lg:grid-cols-[1fr_1.05fr]">
         {/* Temple of the Tooth, fading into the mist */}
         <div className="relative h-[380px] md:h-[520px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-[58%]">
           <motion.div
             style={{ y: rockY, scale: rockScale, maskImage: fadeRight, WebkitMaskImage: fadeRight, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
-            className="absolute inset-0 origin-bottom"
+            className="absolute inset-x-0 -inset-y-24 origin-bottom"
           >
             <Photo src="/kandy-temple.jpg" alt="Temple of the Tooth in Kandy at dusk, with misty hills behind" className="h-full w-full bg-none" />
           </motion.div>

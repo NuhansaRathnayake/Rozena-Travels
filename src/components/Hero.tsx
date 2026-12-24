@@ -115,7 +115,7 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      <div className="absolute bottom-6 left-5 right-5 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.25em] text-white/60 md:left-8 md:right-8">
+      <motion.div style={{ opacity: fade }} className="absolute bottom-6 left-5 right-5 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.25em] text-white/60 md:left-8 md:right-8">
         <AnimatePresence mode="wait">
           <motion.span key={mood.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             ● {mood.caption}
@@ -127,7 +127,7 @@ export default function Hero() {
             <span className="absolute inset-0 bg-sun" style={{ animation: "scrollcue 1.8s ease-in-out infinite" }} />
           </span>
         </span>
-      </div>
+      </motion.div>
     </section>
   );
 }
