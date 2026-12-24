@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { PHOTOS, img } from "@/lib/data";
 import { Magnetic, Photo } from "./ui";
-import AboutEmblem from "./AboutEmblem";
 
 const fadeRight =
   "linear-gradient(to right, #000 55%, transparent 100%), linear-gradient(to bottom, #000 70%, transparent 100%)";
@@ -61,10 +60,7 @@ export default function About() {
           className="relative z-10 -mt-24 px-5 md:px-8 lg:col-start-2 lg:mt-0 lg:py-24"
         >
           <div className="rounded-[2.5rem] border border-white/80 bg-white/45 p-8 shadow-[0_30px_80px_-20px_rgba(10,35,82,0.35)] backdrop-blur-2xl md:p-12">
-            <div className="flex items-end justify-between gap-6">
-              <h2 className="font-display text-5xl font-medium leading-none tracking-tight md:text-6xl">About Us</h2>
-              <AboutEmblem />
-            </div>
+            <h2 className="font-display text-5xl font-medium leading-none tracking-tight md:text-6xl">About Us</h2>
 
             <p className="mt-8 text-[1.05rem] leading-[1.85] text-navy-900/80 md:text-lg">
               At Rozena Travels, we see travel as a journey that goes beyond visiting places. It is about connecting
