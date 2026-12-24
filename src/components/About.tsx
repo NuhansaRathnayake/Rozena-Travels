@@ -60,37 +60,7 @@ export default function About() {
           className="relative z-10 -mt-24 px-5 md:px-8 lg:col-start-2 lg:mt-0 lg:py-24"
         >
           <div className="rounded-[2.5rem] border border-white/80 bg-white/45 p-8 shadow-[0_30px_80px_-20px_rgba(10,35,82,0.35)] backdrop-blur-2xl md:p-12">
-            <div className="flex items-end justify-between gap-6">
-              <h2 className="font-display text-5xl font-medium leading-none tracking-tight md:text-6xl">About Us</h2>
-              <svg viewBox="0 0 260 60" className="mb-2 hidden h-12 flex-1 sm:block" aria-hidden>
-                <defs>
-                  <linearGradient id="about-trail" x1="0" x2="1">
-                    <stop offset="0" stopColor="#0a2352" stopOpacity="0.1" />
-                    <stop offset="0.6" stopColor="#139c9c" />
-                    <stop offset="1" stopColor="#f7941d" />
-                  </linearGradient>
-                </defs>
-                <motion.path
-                  d="M2 50 C 70 50, 110 50, 160 38 S 220 14, 238 14"
-                  fill="none"
-                  stroke="url(#about-trail)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.6, delay: 0.5, ease: "easeInOut" }}
-                />
-                <motion.g
-                  initial={{ opacity: 0, x: -30, y: 20 }}
-                  whileInView={{ opacity: 1, x: 0, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 1.7, type: "spring", stiffness: 140, damping: 12 }}
-                >
-                  <path d="M258 8 232 20l10 3 3 10 13-25Z" fill="#f7941d" />
-                </motion.g>
-              </svg>
-            </div>
+            <h2 className="font-display text-5xl font-medium leading-none tracking-tight md:text-6xl">About Us</h2>
 
             <p className="mt-8 text-[1.05rem] leading-[1.85] text-navy-900/80 md:text-lg">
               At Rozena Travels, we see travel as a journey that goes beyond visiting places. It is about connecting
