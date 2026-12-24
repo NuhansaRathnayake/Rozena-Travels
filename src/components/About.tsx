@@ -2,8 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { EXPERIENCES, PACKAGES, DESTINATIONS, PHOTOS, img } from "@/lib/data";
-import { CountUp, Magnetic, Photo } from "./ui";
+import { PHOTOS, img } from "@/lib/data";
+import { Magnetic, Photo } from "./ui";
 
 const fadeRight =
   "linear-gradient(to right, #000 55%, transparent 100%), linear-gradient(to bottom, #000 70%, transparent 100%)";
@@ -14,12 +14,6 @@ export default function About() {
   const rockY = useTransform(scrollYProgress, [0, 1], [70, -70]);
   const rockScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1, 1.08]);
   const mistX = useTransform(scrollYProgress, [0, 1], [-60, 60]);
-
-  const stats = [
-    { n: PACKAGES.length, label: "Signature tours" },
-    { n: DESTINATIONS.length, label: "Core destinations" },
-    { n: EXPERIENCES.length, label: "Experiences" },
-  ];
 
   return (
     <section
@@ -37,14 +31,14 @@ export default function About() {
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/70 via-white/10 to-white/50" />
 
-      <div className="relative mx-auto grid min-h-[760px] max-w-[88rem] items-center lg:grid-cols-[1fr_1.05fr]">
-        {/* Sigiriya, fading into the mist */}
+      <div className="mx-auto grid min-h-[760px] max-w-[88rem] items-center lg:grid-cols-[1fr_1.05fr]">
+        {/* Temple of the Tooth, fading into the mist */}
         <div className="relative h-[380px] md:h-[520px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-[58%]">
           <motion.div
             style={{ y: rockY, scale: rockScale, maskImage: fadeRight, WebkitMaskImage: fadeRight, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
             className="absolute inset-0 origin-bottom"
           >
-            <Photo src={img(PHOTOS.sigiriya, 1600)} alt="Sigiriya rock fortress rising above the jungle" className="h-full w-full bg-none" />
+            <Photo src="/kandy-temple.jpg" alt="Temple of the Tooth in Kandy at dusk, with misty hills behind" className="h-full w-full bg-none" />
           </motion.div>
           <motion.span
             initial={{ opacity: 0, y: 20 }}
@@ -53,7 +47,7 @@ export default function About() {
             transition={{ delay: 0.6, duration: 0.7 }}
             className="absolute bottom-10 left-6 rounded-full border border-white/60 bg-white/40 px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.25em] text-navy-900 backdrop-blur-md md:left-12 lg:bottom-16"
           >
-            Sigiriya · Sri Lanka
+            Temple of the Tooth · Kandy
           </motion.span>
         </div>
 
@@ -105,19 +99,7 @@ export default function About() {
               meaningful encounter.
             </p>
 
-            <dl className="mt-9 grid grid-cols-3 gap-4 border-y border-navy-900/10 py-6">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display text-4xl font-medium md:text-5xl">
-                    <CountUp to={s.n} />
-                  </dd>
-                  <p className="mt-1 text-[0.7rem] font-semibold uppercase tracking-wider text-navy-900/55">{s.label}</p>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-9 flex flex-wrap items-center gap-6">
+            <div className="mt-10 flex flex-wrap items-center gap-6">
               <Magnetic>
                 <a
                   href="#tours"
