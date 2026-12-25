@@ -74,7 +74,7 @@ export default function About() {
                   <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
                 </a>
               </Magnetic>
-              <p className="rounded-full border border-white/70 bg-white/85 px-4 py-2 text-xs font-bold uppercase tracking-[0.25em] text-navy-900 shadow-lg">
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-white [text-shadow:0_1px_12px_rgba(6,23,51,0.9)]">
                 Based in Kandy
               </p>
             </div>
