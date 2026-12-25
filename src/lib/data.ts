@@ -94,20 +94,6 @@ export const EXPERIENCES = [
   "Ayurveda",
 ];
 
-export type Pkg = { name: string; blurb: string; tag: string; photo: string };
-
-export const PACKAGES: Pkg[] = [
-  { name: "Ancient Kingdoms & Culture Heritage", blurb: "Rock fortresses, sacred temples and the cultural heart of the island.", tag: "Culture", photo: PHOTOS.sigiriya },
-  { name: "Ceylon Nature & Heritage Trail", blurb: "Rainforest, waterfalls and heritage sites on one winding trail.", tag: "Nature", photo: PHOTOS.waterfall },
-  { name: "Sri Lanka Heritage Highlights", blurb: "The must-see landmarks, guided by people who live here.", tag: "Heritage", photo: PHOTOS.templeTooth },
-  { name: "Coastal & Wildlife Adventure", blurb: "Safari tracks and sea breezes in a single journey.", tag: "Wildlife", photo: PHOTOS.leopard },
-  { name: "Ocean Breeze Holiday", blurb: "Palm-lined shores and unhurried beach days.", tag: "Beach", photo: PHOTOS.palms },
-  { name: "Southern Coastal Discovery", blurb: "Fort towns, lighthouses and the stilt fishermen of the south.", tag: "Coast", photo: PHOTOS.galleLighthouse },
-  { name: "Beyond the Highlands", blurb: "Train windows, tea slopes and the road past Ella.", tag: "Highlands", photo: PHOTOS.ellaTrain },
-  { name: "The Magical Highland Journey", blurb: "Mist, viaducts and cool-air mornings in the hills.", tag: "Highlands", photo: PHOTOS.nineArches },
-  { name: "Highland Wonders of Sri Lanka", blurb: "Mountain vistas and green valleys at every turn.", tag: "Highlands", photo: PHOTOS.highlands },
-];
-
 export type Dest = { name: string; line: string; photo: string };
 
 export const DESTINATIONS: Dest[] = [
