@@ -76,10 +76,10 @@ export default function About() {
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <Magnetic>
                 <a
-                  href="#tours"
+                  href="/about"
                   className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-ocean via-navy-800 to-navy-950 px-9 py-4 text-sm font-bold uppercase tracking-widest text-white shadow-xl shadow-navy-900/30 transition-shadow hover:shadow-2xl"
                 >
-                  See our tours
+                  Read More
                   <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
                 </a>
               </Magnetic>
