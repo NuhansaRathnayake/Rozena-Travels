@@ -11,12 +11,12 @@ export default function Footer() {
         </div>
         <nav className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm text-white/70">
           {[
-            ["About", "#about"],
-            ["Tours", "#tours"],
-            ["Destinations", "#destinations"],
-            ["Journey", "#journey"],
-            ["Reviews", "#reviews"],
-            ["Plan my trip", "#plan"],
+            ["About", "/about"],
+            ["Tours", "/#tours"],
+            ["Destinations", "/#destinations"],
+            ["Journey", "/#journey"],
+            ["Reviews", "/#reviews"],
+            ["Plan my trip", "/#plan"],
           ].map(([l, h]) => (
             <a key={h} href={h} className="hover:text-sun">
               {l}

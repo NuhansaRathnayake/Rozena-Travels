@@ -6,7 +6,7 @@ import { BUSINESS } from "@/lib/data";
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <a href="#top" className="flex items-center gap-3" aria-label="Rozena Travels home">
+    <a href="/" className="flex items-center gap-3" aria-label="Rozena Travels home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/logo-icon.png" alt="" width={44} height={43} className="h-11 w-auto drop-shadow-lg" />
       <span className="leading-none">
@@ -22,11 +22,11 @@ export function Logo({ dark = false }: { dark?: boolean }) {
 }
 
 const LINKS = [
-  ["About", "#about"],
-  ["Tours", "#tours"],
-  ["Destinations", "#destinations"],
-  ["Journey", "#journey"],
-  ["Reviews", "#reviews"],
+  ["About", "/about"],
+  ["Tours", "/#tours"],
+  ["Destinations", "/#destinations"],
+  ["Journey", "/#journey"],
+  ["Reviews", "/#reviews"],
 ];
 
 export default function Navbar() {
@@ -64,7 +64,7 @@ export default function Navbar() {
         </ul>
         <div className="flex items-center gap-3">
           <a
-            href="#plan"
+            href="/#plan"
             className="hidden rounded-full bg-sun px-5 py-2.5 text-sm font-bold text-navy-950 shadow-lg shadow-sun/30 transition hover:-translate-y-0.5 hover:bg-sun-light sm:block"
           >
             Plan my trip
