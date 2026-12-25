@@ -39,7 +39,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.6, duration: 0.7 }}
-          className="absolute bottom-28 left-6 z-10 hidden rounded-full border border-white/40 bg-white/15 px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.25em] text-white backdrop-blur-md md:left-12 lg:block"
+          className="absolute bottom-28 left-6 z-10 hidden rounded-full border border-white/70 bg-white/85 px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.25em] text-navy-900 shadow-lg backdrop-blur-md md:left-12 lg:block"
         >
           Temple of the Tooth · Kandy
         </motion.span>
@@ -52,12 +52,12 @@ export default function About() {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 px-5 pt-72 md:px-8 md:pt-80 lg:col-start-2 lg:py-24 lg:pt-24"
         >
-          <div className="rounded-[2.5rem] border border-white/25 bg-navy-950/20 p-8 shadow-[0_30px_80px_-30px_rgba(6,23,51,0.6)] backdrop-blur-[3px] md:p-12">
+          <div className="rounded-[2.5rem] border border-white/25 bg-navy-950/35 p-8 shadow-[0_30px_80px_-30px_rgba(6,23,51,0.6)] backdrop-blur-[3px] md:p-12">
             <h2 className="font-display text-5xl font-medium leading-none tracking-tight [text-shadow:0_2px_20px_rgba(6,23,51,0.6)] md:text-6xl">
               About Us
             </h2>
 
-            <p className="mt-8 text-[1.05rem] leading-[1.85] text-white/95 [text-shadow:0_1px_14px_rgba(6,23,51,0.7)] md:text-lg">
+            <p className="mt-8 text-[1.05rem] leading-[1.85] text-white [text-shadow:0_1px_16px_rgba(6,23,51,0.9)] md:text-lg">
               At Rozena Travels, we see travel as a journey that goes beyond visiting places. It is about connecting
               with the real character of Sri Lanka. Our local guides and storytellers mix adventure with authentic
               experiences, from tailor-made itineraries to relaxed family day tours, so every trip becomes a
@@ -74,7 +74,7 @@ export default function About() {
                   <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
                 </a>
               </Magnetic>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sun-light [text-shadow:0_1px_10px_rgba(6,23,51,0.8)]">
+              <p className="rounded-full border border-white/70 bg-white/85 px-4 py-2 text-xs font-bold uppercase tracking-[0.25em] text-navy-900 shadow-lg">
                 Based in Kandy
               </p>
             </div>
