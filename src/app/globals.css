@@ -78,6 +78,22 @@ body {
   animation: float 4s ease-in-out infinite;
 }
 
+@keyframes smoke {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, -5%, 0) scale(1.12);
+  }
+}
+.animate-smoke {
+  animation: smoke 16s ease-in-out infinite;
+}
+.animate-smoke-slow {
+  animation: smoke 24s ease-in-out infinite reverse;
+}
+
 @keyframes scrollcue {
   0% {
     transform: translateY(-100%);
@@ -88,6 +104,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-smoke,
+  .animate-smoke-slow,
   .animate-float {
     animation: none;
   }
