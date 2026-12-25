@@ -31,7 +31,7 @@ export default function About() {
 
       {/* soft hand-off from the hero above and into the tours section below */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-56 bg-gradient-to-b from-navy-950 via-navy-950/55 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-48 bg-gradient-to-b from-transparent to-navy-950" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-48 bg-gradient-to-b from-transparent to-white" />
 
       <div className="mx-auto grid min-h-[760px] max-w-[88rem] items-center lg:grid-cols-[1fr_1.05fr]">
         <motion.span

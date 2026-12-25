@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { LAND_PATH, project } from "@/lib/map";
-import { PLACES, type Tour } from "@/lib/tours";
+import { PLACES, type PlaceId, type Tour } from "@/lib/tours";
 import Illustration from "./Illustrations";
 
 /** Visible window of the generated map (the full canvas is 760 x 860). */
@@ -89,6 +89,39 @@ function sample(geo: Geo, tl: { phases: Phase[]; total: number }, e: number): Sa
   }
   return { L: geo.total, reached: n, active: n - 1, done: true };
 }
+
+
+/** Pale road network drawn on the land, like a tourist map. */
+const ROADS: PlaceId[][] = [
+  ["negombo", "colombo", "bentota", "galle", "mirissa", "tangalle", "yala"],
+  ["colombo", "kandy", "dambulla", "anuradhapura", "jaffna"],
+  ["kandy", "nuwaraeliya", "ella", "yala"],
+  ["ella", "udawalawe", "tangalle"],
+  ["dambulla", "polonnaruwa", "trincomalee"],
+  ["anuradhapura", "trincomalee"],
+  ["colombo", "udawalawe"],
+];
+/** Little palms along the coast and hills in the middle (lon, lat). */
+const PALMS: [number, number][] = [
+  [79.86, 8.0], [79.9, 7.55], [80.05, 6.55], [80.55, 5.97], [81.2, 8.35], [81.72, 7.45], [81.6, 6.7], [80.0, 9.4], [81.15, 7.95],
+];
+const MOUNTS: [number, number][] = [
+  [80.78, 7.12], [80.62, 6.88], [80.88, 6.82], [80.45, 7.1], [81.0, 7.05], [80.7, 7.42],
+];
+
+/** Rounded polyline through the given points. */
+function smooth(pts: Pt[]): string {
+  if (pts.length < 3) return `M${pts.map((q) => q.join(",")).join("L")}`;
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+    const my = (pts[i][1] + pts[i + 1][1]) / 2;
+    d += `Q${pts[i][0]},${pts[i][1]} ${mx.toFixed(1)},${my.toFixed(1)}`;
+  }
+  const last = pts[pts.length - 1];
+  return d + `L${last[0]},${last[1]}`;
+}
+const ROAD_D = ROADS.map((r) => smooth(r.map((id) => project(PLACES[id].lon, PLACES[id].lat)))).join("");
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
@@ -213,118 +246,119 @@ export default function TourMap({
     bubble = { left, top, bw, side };
   }
 
-  const lons = [80, 81, 82];
-  const lats = [6, 7, 8, 9];
   const hl = project(80.75, 7.0);
+  const kn = project(80.75, 7.45);
+  const dry = project(81.1, 8.4);
+  const [route0] = g ? [g.pts[0]] : [[0, 0]];
 
   return (
     <div>
-      <div
-        ref={wrapRef}
-        className="relative mx-auto w-full max-w-[560px] overflow-hidden rounded-[2rem] border border-white/10 bg-navy-900 shadow-2xl shadow-black/50"
-        style={{ aspectRatio: `${VB.w} / ${VB.h}` }}
-      >
+      <div ref={wrapRef} className="relative mx-auto w-full max-w-[700px]" style={{ aspectRatio: `${VB.w} / ${VB.h}` }}>
         <svg
           viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`}
-          className="absolute inset-0 h-full w-full"
+          className="absolute inset-0 h-full w-full overflow-visible"
           role="img"
           aria-label={`Route map for ${tour.name}`}
         >
           <defs>
-            <radialGradient id={`${uid}sea`} cx="42%" cy="46%" r="75%">
-              <stop offset="0" stopColor="#12336f" />
-              <stop offset="0.55" stopColor="#0a2352" />
-              <stop offset="1" stopColor="#061733" />
-            </radialGradient>
-            <linearGradient id={`${uid}land`} x1="0.1" y1="0" x2="0.9" y2="1">
-              <stop offset="0" stopColor="#1d7f86" />
-              <stop offset="0.5" stopColor="#176a78" />
-              <stop offset="1" stopColor="#14506a" />
+            <linearGradient id={`${uid}land`} x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0" stopColor="#d8edbd" />
+              <stop offset="0.5" stopColor="#bfe19c" />
+              <stop offset="1" stopColor="#aedb8c" />
             </linearGradient>
             <linearGradient id={`${uid}route`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ffd08a" />
-              <stop offset="1" stopColor="#f7941d" />
+              <stop offset="0" stopColor="#ffb457" />
+              <stop offset="1" stopColor="#f26a00" />
             </linearGradient>
-            <radialGradient id={`${uid}hl`} cx={hl[0]} cy={hl[1]} r="105" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#ffffff" stopOpacity="0.3" />
-              <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+            <radialGradient id={`${uid}hl`} cx={hl[0]} cy={hl[1]} r="130" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#6fb55a" stopOpacity="0.6" />
+              <stop offset="1" stopColor="#6fb55a" stopOpacity="0" />
             </radialGradient>
-            <pattern id={`${uid}dots`} width="9" height="9" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1" fill="#ffffff" fillOpacity="0.14" />
-            </pattern>
+            <radialGradient id={`${uid}kn`} cx={kn[0]} cy={kn[1]} r="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#5aa84c" stopOpacity="0.45" />
+              <stop offset="1" stopColor="#5aa84c" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id={`${uid}dry`} cx={dry[0]} cy={dry[1]} r="150" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#f3f6c8" stopOpacity="0.8" />
+              <stop offset="1" stopColor="#f3f6c8" stopOpacity="0" />
+            </radialGradient>
             <clipPath id={`${uid}clip`}>
               <path d={LAND_PATH} />
             </clipPath>
-            <filter id={`${uid}blur`} x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="6" />
+            {/* soft mottling so the land looks like painted terrain */}
+            <filter id={`${uid}terrain`} x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="7" />
+              <feColorMatrix type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.38  0 0 0 0 0.12  0 0 0 1.1 -0.32" />
             </filter>
-            <filter id={`${uid}blurs`} x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3.5" />
+            {(
+              [
+                ["L", 18],
+                ["M", 8],
+                ["S", 2.5],
+              ] as const
+            ).map(([k, sd]) => (
+              <filter key={k} id={`${uid}b${k}`} filterUnits="userSpaceOnUse" x={VB.x - 80} y={VB.y - 80} width={VB.w + 160} height={VB.h + 160}>
+                <feGaussianBlur stdDeviation={sd} />
+              </filter>
+            ))}
+            <filter id={`${uid}shadow`} filterUnits="userSpaceOnUse" x={VB.x - 40} y={VB.y - 40} width={VB.w + 80} height={VB.h + 80}>
+              <feGaussianBlur stdDeviation="3" />
             </filter>
+            <g id={`${uid}palm`}>
+              <path d="M0 0 Q2 -9 1 -17" fill="none" stroke="#8a6a3a" strokeWidth="2.2" strokeLinecap="round" />
+              <g fill="none" stroke="#2c7a34" strokeWidth="2.6" strokeLinecap="round">
+                <path d="M1 -17 q-9 -2 -12 6" />
+                <path d="M1 -17 q-5 -9 -12 -6" />
+                <path d="M1 -17 q5 -9 12 -5" />
+                <path d="M1 -17 q9 -2 12 6" />
+                <path d="M1 -17 q0 -7 0 -10" />
+              </g>
+            </g>
+            <g id={`${uid}mount`}>
+              <path d="M-10 0 L-1 -14 L10 0 Z" fill="#6e9a45" />
+              <path d="M-1 -14 L10 0 L2 0 Z" fill="#46742f" />
+              <path d="M-5 0 L4 -9 L13 0 Z" fill="#7aa84e" opacity="0.9" />
+            </g>
           </defs>
 
-          <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill={`url(#${uid}sea)`} />
+          {/* a small blue shade of sea around the coast */}
+          <path d={LAND_PATH} fill="none" stroke="#8fd0f2" strokeWidth="96" strokeOpacity="0.55" strokeLinejoin="round" filter={`url(#${uid}bL)`} />
+          <path d={LAND_PATH} fill="none" stroke="#52b6ea" strokeWidth="38" strokeOpacity="0.68" strokeLinejoin="round" filter={`url(#${uid}bM)`} />
+          <path d={LAND_PATH} fill="none" stroke="#2b92d6" strokeWidth="12" strokeOpacity="0.55" strokeLinejoin="round" filter={`url(#${uid}bS)`} />
 
-          {/* graticule */}
-          <g stroke="#ffffff" strokeOpacity="0.07" strokeDasharray="3 7" fontSize="11" fill="#ffffff" fillOpacity="0.28">
-            {lons.map((lo) => {
-              const x = project(lo, 7)[0];
-              return (
-                <g key={lo}>
-                  <line x1={x} y1={VB.y} x2={x} y2={VB.y + VB.h} />
-                  <text x={x + 5} y={VB.y + VB.h - 8} stroke="none">{`${lo}°E`}</text>
-                </g>
-              );
-            })}
-            {lats.map((la) => {
-              const y = project(80, la)[1];
-              return (
-                <g key={la}>
-                  <line x1={VB.x} y1={y} x2={VB.x + VB.w} y2={y} />
-                  <text x={VB.x + 8} y={y - 5} stroke="none">{`${la}°N`}</text>
-                </g>
-              );
-            })}
-          </g>
-
-          {/* sea names */}
-          <g fill="#ffffff" fillOpacity="0.3" fontStyle="italic" fontSize="15" letterSpacing="3" className="font-display">
-            <text x="86" y="360" transform="rotate(-90 86 360)" textAnchor="middle">Gulf of Mannar</text>
-            <text x="684" y="470" transform="rotate(90 684 470)" textAnchor="middle">Bay of Bengal</text>
-            <text x="590" y="772" textAnchor="middle">Indian Ocean</text>
-          </g>
-
-          {/* compass */}
-          <g transform="translate(655 92)" fill="none" stroke="#ffffff" strokeOpacity="0.4">
-            <circle r="24" strokeOpacity="0.18" />
-            <path d="M0 -22 L5 0 L0 22 L-5 0 Z" fill="#ffffff" fillOpacity="0.14" />
-            <path d="M0 -22 L5 0 L-5 0 Z" fill="#f7941d" fillOpacity="0.9" stroke="none" />
-            <text y="-30" textAnchor="middle" fill="#ffffff" fillOpacity="0.6" stroke="none" fontSize="12" fontWeight="700">N</text>
-          </g>
-
-          {/* land */}
-          <path d={LAND_PATH} fill="#2bb3b3" opacity="0.5" filter={`url(#${uid}blur)`} />
-          <path d={LAND_PATH} fill={`url(#${uid}land)`} />
+          {/* land: sand shore, green country, shaded hills */}
+          <path d={LAND_PATH} fill="#3b6b2a" opacity="0.35" transform="translate(2.5 4)" filter={`url(#${uid}shadow)`} />
+          <path d={LAND_PATH} fill={`url(#${uid}land)`} stroke="#ecdca8" strokeWidth="7" strokeLinejoin="round" />
           <g clipPath={`url(#${uid}clip)`}>
-            <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill={`url(#${uid}dots)`} />
+            <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill={`url(#${uid}dry)`} />
             <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill={`url(#${uid}hl)`} />
+            <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill={`url(#${uid}kn)`} />
+            <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} filter={`url(#${uid}terrain)`} opacity="0.28" />
+            <path d={ROAD_D} fill="none" stroke="#ffffff" strokeOpacity="0.95" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            {MOUNTS.map(([lo, la], i) => {
+              const [x, y] = project(lo, la);
+              return <use key={i} href={`#${uid}mount`} transform={`translate(${x} ${y}) scale(1.7)`} />;
+            })}
           </g>
-          <path d={LAND_PATH} fill="none" stroke="#9be7e7" strokeOpacity="0.7" strokeWidth="1.4" strokeLinejoin="round" />
+          {PALMS.map(([lo, la], i) => {
+            const [x, y] = project(lo, la);
+            return <use key={i} href={`#${uid}palm`} transform={`translate(${x} ${y}) scale(0.9)`} />;
+          })}
+          <path d={LAND_PATH} fill="none" stroke="#9a8650" strokeOpacity="0.55" strokeWidth="1" strokeLinejoin="round" />
 
           {g && (
             <g key={tour.slug}>
               {/* the planned route, faint */}
-              <path d={g.d} fill="none" stroke="#ffffff" strokeOpacity="0.28" strokeWidth="2" strokeDasharray="2 8" strokeLinecap="round" />
-              {/* travelled route, glowing */}
+              <path d={g.d} fill="none" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="2.2" strokeDasharray="2 8" strokeLinecap="round" />
+              {/* white edge under the travelled route so it stands out on green */}
               <path
                 ref={glowRef}
                 d={g.d}
                 fill="none"
-                stroke="#f7941d"
-                strokeWidth="9"
+                stroke="#ffffff"
+                strokeWidth="8.5"
                 strokeLinecap="round"
-                strokeOpacity="0.55"
-                filter={`url(#${uid}blurs)`}
+                strokeOpacity="0.92"
                 style={{ strokeDasharray: g.total, strokeDashoffset: g.total }}
               />
               <path
@@ -332,7 +366,7 @@ export default function TourMap({
                 d={g.d}
                 fill="none"
                 stroke={`url(#${uid}route)`}
-                strokeWidth="4"
+                strokeWidth="4.4"
                 strokeLinecap="round"
                 style={{ strokeDasharray: g.total, strokeDashoffset: g.total }}
               />
@@ -347,8 +381,8 @@ export default function TourMap({
                       <motion.circle
                         r={12}
                         fill="none"
-                        stroke="#f7941d"
-                        strokeWidth={2}
+                        stroke="#f26a00"
+                        strokeWidth={2.2}
                         initial={{ r: 12, opacity: 0.9 }}
                         animate={{ r: 30, opacity: 0 }}
                         transition={{ duration: 1.3, repeat: Infinity, ease: "easeOut" }}
@@ -356,11 +390,11 @@ export default function TourMap({
                     )}
                     <motion.circle
                       initial={false}
-                      animate={{ r: reached ? 11.5 : 5, fill: reached ? "#f7941d" : "#061733" }}
+                      animate={{ r: reached ? 11.5 : 5, fill: reached ? "#f7941d" : "#ffffff" }}
                       transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                      stroke={reached ? "#fff3df" : "#ffffff"}
-                      strokeOpacity={reached ? 1 : 0.55}
-                      strokeWidth={reached ? 2 : 1.5}
+                      stroke={reached ? "#ffffff" : "#0a2352"}
+                      strokeOpacity={reached ? 1 : 0.6}
+                      strokeWidth={reached ? 2.4 : 1.5}
                     />
                     {reached && (
                       <text textAnchor="middle" dy="0.35em" fontSize="11" fontWeight="800" fill="#061733">
@@ -372,10 +406,10 @@ export default function TourMap({
               })}
 
               {/* plane */}
-              <g ref={planeRef} transform={`translate(${g.pts[0][0]} ${g.pts[0][1]})`}>
-                <circle r="17" fill="#f7941d" fillOpacity="0.22" />
-                <path d="M15 0 L-9 -9 L-4.5 0 L-9 9 Z" fill="#ffffff" stroke="#061733" strokeWidth="1.3" strokeLinejoin="round" />
-                <path d="M15 0 L-4.5 0" stroke="#f7941d" strokeWidth="1.6" strokeLinecap="round" />
+              <g ref={planeRef} transform={`translate(${route0[0]} ${route0[1]})`}>
+                <circle r="17" fill="#ffffff" fillOpacity="0.45" />
+                <path d="M15 0 L-9 -9 L-4.5 0 L-9 9 Z" fill="#0a2352" stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
+                <path d="M15 0 L-4.5 0" stroke="#f7941d" strokeWidth="1.8" strokeLinecap="round" />
               </g>
             </g>
           )}
@@ -398,9 +432,9 @@ export default function TourMap({
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ type: "spring", stiffness: 260, damping: 20 }}
             >
-              <div className="overflow-hidden rounded-2xl border border-white/30 bg-navy-950/85 shadow-2xl shadow-black/60 backdrop-blur-md">
+              <div className="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-2xl shadow-navy-900/30">
                 <Illustration kind={PLACES[tour.stops[v.active].id].kind} className="block w-full" />
-                <p className="truncate px-2.5 py-1.5 text-center text-[0.68rem] font-bold tracking-wide text-white">
+                <p className="truncate px-2.5 py-1.5 text-center text-[0.68rem] font-bold tracking-wide text-navy-900">
                   {PLACES[tour.stops[v.active].id].name}
                 </p>
               </div>
@@ -410,16 +444,17 @@ export default function TourMap({
       </div>
 
       {/* what is happening on the route right now */}
-      <div className="mx-auto mt-4 max-w-[560px]">
-        <div className="min-h-[5.25rem] rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-4 backdrop-blur">
-          <p className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.24em] text-sun">
+      <div className="relative z-10 mx-auto -mt-4 max-w-[700px] px-3 sm:px-6">
+        <div className="relative min-h-[5.5rem] overflow-hidden rounded-3xl border border-white/80 bg-gradient-to-br from-white/80 via-sky-100/45 to-sky-300/40 px-6 py-4 shadow-[0_22px_50px_-20px_rgba(10,35,82,0.5),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl">
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/60 to-transparent" />
+          <p className="relative flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.24em] text-sun">
             <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-sun" />
             {v.done ? "Route complete" : moving ? "On the road" : stop ? `Stop ${shown + 1} of ${n}` : "Route preview"}
           </p>
-          <p className="mt-1.5 font-display text-xl font-semibold leading-tight text-white">
+          <p className="relative mt-1.5 font-display text-xl font-semibold leading-tight text-navy-950">
             {stop && place ? place.name : "Getting ready to fly…"}
           </p>
-          <p className="mt-1 text-sm leading-snug text-white/70">{stop ? stop.note : tour.subtitle}</p>
+          <p className="relative mt-1 text-sm leading-snug text-navy-900/70">{stop ? stop.note : tour.subtitle}</p>
         </div>
 
         <ol className="mt-3 flex flex-wrap gap-1.5">
@@ -432,8 +467,8 @@ export default function TourMap({
                   i === v.active
                     ? "scale-105 border-sun bg-sun text-navy-950"
                     : reached
-                      ? "border-sun/40 bg-sun/15 text-sun-light"
-                      : "border-white/10 bg-white/[0.04] text-white/45"
+                      ? "border-sun/40 bg-sun/20 text-[#8a4a00] backdrop-blur"
+                      : "border-white/80 bg-white/50 text-navy-900/55 shadow-sm backdrop-blur"
                 }`}
               >
                 <span className="tabular-nums opacity-70">{i + 1}</span>

@@ -59,7 +59,7 @@ function Card({
     <motion.article
       aria-hidden={!active}
       onClick={() => !active && onSelect()}
-      className="absolute top-0 h-full overflow-hidden rounded-[2rem] bg-navy-900 shadow-2xl shadow-black/50 ring-1 ring-white/10"
+      className="absolute top-0 h-full overflow-hidden rounded-[2rem] bg-navy-900 shadow-2xl shadow-navy-900/30 ring-1 ring-navy-900/10"
       style={{ width: cardW, left: "50%", marginLeft: -cardW / 2, cursor: active ? "default" : "pointer", pointerEvents: near ? "auto" : "none" }}
       initial={false}
       animate={{
@@ -165,31 +165,29 @@ export default function Packages() {
   const tour = TOURS[index];
 
   return (
-    <section id="tours" className="relative overflow-x-clip bg-navy-950 py-28 md:py-36">
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-ocean/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-sun/10 blur-[120px]" />
+    <section id="tours" className="relative overflow-x-clip bg-white py-28 text-navy-950 md:py-36">
       <div ref={sectionRef} className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <SectionLabel>Tour packages</SectionLabel>
-            <h2 className="max-w-2xl font-display text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
+            <h2 className="max-w-2xl font-display text-4xl font-semibold leading-[1.05] text-navy-950 sm:text-5xl lg:text-6xl">
               <SplitWords text="Nine ways to meet the island" italic={["island"]} />
             </h2>
           </div>
           <Reveal>
-            <p className="max-w-sm text-white/70">
+            <p className="max-w-sm text-navy-900/70">
               Watch each journey unfold across the island, then open the one that fits. Every itinerary can be customised to your dates and interests.
             </p>
           </Reveal>
         </div>
 
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <TourMap tour={tour} play={inView} paused={details !== null} onDone={handleDone} />
           </div>
 
           <div
-            className="lg:sticky lg:top-24 lg:col-span-7"
+            className="lg:sticky lg:top-24 lg:col-span-6"
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
           >
@@ -228,7 +226,7 @@ export default function Packages() {
                     aria-selected={i === index}
                     aria-label={t.name}
                     onClick={() => go(i)}
-                    className={`h-2 rounded-full transition-all duration-500 ${i === index ? "w-9 bg-sun" : "w-2 bg-white/25 hover:bg-white/50"}`}
+                    className={`h-2 rounded-full transition-all duration-500 ${i === index ? "w-9 bg-sun" : "w-2 bg-navy-900/20 hover:bg-navy-900/40"}`}
                   />
                 ))}
               </div>
@@ -236,14 +234,14 @@ export default function Packages() {
                 <button
                   onClick={() => go(index - 1)}
                   aria-label="Previous package"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-lg transition hover:border-sun hover:bg-sun hover:text-navy-950"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-navy-900/20 text-lg text-navy-900 transition hover:border-sun hover:bg-sun hover:text-navy-950"
                 >
                   ←
                 </button>
                 <button
                   onClick={() => go(index + 1)}
                   aria-label="Next package"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-lg transition hover:border-sun hover:bg-sun hover:text-navy-950"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-navy-900/20 text-lg text-navy-900 transition hover:border-sun hover:bg-sun hover:text-navy-950"
                 >
                   →
                 </button>
