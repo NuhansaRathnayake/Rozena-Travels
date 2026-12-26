@@ -51,7 +51,10 @@ export default function Navbar() {
       }`}
     >
       <nav className="flex items-center justify-between px-5 py-4 sm:py-5 md:px-6">
-        <Logo large />
+        {/* the logo sits on its own white tab in the corner, clear of the video behind the bar */}
+        <div className="-ml-5 -mt-4 self-start rounded-br-[2rem] bg-white py-3 pl-5 pr-6 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.55)] sm:-mt-5 sm:py-4 sm:pr-8 md:-ml-6 md:pl-6">
+          <Logo large dark />
+        </div>
         <ul className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1.5 text-[0.95rem] font-medium text-white/85 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl lg:flex">
           {LINKS.map(([l, h]) => (
             <li key={h}>
