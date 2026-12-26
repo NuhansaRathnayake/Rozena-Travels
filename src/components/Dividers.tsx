@@ -92,8 +92,13 @@ export default function SectionDivider({ from, to, title }: { from: Tone; to: To
 
   return (
     <div
-      className="relative z-10 -mb-px -mt-8 overflow-hidden sm:-mt-12"
-      style={{ background: `linear-gradient(to bottom, ${TONES[from]} 0%, ${TONES[from]} 62%, ${TONES[to]} 100%)` }}
+      className="relative z-10 -mb-px -mt-8 overflow-hidden [--fade:2rem] sm:-mt-12 sm:[--fade:3rem]"
+      style={{
+        background: `linear-gradient(to bottom, ${TONES[from]} 0%, ${TONES[from]} 62%, ${TONES[to]} 100%)`,
+        // the strip overlaps the section above, so its top edge dissolves into it instead of cutting across
+        maskImage: "linear-gradient(to bottom, transparent 0, #000 var(--fade))",
+        WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 var(--fade))",
+      }}
     >
       <div ref={box} className="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:pb-20 sm:pt-12 md:px-8">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-7">
