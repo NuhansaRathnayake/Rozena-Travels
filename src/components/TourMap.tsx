@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { LAND_PATH, project } from "@/lib/map";
 import { PLACES, type PlaceId, type Tour } from "@/lib/tours";
 import { DISTRICTS, PLACE_DISTRICT } from "@/lib/districts";
@@ -165,9 +165,8 @@ const ICONS: Partial<Record<PlaceId, string>> = {
 type Callout = { left: number; top: number; w: number; h: number; s: number; px: number; py: number; name: string; icon?: string; compact: boolean; hidden: boolean };
 
 /**
- * Where each destination's icon + name sits around its stop. Every stop is placed up front, in route
- * order, so nothing moves when later stops appear; icons avoid each other, the markers and the map edge,
- * and prefer to sit outward from the middle of the island.
+ * Where each destination's icon + name sits around its stop (it shows only while the plane is there).
+ * Icons keep off the markers, town names and the map edge, and prefer to sit outward from the middle of the island.
  */
 function layoutCallouts(tour: Tour, pts: Pt[], size: { w: number; h: number }): Callout[] {
   const sx = size.w / VB.w;
@@ -232,7 +231,6 @@ function layoutCallouts(tour: Tour, pts: Pt[], size: { w: number; h: number }): 
         if (score < best.score) best = { score, l, t };
       }
     }
-    placed.push({ l: best.l, t: best.t, r: best.l + w, b: best.t + h });
     return { left: best.l, top: best.t, w, h, s, px: P[i][0], py: P[i][1], name: place.name, icon, compact, hidden: false };
   });
 }
@@ -473,7 +471,7 @@ export default function TourMap({
               const lit = reachedDistricts.has(t.id);
               // push the name clear of a numbered route marker sitting on this town
               const at = g ? g.marks.findIndex((m) => Math.hypot(m[0] - x, m[1] - y) < 20) : -1;
-              if (at >= 0 && at < v.reached) return null; // its icon and name are shown instead
+              if (at >= 0 && at === v.active) return null; // its icon and name are shown instead while the plane is here
               const covered = at >= 0;
               const gap = covered ? 19 : 7;
               return (
@@ -567,43 +565,40 @@ export default function TourMap({
           )}
         </svg>
 
-        {/* each destination's icon and name appears when the route reaches it, and stays */}
-        {g && (
-          <div className="pointer-events-none absolute inset-0 z-10">
-            <svg className="absolute inset-0 h-full w-full overflow-visible">
-              {callouts.map((c, i) => {
-                if (i >= v.reached || c.hidden) return null;
-                const nx = clamp(c.px, c.left, c.left + c.w);
-                const ny = clamp(c.py, c.top, c.top + c.h);
-                const len = Math.hypot(nx - c.px, ny - c.py);
-                if (len < 16) return null;
-                const k = 11 / len; // start just outside the stop marker
-                return (
-                  <line
-                    key={`${tour.slug}-l${i}`}
-                    x1={c.px + (nx - c.px) * k}
-                    y1={c.py + (ny - c.py) * k}
-                    x2={nx}
-                    y2={ny}
-                    stroke="#0a2352"
-                    strokeOpacity="0.5"
-                    strokeWidth="1.4"
-                    strokeDasharray="3 3"
-                    strokeLinecap="round"
-                  />
-                );
-              })}
-            </svg>
-            {callouts.map((c, i) =>
-              i < v.reached && !c.hidden ? (
+        {/* a destination's icon and name pop up while the plane is at it, and go when it leaves */}
+        <div className="pointer-events-none absolute inset-0 z-10">
+          <AnimatePresence>
+            {g && v.active >= 0 && callouts[v.active] && !callouts[v.active].hidden && (() => {
+              const c = callouts[v.active];
+              const nx = clamp(c.px, c.left, c.left + c.w);
+              const ny = clamp(c.py, c.top, c.top + c.h);
+              const len = Math.hypot(nx - c.px, ny - c.py);
+              const k = len > 0 ? 11 / len : 0; // start just outside the stop marker
+              return (
                 <motion.div
-                  key={`${tour.slug}-${i}`}
+                  key={`${tour.slug}-${v.active}`}
                   className="absolute"
                   style={{ left: c.left, top: c.top, width: c.w, transformOrigin: `${c.px - c.left}px ${c.py - c.top}px` }}
                   initial={{ opacity: 0, scale: 0.25 }}
                   animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.4, transition: { duration: 0.25 } }}
                   transition={{ type: "spring", stiffness: 230, damping: 17 }}
                 >
+                  {len > 16 && (
+                    <svg className="absolute overflow-visible" width="1" height="1" style={{ left: 0, top: 0 }}>
+                      <line
+                        x1={c.px - c.left + (nx - c.px) * k}
+                        y1={c.py - c.top + (ny - c.py) * k}
+                        x2={nx - c.left}
+                        y2={ny - c.top}
+                        stroke="#0a2352"
+                        strokeOpacity="0.5"
+                        strokeWidth="1.4"
+                        strokeDasharray="3 3"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  )}
                   {c.icon && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -617,8 +612,8 @@ export default function TourMap({
                     />
                   )}
                   {c.compact && (
-                    <b className="absolute left-0 top-0 z-10 grid h-[17px] w-[17px] place-items-center rounded-full bg-sun text-[10px] font-extrabold text-navy-950 ring-2 ring-white" style={{ left: (c.w - c.s) / 2 - 3 }}>
-                      {i + 1}
+                    <b className="absolute top-0 z-10 grid h-[17px] w-[17px] place-items-center rounded-full bg-sun text-[10px] font-extrabold text-navy-950 ring-2 ring-white" style={{ left: (c.w - c.s) / 2 - 3 }}>
+                      {v.active + 1}
                     </b>
                   )}
                   <span
@@ -626,14 +621,14 @@ export default function TourMap({
                       c.compact ? "px-2 py-px text-[9.5px]" : "gap-1.5 py-0.5 pl-0.5 pr-2.5 text-[11px]"
                     }`}
                   >
-                    {!c.compact && <b className="grid h-[18px] w-[18px] place-items-center rounded-full bg-sun text-[10px] font-extrabold text-navy-950">{i + 1}</b>}
+                    {!c.compact && <b className="grid h-[18px] w-[18px] place-items-center rounded-full bg-sun text-[10px] font-extrabold text-navy-950">{v.active + 1}</b>}
                     {c.name}
                   </span>
                 </motion.div>
-              ) : null,
-            )}
-          </div>
-        )}
+              );
+            })()}
+          </AnimatePresence>
+        </div>
       </div>
 
       {/* what is happening on the route right now */}
