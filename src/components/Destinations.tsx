@@ -3,18 +3,13 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { DESTINATIONS, img } from "@/lib/data";
-import { Photo, SectionLabel, SplitWords } from "./ui";
+import { Photo } from "./ui";
 
 export default function Destinations() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="destinations" className="relative overflow-hidden bg-sand py-28 text-navy-900 md:py-40">
+    <section id="destinations" className="relative overflow-hidden bg-sand pb-28 pt-12 text-navy-900 md:pb-40 md:pt-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionLabel>Destinations</SectionLabel>
-        <h2 className="mb-14 max-w-3xl font-display text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
-          <SplitWords text="Five places that stay with you" italic={["stay"]} />
-        </h2>
-
         <div className="flex h-[640px] flex-col gap-3 md:h-[560px] md:flex-row">
           {DESTINATIONS.map((d, i) => {
             const active = open === i;
