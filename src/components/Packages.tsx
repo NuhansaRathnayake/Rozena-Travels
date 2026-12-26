@@ -174,15 +174,15 @@ export default function Packages() {
   const tour = TOURS[index];
 
   return (
-    <section id="tours" className="relative overflow-x-clip bg-white pb-28 pt-4 text-navy-950 md:pb-36 md:pt-6">
+    <section id="tours" className="relative overflow-x-clip bg-white pb-28 pt-12 text-navy-950 md:pb-36 md:pt-20">
       <div ref={sectionRef} className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-6">
+          <div className="lg:order-2 lg:col-span-6">
             <TourMap tour={tour} play={inView} paused={details !== null} onDone={handleDone} />
           </div>
 
           <div
-            className="lg:sticky lg:top-24 lg:col-span-6"
+            className="lg:sticky lg:top-24 lg:order-1 lg:col-span-6"
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
           >
