@@ -12,24 +12,33 @@ const GAP = 20;
 const HOLD_MS = 3200; // pause after the route finishes, before the next card slides in
 
 /** Round stamp with the length of the trip, its ring of text turning slowly. */
+/** Minimal day/night badge: a glass capsule with a sun and a moon, split by a hairline. */
 function Stamp({ tour }: { tour: Tour }) {
   const nights = nightsOf(tour);
-  const ring = `${tour.days} DAYS • ${nights} NIGHTS • ${tour.days} DAYS • ${nights} NIGHTS • `;
   return (
-    <div className="relative h-[7.75rem] w-[7.75rem] shrink-0 sm:h-36 sm:w-36">
-      <div className="absolute inset-0 rounded-full bg-navy-950/55 shadow-xl shadow-black/40 ring-1 ring-white/25 backdrop-blur-md" />
-      <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full animate-[spin_26s_linear_infinite]">
-        <defs>
-          <path id={`ring-${tour.slug}`} d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" />
-        </defs>
-        <text fontSize="8.6" fontWeight="800" letterSpacing="2.1" fill="#f7941d">
-          <textPath href={`#ring-${tour.slug}`}>{ring}</textPath>
-        </text>
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="font-display text-5xl font-semibold leading-none text-white sm:text-6xl">{tour.days}</span>
-        <span className="mt-1 text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-sun">Days</span>
-        <span className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-white/75">{nights} Nights</span>
+    <div
+      className="flex shrink-0 items-stretch rounded-full border border-white/25 bg-navy-950/45 px-1 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md"
+      aria-label={`${tour.days} days, ${nights} nights`}
+    >
+      <div className="flex items-center gap-1.5 py-1.5 pl-2 pr-3 sm:gap-2 sm:py-2 sm:pl-2.5 sm:pr-3.5">
+        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 sm:h-6 sm:w-6 animate-[spin_24s_linear_infinite] text-sun" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+          <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
+          <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" />
+        </svg>
+        <div className="leading-none">
+          <span className="font-display text-2xl font-semibold text-white sm:text-3xl">{tour.days}</span>
+          <span className="mt-1 block text-[0.55rem] font-bold uppercase tracking-[0.24em] text-sun-light">Days</span>
+        </div>
+      </div>
+      <span className="my-2.5 w-px bg-gradient-to-b from-transparent via-white/35 to-transparent" />
+      <div className="flex items-center gap-1.5 py-1.5 pl-3 pr-2.5 sm:gap-2 sm:py-2 sm:pl-3.5 sm:pr-3">
+        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 sm:h-6 sm:w-6 text-white/90" fill="currentColor" aria-hidden>
+          <path d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5a8.5 8.5 0 1 0 10.9 10.9Z" />
+        </svg>
+        <div className="leading-none">
+          <span className="font-display text-2xl font-semibold text-white sm:text-3xl">{nights}</span>
+          <span className="mt-1 block text-[0.55rem] font-bold uppercase tracking-[0.24em] text-white/60">Nights</span>
+        </div>
       </div>
     </div>
   );
@@ -83,8 +92,8 @@ function Card({
 
       <div className="relative flex h-full flex-col justify-between p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
-          <p className="font-display text-sm font-semibold tracking-widest text-white/80">
-            <span className="text-2xl text-white">{String(i + 1).padStart(2, "0")}</span> / {String(TOURS.length).padStart(2, "0")}
+          <p className="whitespace-nowrap font-display text-xs font-semibold tracking-widest text-white/80 sm:text-sm">
+            <span className="text-xl text-white sm:text-2xl">{String(i + 1).padStart(2, "0")}</span> / {String(TOURS.length).padStart(2, "0")}
           </p>
           <Stamp tour={tour} />
         </div>
