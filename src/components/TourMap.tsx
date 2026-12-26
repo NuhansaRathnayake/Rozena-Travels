@@ -635,17 +635,46 @@ export default function TourMap({
 
       {/* what is happening on the route right now */}
       <div className="relative z-10 mx-auto -mt-4 max-w-[700px] px-3 sm:px-6">
-        <div className="relative min-h-[5.5rem] overflow-hidden rounded-3xl border border-white/25 [text-shadow:0_1px_6px_rgba(6,23,51,0.55)] bg-gradient-to-br from-navy-800/62 via-navy-800/52 to-navy-800/45 px-6 py-4 shadow-[0_22px_50px_-22px_rgba(6,23,51,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl">
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/12 to-transparent" />
-          <p className="relative flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.24em] text-sun">
-            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-sun" />
-            {v.done ? "Route complete" : moving ? "On the road" : stop ? `Stop ${shown + 1} of ${n}` : "Route preview"}
-          </p>
-          <p className="relative mt-1.5 font-display text-xl font-semibold leading-tight text-white">
-            {stop && place ? place.name : "Getting ready to fly…"}
-            {stop && <span className="ml-2 font-sans text-xs font-semibold text-white/75">{DISTRICT_NAME[PLACE_DISTRICT[stop.id]]} District</span>}
-          </p>
-          <p className="relative mt-1 text-sm leading-snug text-white/90">{stop ? stop.note : tour.subtitle}</p>
+        <div className="relative min-h-[8.25rem] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-navy-900/90 via-navy-950/85 to-navy-900/80 py-4 pl-7 pr-5 shadow-[0_26px_55px_-24px_rgba(6,23,51,0.75),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl">
+          {/* brand accent rail + soft glow */}
+          <span className="pointer-events-none absolute inset-y-4 left-0 w-1 rounded-r-full bg-gradient-to-b from-sun via-sun-light to-ocean" />
+          <span className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-ocean/20 blur-3xl" />
+          <span className="pointer-events-none absolute -bottom-16 left-10 h-32 w-48 rounded-full bg-sun/10 blur-3xl" />
+
+          <div className="relative flex items-start justify-between gap-4">
+            <p className="flex items-center gap-2 text-[0.64rem] font-bold uppercase tracking-[0.26em] text-sun-light">
+              <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-sun" />
+              {v.done ? "Route complete" : moving ? "On the road" : stop ? "Now arriving" : "Route preview"}
+            </p>
+            <p className="font-display text-sm font-semibold tabular-nums text-white/90">
+              {String(Math.min(shown + 1, n)).padStart(2, "0")}
+              <span className="text-white/35"> / {String(n).padStart(2, "0")}</span>
+            </p>
+          </div>
+
+          <div className="relative mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <p className="font-display text-2xl font-semibold leading-tight text-white">
+              {stop && place ? place.name : "Getting ready to fly…"}
+            </p>
+            {stop && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-ocean/40 bg-ocean/15 px-2.5 py-0.5 text-[0.68rem] font-semibold tracking-wide text-[#7fe0dc]">
+                <svg viewBox="0 0 16 16" className="h-3 w-3" fill="currentColor" aria-hidden>
+                  <path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5S12.5 9.2 12.5 6A4.5 4.5 0 0 0 8 1.5Zm0 6.2A1.7 1.7 0 1 1 8 4.3a1.7 1.7 0 0 1 0 3.4Z" />
+                </svg>
+                {DISTRICT_NAME[PLACE_DISTRICT[stop.id]]} District
+              </span>
+            )}
+          </div>
+
+          <p className="relative mt-2 text-[0.92rem] leading-snug text-white/75">{stop ? stop.note : tour.subtitle}</p>
+
+          {/* journey progress */}
+          <div className="relative mt-3.5 h-1 overflow-hidden rounded-full bg-white/10">
+            <span
+              className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-ocean via-sun-light to-sun transition-[width] duration-700 ease-out"
+              style={{ width: `${Math.round((v.done ? 1 : Math.min(1, v.reached / n)) * 100)}%` }}
+            />
+          </div>
         </div>
 
         <ol className="mt-3 flex flex-wrap gap-1.5">
@@ -656,10 +685,10 @@ export default function TourMap({
                 key={i}
                 className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.68rem] font-semibold transition-all duration-500 ${
                   i === v.active
-                    ? "scale-105 border-sun bg-sun text-navy-950"
+                    ? "scale-105 border-sun bg-sun text-navy-950 shadow-[0_6px_16px_-6px_rgba(247,148,29,0.7)]"
                     : reached
-                      ? "border-sun/40 bg-sun/20 text-[#8a4a00] backdrop-blur"
-                      : "border-white/80 bg-white/50 text-navy-900/55 shadow-sm backdrop-blur"
+                      ? "border-navy-900/15 bg-navy-900 text-white"
+                      : "border-navy-900/10 bg-navy-900/[0.04] text-navy-900/60"
                 }`}
               >
                 <span className="tabular-nums opacity-70">{i + 1}</span>
