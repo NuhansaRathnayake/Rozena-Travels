@@ -91,24 +91,6 @@ function sample(geo: Geo, tl: { phases: Phase[]; total: number }, e: number): Sa
 }
 
 
-/** Pale road network drawn on the land, like a tourist map. */
-const ROADS: PlaceId[][] = [
-  ["negombo", "colombo", "bentota", "galle", "mirissa", "tangalle", "yala"],
-  ["colombo", "kandy", "dambulla", "anuradhapura", "jaffna"],
-  ["kandy", "nuwaraeliya", "ella", "yala"],
-  ["ella", "udawalawe", "tangalle"],
-  ["dambulla", "polonnaruwa", "trincomalee"],
-  ["anuradhapura", "trincomalee"],
-  ["colombo", "udawalawe"],
-];
-/** Little palms along the coast and hills in the middle (lon, lat). */
-const PALMS: [number, number][] = [
-  [79.86, 8.0], [79.9, 7.55], [80.05, 6.55], [80.55, 5.97], [81.2, 8.35], [81.72, 7.45], [81.6, 6.7], [80.0, 9.4], [81.15, 7.95],
-];
-const MOUNTS: [number, number][] = [
-  [80.78, 7.12], [80.62, 6.88], [80.88, 6.82], [80.45, 7.1], [81.0, 7.05], [80.7, 7.42],
-];
-
 /** Rounded polyline through the given points. */
 function smooth(pts: Pt[]): string {
   if (pts.length < 3) return `M${pts.map((q) => q.join(",")).join("L")}`;
@@ -121,8 +103,6 @@ function smooth(pts: Pt[]): string {
   const last = pts[pts.length - 1];
   return d + `L${last[0]},${last[1]}`;
 }
-const ROAD_D = ROADS.map((r) => smooth(r.map((id) => project(PLACES[id].lon, PLACES[id].lat)))).join("");
-
 /** District capitals marked and named on the map, like a tourist map (label goes left or right of the dot). */
 const TOWNS: { id: string; name: string; lon: number; lat: number; side: "l" | "r" }[] = [
   { id: "jaffna", name: "Jaffna", lon: 80.0255, lat: 9.6615, side: "l" },
@@ -354,9 +334,6 @@ export default function TourMap({
 
   const reachedDistricts = new Set(tour.stops.slice(0, v.reached).map((st) => PLACE_DISTRICT[st.id]));
   const activeDistrict = v.active >= 0 ? PLACE_DISTRICT[tour.stops[v.active].id] : null;
-  const hl = project(80.75, 7.0);
-  const kn = project(80.75, 7.45);
-  const dry = project(81.1, 8.4);
   const [route0] = g ? [g.pts[0]] : [[0, 0]];
 
   return (
@@ -369,104 +346,73 @@ export default function TourMap({
           aria-label={`Route map for ${tour.name}`}
         >
           <defs>
-            <linearGradient id={`${uid}land`} x1="0.2" y1="0" x2="0.8" y2="1">
-              <stop offset="0" stopColor="#d8edbd" />
-              <stop offset="0.5" stopColor="#bfe19c" />
-              <stop offset="1" stopColor="#aedb8c" />
+            <linearGradient id={`${uid}land`} x1="0.15" y1="0" x2="0.85" y2="1">
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="0.6" stopColor="#f6fbfa" />
+              <stop offset="1" stopColor="#e9f5f2" />
             </linearGradient>
             <linearGradient id={`${uid}route`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#ffb457" />
               <stop offset="1" stopColor="#f26a00" />
             </linearGradient>
-            <radialGradient id={`${uid}hl`} cx={hl[0]} cy={hl[1]} r="130" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#6fb55a" stopOpacity="0.6" />
-              <stop offset="1" stopColor="#6fb55a" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id={`${uid}kn`} cx={kn[0]} cy={kn[1]} r="70" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#5aa84c" stopOpacity="0.45" />
-              <stop offset="1" stopColor="#5aa84c" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id={`${uid}dry`} cx={dry[0]} cy={dry[1]} r="150" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#f3f6c8" stopOpacity="0.8" />
-              <stop offset="1" stopColor="#f3f6c8" stopOpacity="0" />
-            </radialGradient>
             <clipPath id={`${uid}clip`}>
               <path d={LAND_PATH} />
             </clipPath>
-            {/* soft mottling so the land looks like painted terrain */}
-            <filter id={`${uid}terrain`} x="0" y="0" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="7" />
-              <feColorMatrix type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.38  0 0 0 0 0.12  0 0 0 1.1 -0.32" />
-            </filter>
+            {/* the sea is painted: soft pigment whose edge wanders like watercolour on wet paper */}
             {(
               [
-                ["L", 18],
-                ["M", 8],
-                ["S", 2.5],
+                ["wA", 15, 46],
+                ["wB", 9, 30],
+                ["wC", 4, 14],
               ] as const
-            ).map(([k, sd]) => (
-              <filter key={k} id={`${uid}b${k}`} filterUnits="userSpaceOnUse" x={VB.x - 80} y={VB.y - 80} width={VB.w + 160} height={VB.h + 160}>
-                <feGaussianBlur stdDeviation={sd} />
+            ).map(([k, sd, disp], i) => (
+              <filter key={k} id={`${uid}${k}`} filterUnits="userSpaceOnUse" x={VB.x - 140} y={VB.y - 140} width={VB.w + 280} height={VB.h + 280}>
+                <feTurbulence type="fractalNoise" baseFrequency={0.011 + i * 0.004} numOctaves="4" seed={11 + i * 5} result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale={disp} xChannelSelector="R" yChannelSelector="G" result="d" />
+                <feGaussianBlur in="d" stdDeviation={sd} />
               </filter>
             ))}
             <filter id={`${uid}shadow`} filterUnits="userSpaceOnUse" x={VB.x - 40} y={VB.y - 40} width={VB.w + 80} height={VB.h + 80}>
-              <feGaussianBlur stdDeviation="3" />
+              <feGaussianBlur stdDeviation="4" />
             </filter>
-            <g id={`${uid}palm`}>
-              <path d="M0 0 Q2 -9 1 -17" fill="none" stroke="#8a6a3a" strokeWidth="2.2" strokeLinecap="round" />
-              <g fill="none" stroke="#2c7a34" strokeWidth="2.6" strokeLinecap="round">
-                <path d="M1 -17 q-9 -2 -12 6" />
-                <path d="M1 -17 q-5 -9 -12 -6" />
-                <path d="M1 -17 q5 -9 12 -5" />
-                <path d="M1 -17 q9 -2 12 6" />
-                <path d="M1 -17 q0 -7 0 -10" />
-              </g>
-            </g>
-            <g id={`${uid}mount`}>
-              <path d="M-10 0 L-1 -14 L10 0 Z" fill="#6e9a45" />
-              <path d="M-1 -14 L10 0 L2 0 Z" fill="#46742f" />
-              <path d="M-5 0 L4 -9 L13 0 Z" fill="#7aa84e" opacity="0.9" />
-            </g>
+            {/* depth contours: thin rings that follow the coast outwards */}
+            {[58, 104, 156].map((w) => (
+              <mask key={w} id={`${uid}ring${w}`} maskUnits="userSpaceOnUse" x={VB.x - 140} y={VB.y - 140} width={VB.w + 280} height={VB.h + 280}>
+                <path d={LAND_PATH} fill="none" stroke="#fff" strokeWidth={w} strokeLinejoin="round" />
+                <path d={LAND_PATH} fill="none" stroke="#000" strokeWidth={w - 1.6} strokeLinejoin="round" />
+              </mask>
+            ))}
           </defs>
 
-          {/* a small blue shade of sea around the coast */}
-          <path d={LAND_PATH} fill="none" stroke="#8fd0f2" strokeWidth="96" strokeOpacity="0.55" strokeLinejoin="round" filter={`url(#${uid}bL)`} />
-          <path d={LAND_PATH} fill="none" stroke="#52b6ea" strokeWidth="38" strokeOpacity="0.68" strokeLinejoin="round" filter={`url(#${uid}bM)`} />
-          <path d={LAND_PATH} fill="none" stroke="#2b92d6" strokeWidth="12" strokeOpacity="0.55" strokeLinejoin="round" filter={`url(#${uid}bS)`} />
+          {/* sea: a pale mist, then deepening teal towards the shore */}
+          <path d={LAND_PATH} fill="none" stroke="#bfe8e1" strokeWidth="190" strokeOpacity="0.5" strokeLinejoin="round" filter={`url(#${uid}wA)`} />
+          <path d={LAND_PATH} fill="none" stroke="#5cc3b3" strokeWidth="104" strokeOpacity="0.55" strokeLinejoin="round" filter={`url(#${uid}wB)`} />
+          <path d={LAND_PATH} fill="none" stroke="#1a9b97" strokeWidth="40" strokeOpacity="0.62" strokeLinejoin="round" filter={`url(#${uid}wC)`} />
+          <path d={LAND_PATH} fill="none" stroke="#0c6f7d" strokeWidth="11" strokeOpacity="0.5" strokeLinejoin="round" filter={`url(#${uid}wC)`} />
+          {[58, 104, 156].map((w, i) => (
+            <rect key={w} x={VB.x - 140} y={VB.y - 140} width={VB.w + 280} height={VB.h + 280} fill="#ffffff" fillOpacity={0.5 - i * 0.12} mask={`url(#${uid}ring${w})`} />
+          ))}
 
-          {/* land: sand shore, green country, shaded hills */}
-          <path d={LAND_PATH} fill="#3b6b2a" opacity="0.35" transform="translate(2.5 4)" filter={`url(#${uid}shadow)`} />
-          <path d={LAND_PATH} fill={`url(#${uid}land)`} stroke="#ecdca8" strokeWidth="7" strokeLinejoin="round" />
+          {/* land: clean white with a soft lift off the water */}
+          <path d={LAND_PATH} fill="#06424d" opacity="0.38" transform="translate(2 5)" filter={`url(#${uid}shadow)`} />
+          <path d={LAND_PATH} fill={`url(#${uid}land)`} stroke="#ffffff" strokeWidth="4" strokeLinejoin="round" />
           <g clipPath={`url(#${uid}clip)`}>
-            <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill={`url(#${uid}dry)`} />
-            <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill={`url(#${uid}hl)`} />
-            <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill={`url(#${uid}kn)`} />
-            <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} filter={`url(#${uid}terrain)`} opacity="0.28" />
             {DISTRICTS.map((dd, i) => {
               const lit = reachedDistricts.has(dd.id);
               return (
                 <path
                   key={dd.id}
                   d={dd.d}
-                  fill={lit ? "#f7941d" : "#2f6b2a"}
-                  fillOpacity={dd.id === activeDistrict ? 0.34 : lit ? 0.2 : [0, 0.05, 0.1][i % 3]}
+                  fill={lit ? "#f7941d" : "#1a9b97"}
+                  fillOpacity={dd.id === activeDistrict ? 0.3 : lit ? 0.17 : [0, 0.035, 0.07][i % 3]}
                   style={{ transition: "fill-opacity 600ms ease, fill 600ms ease" }}
                 />
               );
             })}
             {DISTRICTS.map((dd) => (
-              <path key={dd.id} d={dd.d} fill="none" stroke="#4f8d45" strokeOpacity="0.8" strokeWidth="1.3" strokeLinejoin="round" />
+              <path key={dd.id} d={dd.d} fill="none" stroke="#a9cfc8" strokeOpacity="0.85" strokeWidth="1.1" strokeLinejoin="round" />
             ))}
-            <path d={ROAD_D} fill="none" stroke="#ffffff" strokeOpacity="0.95" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            {MOUNTS.map(([lo, la], i) => {
-              const [x, y] = project(lo, la);
-              return <use key={i} href={`#${uid}mount`} transform={`translate(${x} ${y}) scale(1.7)`} />;
-            })}
           </g>
-          {PALMS.map(([lo, la], i) => {
-            const [x, y] = project(lo, la);
-            return <use key={i} href={`#${uid}palm`} transform={`translate(${x} ${y}) scale(0.9)`} />;
-          })}
           <g fontSize="10.5" fontWeight="700" style={{ pointerEvents: "none" }}>
             {TOWNS.map((t) => {
               const [x, y] = project(t.lon, t.lat);
@@ -483,7 +429,7 @@ export default function TourMap({
                     x={x + (t.side === "r" ? gap : -gap)}
                     y={y + 3.5}
                     textAnchor={t.side === "r" ? "start" : "end"}
-                    fill={lit ? "#8a4a00" : "#12335c"}
+                    fill={lit ? "#b45f00" : "#12335c"}
                     stroke="#ffffff"
                     strokeWidth="3.2"
                     strokeLinejoin="round"
@@ -496,12 +442,12 @@ export default function TourMap({
               );
             })}
           </g>
-          <path d={LAND_PATH} fill="none" stroke="#9a8650" strokeOpacity="0.55" strokeWidth="1" strokeLinejoin="round" />
+          <path d={LAND_PATH} fill="none" stroke="#6fb9ae" strokeOpacity="0.8" strokeWidth="1" strokeLinejoin="round" />
 
           {g && (
             <g key={tour.slug}>
               {/* the planned route, faint */}
-              <path d={g.d} fill="none" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="2.2" strokeDasharray="2 8" strokeLinecap="round" />
+              <path d={g.d} fill="none" stroke="#0a2352" strokeOpacity="0.28" strokeWidth="2.2" strokeDasharray="2 8" strokeLinecap="round" />
               {/* white edge under the travelled route so it stands out on green */}
               <path
                 ref={glowRef}
