@@ -110,3 +110,20 @@ body {
     animation: none;
   }
 }
+
+/* section separators (Dividers.tsx) */
+@keyframes film-roll { to { transform: translateX(-48px); } }
+@keyframes film-roll-rev { from { transform: translateX(-48px); } to { transform: translateX(0); } }
+@keyframes wave-slide-a { to { transform: translateX(-480px); } }
+@keyframes wave-slide-b { to { transform: translateX(-360px); } }
+@keyframes wave-slide-c { to { transform: translateX(-300px); } }
+@keyframes boat-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+.film-roll { animation: film-roll 2.6s linear infinite; }
+.film-roll-rev { animation: film-roll-rev 2.6s linear infinite; }
+.wave-slow { animation: wave-slide-a 16s linear infinite; }
+.wave-mid { animation: wave-slide-b 10s linear infinite; }
+.wave-fast { animation: wave-slide-c 7s linear infinite; }
+.boat-bob { animation: boat-bob 3.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .film-roll, .film-roll-rev, .wave-slow, .wave-mid, .wave-fast, .boat-bob { animation: none; }
+}
