@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "motion/react";
 import { BUSINESS } from "@/lib/data";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export function Logo({ dark = false, large = false }: { dark?: boolean; large?: boolean }) {
   return (
-    <a href="/" className={`flex items-center ${large ? "gap-3.5" : "gap-3"}`} aria-label="Rozena Travels home">
+    <a href="/" translate="no" className={`notranslate flex items-center ${large ? "gap-3.5" : "gap-3"}`} aria-label="Rozena Travels home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/logo-icon.png" alt="" width={44} height={43} className={`w-auto drop-shadow-lg ${large ? "h-12 sm:h-16" : "h-11"}`} />
       <span className="leading-none">
@@ -65,6 +66,7 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="flex items-center gap-3">
+          <LanguageSwitcher />
           <a
             href="/#plan"
             className="hidden rounded-full bg-sun px-6 py-3 text-[0.95rem] font-bold text-navy-950 shadow-lg shadow-sun/30 transition hover:-translate-y-0.5 hover:bg-sun-light sm:block"
