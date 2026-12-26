@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { LAND_PATH, project } from "@/lib/map";
 import { PLACES, type PlaceId, type Tour } from "@/lib/tours";
-import Illustration from "./Illustrations";
 import { DISTRICTS, PLACE_DISTRICT } from "@/lib/districts";
 
 /** Visible window of the generated map (the full canvas is 760 x 860). */
@@ -154,6 +153,90 @@ const TOWNS: { id: string; name: string; lon: number; lat: number; side: "l" | "
 ].map((t) => ({ ...t, side: t.side as "l" | "r" }));
 const DISTRICT_NAME = Object.fromEntries(DISTRICTS.map((d) => [d.id, d.name]));
 
+/** Artwork for destinations (files in /public/destinations). */
+const ICONS: Partial<Record<PlaceId, string>> = {
+  dambulla: "dambulla", yala: "yala", weligama: "weligama", galle: "galle", ahungalla: "ahungalla",
+  habarana: "habarana", minneriya: "habarana", kalpitiya: "kalpitiya", tangalle: "tangalle",
+  polonnaruwa: "polonnaruwa", sigiriya: "sigiriya", trincomalee: "trincomalee", jaffna: "jaffna",
+  anuradhapura: "anuradhapura", wilpattu: "wilpattu", mirissa: "mirissa", haputale: "haputale",
+  nallathanniya: "nallathanniya", kitulgala: "kitulgala", colombo: "colombo", bentota: "bentota",
+};
+
+type Callout = { left: number; top: number; w: number; h: number; s: number; px: number; py: number; name: string; icon?: string; compact: boolean; hidden: boolean };
+
+/**
+ * Where each destination's icon + name sits around its stop. Every stop is placed up front, in route
+ * order, so nothing moves when later stops appear; icons avoid each other, the markers and the map edge,
+ * and prefer to sit outward from the middle of the island.
+ */
+function layoutCallouts(tour: Tour, pts: Pt[], size: { w: number; h: number }): Callout[] {
+  const sx = size.w / VB.w;
+  const sy = size.h / VB.h;
+  const P = pts.map((q) => [(q[0] - VB.x) * sx, (q[1] - VB.y) * sy] as Pt);
+  const mid = project(80.7, 7.8);
+  const C: Pt = [(mid[0] - VB.x) * sx, (mid[1] - VB.y) * sy];
+  const compact = size.w < 420; // phones: icon + small name tag only
+  const S = compact ? 46 : 72;
+  const placed: { l: number; t: number; r: number; b: number }[] = [];
+  // plain town names on the map (the ones not hidden under a stop), to keep icons off them
+  const labels = TOWNS.flatMap((t) => {
+    const q = project(t.lon, t.lat);
+    const x = (q[0] - VB.x) * sx;
+    const y = (q[1] - VB.y) * sy;
+    if (P.some((m) => Math.hypot(m[0] - x, m[1] - y) < 22)) return [];
+    const len = t.name.length * 6.2;
+    return [t.side === "r" ? { l: x + 4, t: y - 8, r: x + 10 + len, b: y + 8 } : { l: x - 10 - len, t: y - 8, r: x - 4, b: y + 8 }];
+  });
+  const inside = (pt: Pt, l: number, t: number, r: number, b: number, pad: number) =>
+    pt[0] > l - pad && pt[0] < r + pad && pt[1] > t - pad && pt[1] < b + pad;
+
+  return tour.stops.map((st, i) => {
+    const place = PLACES[st.id];
+    const icon = ICONS[st.id];
+    const s = icon ? S : 0;
+    if (compact && !icon) {
+      // no artwork for this stop: the numbered marker and the list below name it
+      return { left: 0, top: 0, w: 0, h: 0, s: 0, px: P[i][0], py: P[i][1], name: place.name, compact, hidden: true };
+    }
+    const w = compact ? Math.max(s, place.name.length * 5.3 + 14) : Math.max(s, place.name.length * 6.4 + 42); // name tag (desktop: incl. the stop-number badge)
+    const h = s + (compact ? 17 : 22);
+    const base = Math.max(w, h) / 2 + 18;
+    const out: Pt = [P[i][0] - C[0], P[i][1] - C[1]];
+    const om = Math.hypot(out[0], out[1]) || 1;
+    let best = { score: Infinity, l: 0, t: 0 };
+    for (const D of [base, base + 30, base + 62, base + 98]) {
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * Math.PI * 2;
+        const dx = Math.cos(a);
+        const dy = Math.sin(a);
+        const l = P[i][0] + dx * D - w / 2;
+        const t = P[i][1] + dy * D - h / 2;
+        const r = l + w;
+        const b = t + h;
+        let score = (D - base) * 0.5 - ((dx * out[0] + dy * out[1]) / om) * 10;
+        score += (Math.max(0, 2 - l) + Math.max(0, r - size.w + 2) + Math.max(0, 2 - t) + Math.max(0, b - size.h + 22)) * 60; // stay inside the map; the caption overlaps the bottom edge
+        if (inside(P[i], l, t, r, b, 14)) score += 1000;
+        P.forEach((q, j) => {
+          if (j !== i && inside(q, l, t, r, b, 14)) score += 400;
+        });
+        for (const o of placed) {
+          const ox = Math.min(r + 4, o.r) - Math.max(l - 4, o.l);
+          const oy = Math.min(b + 4, o.b) - Math.max(t - 4, o.t);
+          if (ox > 0 && oy > 0) score += (ox * oy) / 40 + 600;
+        }
+        for (const o of labels) {
+          const ox = Math.min(r, o.r) - Math.max(l, o.l);
+          const oy = Math.min(b, o.b) - Math.max(t, o.t);
+          if (ox > 0 && oy > 0) score += (ox * oy) / 30 + 40;
+        }
+        if (score < best.score) best = { score, l, t };
+      }
+    }
+    placed.push({ l: best.l, t: best.t, r: best.l + w, b: best.t + h });
+    return { left: best.l, top: best.t, w, h, s, px: P[i][0], py: P[i][1], name: place.name, icon, compact, hidden: false };
+  });
+}
+
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
 export default function TourMap({
@@ -192,7 +275,14 @@ export default function TourMap({
     setView({ slug: tour.slug, reached: 0, active: -1, done: false });
   }, [tour]);
 
-  // Keep bubble placement in sync with the rendered map size.
+  useEffect(() => {
+    tour.stops.forEach((st) => {
+      const f = ICONS[st.id];
+      if (f) new Image().src = `/destinations/${f}.webp`;
+    });
+  }, [tour]);
+
+  // Keep icon placement in sync with the rendered map size.
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
@@ -260,22 +350,7 @@ export default function TourMap({
   const stop = shown >= 0 ? tour.stops[shown] : null;
   const place = stop ? PLACES[stop.id] : null;
 
-  // Bubble with the destination illustration, kept inside the map frame.
-  let bubble: { left: number; top: number; bw: number; side: "left" | "right" } | null = null;
-  if (g && v.active >= 0) {
-    const [bx, by] = g.pts[v.active];
-    const px = ((bx - VB.x) / VB.w) * size.w;
-    const py = ((by - VB.y) / VB.h) * size.h;
-    const bw = size.w < 420 ? 96 : 118;
-    const bh = bw * 0.75 + 30;
-    let side: "left" | "right" = px < size.w * 0.5 ? "left" : "right";
-    // flip to the other side when there is no room, so the bubble never covers its own marker
-    if (side === "left" && px - bw - 20 < 8) side = "right";
-    else if (side === "right" && px + 20 + bw > size.w - 8) side = "left";
-    const left = clamp(side === "left" ? px - bw - 20 : px + 20, 8, size.w - bw - 8);
-    const top = clamp(py - bh / 2, 8, size.h - bh - 8);
-    bubble = { left, top, bw, side };
-  }
+  const callouts = g ? layoutCallouts(tour, g.pts, size) : [];
 
   const reachedDistricts = new Set(tour.stops.slice(0, v.reached).map((st) => PLACE_DISTRICT[st.id]));
   const activeDistrict = v.active >= 0 ? PLACE_DISTRICT[tour.stops[v.active].id] : null;
@@ -397,7 +472,9 @@ export default function TourMap({
               const [x, y] = project(t.lon, t.lat);
               const lit = reachedDistricts.has(t.id);
               // push the name clear of a numbered route marker sitting on this town
-              const covered = g?.marks.some((m) => Math.hypot(m[0] - x, m[1] - y) < 20) ?? false;
+              const at = g ? g.marks.findIndex((m) => Math.hypot(m[0] - x, m[1] - y) < 20) : -1;
+              if (at >= 0 && at < v.reached) return null; // its icon and name are shown instead
+              const covered = at >= 0;
               const gap = covered ? 19 : 7;
               return (
                 <g key={t.id}>
@@ -490,32 +567,73 @@ export default function TourMap({
           )}
         </svg>
 
-        {/* destination picture that pops up when the route reaches a stop */}
-        <AnimatePresence mode="wait">
-          {bubble && g && (
-            <motion.div
-              key={`${tour.slug}-${v.active}`}
-              className="pointer-events-none absolute z-10"
-              style={{
-                left: bubble.left,
-                top: bubble.top,
-                width: bubble.bw,
-                transformOrigin: bubble.side === "left" ? "right center" : "left center",
-              }}
-              initial={{ opacity: 0, scale: 0.55, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.85 }}
-              transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            >
-              <div className="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-2xl shadow-navy-900/30">
-                <Illustration kind={PLACES[tour.stops[v.active].id].kind} className="block w-full" />
-                <p className="truncate px-2.5 py-1.5 text-center text-[0.68rem] font-bold tracking-wide text-navy-900">
-                  {PLACES[tour.stops[v.active].id].name}
-                </p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* each destination's icon and name appears when the route reaches it, and stays */}
+        {g && (
+          <div className="pointer-events-none absolute inset-0 z-10">
+            <svg className="absolute inset-0 h-full w-full overflow-visible">
+              {callouts.map((c, i) => {
+                if (i >= v.reached || c.hidden) return null;
+                const nx = clamp(c.px, c.left, c.left + c.w);
+                const ny = clamp(c.py, c.top, c.top + c.h);
+                const len = Math.hypot(nx - c.px, ny - c.py);
+                if (len < 16) return null;
+                const k = 11 / len; // start just outside the stop marker
+                return (
+                  <line
+                    key={`${tour.slug}-l${i}`}
+                    x1={c.px + (nx - c.px) * k}
+                    y1={c.py + (ny - c.py) * k}
+                    x2={nx}
+                    y2={ny}
+                    stroke="#0a2352"
+                    strokeOpacity="0.5"
+                    strokeWidth="1.4"
+                    strokeDasharray="3 3"
+                    strokeLinecap="round"
+                  />
+                );
+              })}
+            </svg>
+            {callouts.map((c, i) =>
+              i < v.reached && !c.hidden ? (
+                <motion.div
+                  key={`${tour.slug}-${i}`}
+                  className="absolute"
+                  style={{ left: c.left, top: c.top, width: c.w, transformOrigin: `${c.px - c.left}px ${c.py - c.top}px` }}
+                  initial={{ opacity: 0, scale: 0.25 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 230, damping: 17 }}
+                >
+                  {c.icon && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`/destinations/${c.icon}.webp`}
+                      alt=""
+                      width={c.s}
+                      height={c.s}
+                      decoding="async"
+                      className="mx-auto block drop-shadow-[0_6px_7px_rgba(10,35,82,0.35)]"
+                      style={{ width: c.s, height: c.s }}
+                    />
+                  )}
+                  {c.compact && (
+                    <b className="absolute left-0 top-0 z-10 grid h-[17px] w-[17px] place-items-center rounded-full bg-sun text-[10px] font-extrabold text-navy-950 ring-2 ring-white" style={{ left: (c.w - c.s) / 2 - 3 }}>
+                      {i + 1}
+                    </b>
+                  )}
+                  <span
+                    className={`mx-auto mt-0.5 flex w-max items-center rounded-full bg-white/90 font-bold leading-tight text-navy-900 shadow-md ring-1 ring-navy-900/10 ${
+                      c.compact ? "px-2 py-px text-[9.5px]" : "gap-1.5 py-0.5 pl-0.5 pr-2.5 text-[11px]"
+                    }`}
+                  >
+                    {!c.compact && <b className="grid h-[18px] w-[18px] place-items-center rounded-full bg-sun text-[10px] font-extrabold text-navy-950">{i + 1}</b>}
+                    {c.name}
+                  </span>
+                </motion.div>
+              ) : null,
+            )}
+          </div>
+        )}
       </div>
 
       {/* what is happening on the route right now */}
