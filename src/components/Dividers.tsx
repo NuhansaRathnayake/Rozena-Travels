@@ -100,7 +100,7 @@ export default function SectionDivider({ from, to, title }: { from: Tone; to: To
         WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 var(--fade))",
       }}
     >
-      <div ref={box} className="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:pb-20 sm:pt-12 md:px-8">
+      <div ref={box} className="mx-auto max-w-7xl px-5 pb-16 pt-16 sm:pb-20 sm:pt-24 md:px-8">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-7">
           <motion.p
             initial={{ opacity: 0, y: 14 }}

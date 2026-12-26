@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { img } from "@/lib/data";
 import { PLACES, TOURS, nightsOf, type Tour } from "@/lib/tours";
-import { Photo, Reveal, SectionLabel, SplitWords } from "./ui";
+import { Photo } from "./ui";
 import TourMap from "./TourMap";
 import TourDrawer from "./TourDrawer";
 
@@ -174,22 +174,8 @@ export default function Packages() {
   const tour = TOURS[index];
 
   return (
-    <section id="tours" className="relative overflow-x-clip bg-white py-28 text-navy-950 md:py-36">
+    <section id="tours" className="relative overflow-x-clip bg-white pb-28 pt-4 text-navy-950 md:pb-36 md:pt-6">
       <div ref={sectionRef} className="relative mx-auto max-w-7xl px-5 md:px-8">
-        <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <SectionLabel>Tour packages</SectionLabel>
-            <h2 className="max-w-2xl font-display text-4xl font-semibold leading-[1.05] text-navy-950 sm:text-5xl lg:text-6xl">
-              <SplitWords text="Nine ways to meet the island" italic={["island"]} />
-            </h2>
-          </div>
-          <Reveal>
-            <p className="max-w-sm text-navy-900/70">
-              Watch each journey unfold across the island, then open the one that fits. Every itinerary can be customised to your dates and interests.
-            </p>
-          </Reveal>
-        </div>
-
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <TourMap tour={tour} play={inView} paused={details !== null} onDone={handleDone} />
