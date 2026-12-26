@@ -4,14 +4,14 @@ import { useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "motion/react";
 import { BUSINESS } from "@/lib/data";
 
-export function Logo({ dark = false }: { dark?: boolean }) {
+export function Logo({ dark = false, large = false }: { dark?: boolean; large?: boolean }) {
   return (
-    <a href="/" className="flex items-center gap-3" aria-label="Rozena Travels home">
+    <a href="/" className={`flex items-center ${large ? "gap-3.5" : "gap-3"}`} aria-label="Rozena Travels home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo-icon.png" alt="" width={44} height={43} className="h-11 w-auto drop-shadow-lg" />
+      <img src="/logo-icon.png" alt="" width={44} height={43} className={`w-auto drop-shadow-lg ${large ? "h-12 sm:h-16" : "h-11"}`} />
       <span className="leading-none">
-        <span className={`block text-xl font-extrabold tracking-tight ${dark ? "text-navy-900" : "text-white"}`}>ROZENA</span>
-        <span className="mt-1 flex items-center gap-1.5 text-[0.6rem] font-bold tracking-[0.38em] text-ocean-light">
+        <span className={`block font-extrabold tracking-tight ${large ? "text-2xl sm:text-[1.7rem]" : "text-xl"} ${dark ? "text-navy-900" : "text-white"}`}>ROZENA</span>
+        <span className={`mt-1 flex items-center gap-1.5 font-bold text-ocean-light ${large ? "text-[0.68rem] tracking-[0.4em] sm:text-[0.74rem]" : "text-[0.6rem] tracking-[0.38em]"}`}>
           <i className="h-0.5 w-3 rounded bg-sun" />
           TRAVELS
           <i className="h-0.5 w-3 rounded bg-sun" />
@@ -50,14 +50,13 @@ export default function Navbar() {
         solid ? "bg-navy-950/70 backdrop-blur-xl border-b border-white/10" : ""
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-        <Logo />
-        <ul className="hidden items-center gap-8 text-sm font-medium text-white/80 lg:flex">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:py-5 md:px-8">
+        <Logo large />
+        <ul className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1.5 text-[0.95rem] font-medium text-white/85 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl lg:flex">
           {LINKS.map(([l, h]) => (
             <li key={h}>
-              <a href={h} className="group relative py-1 transition-colors hover:text-white">
+              <a href={h} className="block rounded-full px-5 py-2.5 transition-colors duration-300 hover:bg-white/15 hover:text-white">
                 {l}
-                <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-sun transition-transform duration-300 group-hover:scale-x-100" />
               </a>
             </li>
           ))}
@@ -65,7 +64,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="/#plan"
-            className="hidden rounded-full bg-sun px-5 py-2.5 text-sm font-bold text-navy-950 shadow-lg shadow-sun/30 transition hover:-translate-y-0.5 hover:bg-sun-light sm:block"
+            className="hidden rounded-full bg-sun px-6 py-3 text-[0.95rem] font-bold text-navy-950 shadow-lg shadow-sun/30 transition hover:-translate-y-0.5 hover:bg-sun-light sm:block"
           >
             Plan my trip
           </a>
