@@ -177,7 +177,7 @@ export default function Packages() {
     <section id="tours" className="relative overflow-x-clip bg-white pb-28 pt-12 text-navy-950 md:pb-36 md:pt-20">
       <div ref={sectionRef} className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:order-2 lg:col-span-6">
+          <div className="lg:order-2 lg:col-span-6 lg:pl-10 xl:pl-16">
             <TourMap tour={tour} play={inView} paused={details !== null} onDone={handleDone} />
           </div>
 
