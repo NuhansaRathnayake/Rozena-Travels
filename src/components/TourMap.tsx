@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { LAND_PATH, project } from "@/lib/map";
 import { PLACES, type PlaceId, type Tour } from "@/lib/tours";
 import Illustration from "./Illustrations";
+import { DISTRICTS, PLACE_DISTRICT } from "@/lib/districts";
 
 /** Visible window of the generated map (the full canvas is 760 x 860). */
 const VB = { x: 40, y: 30, w: 680, h: 810 };
@@ -122,6 +123,36 @@ function smooth(pts: Pt[]): string {
   return d + `L${last[0]},${last[1]}`;
 }
 const ROAD_D = ROADS.map((r) => smooth(r.map((id) => project(PLACES[id].lon, PLACES[id].lat)))).join("");
+
+/** District capitals marked and named on the map, like a tourist map (label goes left or right of the dot). */
+const TOWNS: { id: string; name: string; lon: number; lat: number; side: "l" | "r" }[] = [
+  { id: "jaffna", name: "Jaffna", lon: 80.0255, lat: 9.6615, side: "l" },
+  { id: "kilinochchi", name: "Kilinochchi", lon: 80.3984, lat: 9.3803, side: "r" },
+  { id: "mannar", name: "Mannar", lon: 79.9042, lat: 8.981, side: "l" },
+  { id: "mullaitivu", name: "Mullaitivu", lon: 80.8142, lat: 9.2671, side: "r" },
+  { id: "vavuniya", name: "Vavuniya", lon: 80.4975, lat: 8.7514, side: "r" },
+  { id: "puttalam", name: "Puttalam", lon: 79.8283, lat: 8.0362, side: "l" },
+  { id: "anuradhapura", name: "Anuradhapura", lon: 80.4037, lat: 8.3114, side: "l" },
+  { id: "trincomalee", name: "Trincomalee", lon: 81.2152, lat: 8.5874, side: "r" },
+  { id: "polonnaruwa", name: "Polonnaruwa", lon: 81.0188, lat: 7.9403, side: "r" },
+  { id: "kurunegala", name: "Kurunegala", lon: 80.3647, lat: 7.4863, side: "l" },
+  { id: "matale", name: "Matale", lon: 80.6234, lat: 7.4675, side: "r" },
+  { id: "kandy", name: "Kandy", lon: 80.6337, lat: 7.2906, side: "r" },
+  { id: "batticaloa", name: "Batticaloa", lon: 81.7, lat: 7.7167, side: "r" },
+  { id: "ampara", name: "Ampara", lon: 81.6747, lat: 7.2975, side: "r" },
+  { id: "gampaha", name: "Gampaha", lon: 79.9942, lat: 7.0873, side: "l" },
+  { id: "colombo", name: "Colombo", lon: 79.8612, lat: 6.9271, side: "l" },
+  { id: "kegalle", name: "Kegalle", lon: 80.3464, lat: 7.2513, side: "l" },
+  { id: "nuwaraeliya", name: "Nuwara Eliya", lon: 80.7891, lat: 6.9497, side: "l" },
+  { id: "badulla", name: "Badulla", lon: 81.055, lat: 6.9934, side: "r" },
+  { id: "monaragala", name: "Monaragala", lon: 81.35, lat: 6.8714, side: "r" },
+  { id: "kalutara", name: "Kalutara", lon: 79.9607, lat: 6.5854, side: "l" },
+  { id: "ratnapura", name: "Ratnapura", lon: 80.4037, lat: 6.7056, side: "l" },
+  { id: "galle", name: "Galle", lon: 80.217, lat: 6.0535, side: "l" },
+  { id: "matara", name: "Matara", lon: 80.555, lat: 5.9549, side: "r" },
+  { id: "hambantota", name: "Hambantota", lon: 81.1212, lat: 6.1241, side: "r" },
+].map((t) => ({ ...t, side: t.side as "l" | "r" }));
+const DISTRICT_NAME = Object.fromEntries(DISTRICTS.map((d) => [d.id, d.name]));
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
@@ -246,6 +277,8 @@ export default function TourMap({
     bubble = { left, top, bw, side };
   }
 
+  const reachedDistricts = new Set(tour.stops.slice(0, v.reached).map((st) => PLACE_DISTRICT[st.id]));
+  const activeDistrict = v.active >= 0 ? PLACE_DISTRICT[tour.stops[v.active].id] : null;
   const hl = project(80.75, 7.0);
   const kn = project(80.75, 7.45);
   const dry = project(81.1, 8.4);
@@ -334,6 +367,21 @@ export default function TourMap({
             <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill={`url(#${uid}hl)`} />
             <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill={`url(#${uid}kn)`} />
             <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} filter={`url(#${uid}terrain)`} opacity="0.28" />
+            {DISTRICTS.map((dd, i) => {
+              const lit = reachedDistricts.has(dd.id);
+              return (
+                <path
+                  key={dd.id}
+                  d={dd.d}
+                  fill={lit ? "#f7941d" : "#2f6b2a"}
+                  fillOpacity={dd.id === activeDistrict ? 0.34 : lit ? 0.2 : [0, 0.05, 0.1][i % 3]}
+                  style={{ transition: "fill-opacity 600ms ease, fill 600ms ease" }}
+                />
+              );
+            })}
+            {DISTRICTS.map((dd) => (
+              <path key={dd.id} d={dd.d} fill="none" stroke="#4f8d45" strokeOpacity="0.8" strokeWidth="1.3" strokeLinejoin="round" />
+            ))}
             <path d={ROAD_D} fill="none" stroke="#ffffff" strokeOpacity="0.95" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             {MOUNTS.map(([lo, la], i) => {
               const [x, y] = project(lo, la);
@@ -344,6 +392,33 @@ export default function TourMap({
             const [x, y] = project(lo, la);
             return <use key={i} href={`#${uid}palm`} transform={`translate(${x} ${y}) scale(0.9)`} />;
           })}
+          <g fontSize="10.5" fontWeight="700" style={{ pointerEvents: "none" }}>
+            {TOWNS.map((t) => {
+              const [x, y] = project(t.lon, t.lat);
+              const lit = reachedDistricts.has(t.id);
+              // push the name clear of a numbered route marker sitting on this town
+              const covered = g?.marks.some((m) => Math.hypot(m[0] - x, m[1] - y) < 20) ?? false;
+              const gap = covered ? 19 : 7;
+              return (
+                <g key={t.id}>
+                  <circle cx={x} cy={y} r="2.6" fill="#0a2352" fillOpacity="0.85" stroke="#ffffff" strokeWidth="1.2" />
+                  <text
+                    x={x + (t.side === "r" ? gap : -gap)}
+                    y={y + 3.5}
+                    textAnchor={t.side === "r" ? "start" : "end"}
+                    fill={lit ? "#8a4a00" : "#12335c"}
+                    stroke="#ffffff"
+                    strokeWidth="3.2"
+                    strokeLinejoin="round"
+                    paintOrder="stroke"
+                    opacity={lit ? 1 : 0.82}
+                  >
+                    {t.name}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
           <path d={LAND_PATH} fill="none" stroke="#9a8650" strokeOpacity="0.55" strokeWidth="1" strokeLinejoin="round" />
 
           {g && (
@@ -453,6 +528,7 @@ export default function TourMap({
           </p>
           <p className="relative mt-1.5 font-display text-xl font-semibold leading-tight text-navy-950">
             {stop && place ? place.name : "Getting ready to fly…"}
+            {stop && <span className="ml-2 font-sans text-xs font-semibold text-navy-900/50">{DISTRICT_NAME[PLACE_DISTRICT[stop.id]]} District</span>}
           </p>
           <p className="relative mt-1 text-sm leading-snug text-navy-900/70">{stop ? stop.note : tour.subtitle}</p>
         </div>
