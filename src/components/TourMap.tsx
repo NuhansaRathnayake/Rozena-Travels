@@ -635,7 +635,7 @@ export default function TourMap({
 
       {/* what is happening on the route right now */}
       <div className="relative z-10 mx-auto -mt-4 max-w-[700px] px-3 sm:px-6">
-        <div className="relative min-h-[5.5rem] overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-navy-900/80 via-navy-900/65 to-navy-800/55 px-6 py-4 shadow-[0_22px_50px_-20px_rgba(6,23,51,0.7),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl">
+        <div className="relative min-h-[5.5rem] overflow-hidden rounded-3xl border border-white/25 [text-shadow:0_1px_6px_rgba(6,23,51,0.55)] bg-gradient-to-br from-navy-800/62 via-navy-800/52 to-navy-800/45 px-6 py-4 shadow-[0_22px_50px_-22px_rgba(6,23,51,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl">
           <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/12 to-transparent" />
           <p className="relative flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.24em] text-sun">
             <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-sun" />
@@ -643,9 +643,9 @@ export default function TourMap({
           </p>
           <p className="relative mt-1.5 font-display text-xl font-semibold leading-tight text-white">
             {stop && place ? place.name : "Getting ready to fly…"}
-            {stop && <span className="ml-2 font-sans text-xs font-semibold text-white/60">{DISTRICT_NAME[PLACE_DISTRICT[stop.id]]} District</span>}
+            {stop && <span className="ml-2 font-sans text-xs font-semibold text-white/75">{DISTRICT_NAME[PLACE_DISTRICT[stop.id]]} District</span>}
           </p>
-          <p className="relative mt-1 text-sm leading-snug text-white/80">{stop ? stop.note : tour.subtitle}</p>
+          <p className="relative mt-1 text-sm leading-snug text-white/90">{stop ? stop.note : tour.subtitle}</p>
         </div>
 
         <ol className="mt-3 flex flex-wrap gap-1.5">
