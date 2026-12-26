@@ -50,7 +50,7 @@ export default function Navbar() {
         solid ? "bg-navy-950/70 backdrop-blur-xl border-b border-white/10" : ""
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:py-5 md:px-8">
+      <nav className="mx-auto flex max-w-[88rem] items-center justify-between px-5 py-4 sm:py-5 md:px-8">
         <Logo large />
         <ul className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1.5 text-[0.95rem] font-medium text-white/85 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl lg:flex">
           {LINKS.map(([l, h]) => (
