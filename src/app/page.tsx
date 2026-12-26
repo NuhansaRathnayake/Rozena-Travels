@@ -9,7 +9,7 @@ import Reels from "@/components/Reels";
 import Reviews from "@/components/Reviews";
 import Plan from "@/components/Plan";
 import Footer from "@/components/Footer";
-import { RouteDivider, SkylineDivider, HillsDivider, FilmDivider, WaveDivider } from "@/components/Dividers";
+import SectionDivider from "@/components/Dividers";
 
 export default function Home() {
   return (
@@ -18,15 +18,15 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <RouteDivider />
+        <SectionDivider from="white" to="white" title="Tour Packages" />
         <Packages />
-        <SkylineDivider />
+        <SectionDivider from="white" to="sand" title="Destinations" />
         <Destinations />
-        <HillsDivider />
+        <SectionDivider from="sand" to="navy900" title="The Journey" />
         <Journey />
-        <FilmDivider />
+        <SectionDivider from="navy900" to="navy950" title="Reels" />
         <Reels />
-        <WaveDivider />
+        <SectionDivider from="navy950" to="sand" title="Guest Reviews" />
         <Reviews />
         <Plan />
       </main>
