@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { CN, DE, ES, FR, GB, IT, NL, PT, RU, SA } from "country-flag-icons/react/3x2";
 
 /**
  * Language switcher. English is the site's own text; every other language is produced by
@@ -22,8 +23,14 @@ export const LANGUAGES = [
   { code: "es", native: "Español", name: "Spanish" },
 ] as const;
 
+const FLAGS: Record<string, typeof GB> = { en: GB, ar: SA, "zh-CN": CN, nl: NL, fr: FR, de: DE, it: IT, pt: PT, ru: RU, es: ES };
+
+function Flag({ code, className = "" }: { code: string; className?: string }) {
+  const F = FLAGS[code] ?? GB;
+  return <F aria-hidden className={`shrink-0 rounded-[3px] shadow-[0_0_0_1px_rgba(255,255,255,0.25)] ${className}`} />;
+}
+
 const CODES: string[] = LANGUAGES.map((l) => l.code);
-const SHORT: Record<string, string> = { "zh-CN": "中文" };
 
 function readCookie(): string {
   const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]*\/([^;]+)/);
@@ -119,14 +126,11 @@ export default function LanguageSwitcher() {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex h-11 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 text-[0.9rem] font-semibold text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl transition hover:bg-white/20 sm:px-4"
+        className="flex h-12 items-center gap-2.5 rounded-full border border-white/25 bg-white/10 pl-3.5 pr-3.5 text-[0.95rem] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl transition hover:bg-white/20 sm:pl-4 sm:pr-4"
       >
-        <svg viewBox="0 0 24 24" className="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" />
-        </svg>
-        <span className="hidden xl:inline">{SHORT[cur.code] ?? cur.code.toUpperCase()}</span>
-        <svg viewBox="0 0 12 12" className={`hidden h-2.5 w-2.5 transition-transform xl:block ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+        <Flag code={cur.code} className="h-[1.1rem] w-[1.65rem]" />
+        <span className="hidden md:inline">{cur.native}</span>
+        <svg viewBox="0 0 12 12" className={`h-2.5 w-2.5 transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
           <path d="m2 4.5 4 4 4-4" />
         </svg>
       </button>
@@ -153,9 +157,12 @@ export default function LanguageSwitcher() {
                       active ? "bg-white/10 text-white" : "text-white/80 hover:bg-white/10 hover:text-white"
                     }`}
                   >
-                    <span>
-                      <span className="block text-[0.95rem] font-semibold leading-tight">{l.native}</span>
-                      {l.native !== l.name && <span className="block text-[0.7rem] leading-tight text-white/45">{l.name}</span>}
+                    <span className="flex items-center gap-3">
+                      <Flag code={l.code} className="h-[1.05rem] w-[1.55rem]" />
+                      <span>
+                        <span className="block text-[0.95rem] font-semibold leading-tight">{l.native}</span>
+                        {l.native !== l.name && <span className="block text-[0.7rem] leading-tight text-white/45">{l.name}</span>}
+                      </span>
                     </span>
                     {active && (
                       <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-sun" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

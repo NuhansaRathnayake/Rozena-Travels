@@ -67,12 +67,6 @@ export default function Navbar() {
         </ul>
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
-          <a
-            href="/#plan"
-            className="hidden rounded-full bg-sun px-6 py-3 text-[0.95rem] font-bold text-navy-950 shadow-lg shadow-sun/30 transition hover:-translate-y-0.5 hover:bg-sun-light sm:block"
-          >
-            Plan my trip
-          </a>
           <button
             aria-label="Menu"
             aria-expanded={open}
