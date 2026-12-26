@@ -635,9 +635,8 @@ export default function TourMap({
 
       {/* what is happening on the route right now */}
       <div className="relative z-10 mx-auto -mt-4 max-w-[700px] px-3 sm:px-6">
-        <div className="relative min-h-[8.25rem] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-navy-900/90 via-navy-950/85 to-navy-900/80 py-4 pl-7 pr-5 shadow-[0_26px_55px_-24px_rgba(6,23,51,0.75),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl">
-          {/* brand accent rail + soft glow */}
-          <span className="pointer-events-none absolute inset-y-4 left-0 w-1 rounded-r-full bg-gradient-to-b from-sun via-sun-light to-ocean" />
+        <div className="relative min-h-[8.25rem] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-navy-900/90 via-navy-950/85 to-navy-900/80 px-6 py-4 shadow-[0_26px_55px_-24px_rgba(6,23,51,0.75),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl">
+          {/* soft glow */}
           <span className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-ocean/20 blur-3xl" />
           <span className="pointer-events-none absolute -bottom-16 left-10 h-32 w-48 rounded-full bg-sun/10 blur-3xl" />
 
