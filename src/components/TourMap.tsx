@@ -145,6 +145,7 @@ const ICONS: Partial<Record<PlaceId, string>> = {
   nallathanniya: "nallathanniya", kitulgala: "kitulgala", colombo: "colombo", bentota: "bentota",
   hortonplains: "hortonplains", sinharaja: "sinharaja", udawalawe: "udawalawe", ella: "ella", nuwaraeliya: "nuwaraeliya",
   kandy: "kandy", pinnawala: "pinnawala", negombo: "negombo", airport: "airport", bathalegala: "bathalegala",
+  knuckles: "knuckles", matale: "matale", nagadeepa: "nagadeepa",
 };
 
 type Callout = { left: number; top: number; w: number; h: number; s: number; px: number; py: number; name: string; icon?: string; compact: boolean; hidden: boolean };
