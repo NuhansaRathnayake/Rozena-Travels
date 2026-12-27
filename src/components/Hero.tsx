@@ -35,17 +35,24 @@ export default function Hero() {
 
   useEffect(() => {
     if (!needsTap) return;
+    // only gestures that browsers count as "activation" can switch sound on, so listen for those
     const unlock = () => {
       const v = videoRef.current;
-      if (v) {
-        v.muted = false;
-        setMuted(false);
-        setNeedsTap(false);
-        v.play().catch(() => {});
-      }
+      if (!v) return;
+      v.muted = false;
+      v.play().then(
+        () => {
+          setMuted(false);
+          setNeedsTap(false);
+        },
+        () => {
+          v.muted = true; // not a real activation: keep waiting for the next one
+          v.play().catch(() => {});
+        },
+      );
     };
-    const evs = ["pointerdown", "keydown", "touchstart"] as const;
-    evs.forEach((e) => window.addEventListener(e, unlock, { once: true, passive: true }));
+    const evs = ["click", "touchend", "keydown", "pointerup"] as const;
+    evs.forEach((e) => window.addEventListener(e, unlock, { passive: true }));
     return () => evs.forEach((e) => window.removeEventListener(e, unlock));
   }, [needsTap]);
 
@@ -131,7 +138,7 @@ export default function Hero() {
               aria-label={muted ? "Turn the sound on" : "Turn the sound off"}
               className={`group inline-flex items-center gap-3 rounded-full border py-2.5 pl-3 pr-5 text-sm font-semibold backdrop-blur transition ${
                 muted ? "border-white/35 bg-white/10 text-white hover:bg-white/20" : "border-sun/60 bg-sun/15 text-white hover:bg-sun/25"
-              }`}
+              } ${needsTap ? "animate-pulse" : ""}`}
             >
               <span className={`grid h-8 w-8 place-items-center rounded-full ${muted ? "bg-white/15" : "bg-sun text-navy-950"}`}>
                 {muted ? (
