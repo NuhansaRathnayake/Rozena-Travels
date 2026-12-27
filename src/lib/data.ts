@@ -11,6 +11,14 @@ export const BUSINESS = {
   whatsapp: "94707895077",
 };
 
+/** Social profiles. Leave a url empty until the real address is known: that icon
+ *  then shows but does not link anywhere (better than a wrong link). */
+export const SOCIALS = [
+  { id: "facebook", label: "Facebook", url: "" },
+  { id: "instagram", label: "Instagram", url: "" },
+  { id: "tripadvisor", label: "Tripadvisor", url: "" },
+] as const;
+
 export const img = (id: string, w = 1400) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&q=75&w=${w}`;
 

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { HERO } from "@/lib/data";
 import { Magnetic, SplitWords } from "./ui";
+import SocialRail from "./SocialRail";
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -141,6 +142,10 @@ export default function Hero() {
             </Magnetic>
           </div>
         </div>
+      </motion.div>
+
+      <motion.div style={{ opacity: fade }} className="pointer-events-none absolute inset-0 z-10">
+        <SocialRail />
       </motion.div>
 
       <motion.button
