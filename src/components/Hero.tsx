@@ -110,6 +110,8 @@ export default function Hero() {
       </motion.div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-navy-950/15" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/45 via-transparent to-transparent" />
+      {/* melts the footage into the dark top of the About section below */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-44 bg-gradient-to-b from-transparent via-navy-950/60 to-navy-950 md:h-56" />
 
       <motion.div
         style={{ y: textY, opacity: fade }}
