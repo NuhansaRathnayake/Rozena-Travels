@@ -97,7 +97,7 @@ export default function TourDrawer({ tour, onClose }: { tour: Tour; onClose: () 
             <section>
               <h4 className="mb-4 text-[0.7rem] font-bold uppercase tracking-[0.28em] text-ocean-light">Route at a glance</h4>
               <ol className="space-y-3">
-                {tour.stops.map((s, i) => (
+                {tour.stops.filter((s) => s.id !== "airport").map((s, i) => (
                   <li key={i} className="flex gap-3">
                     <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sun text-[0.7rem] font-extrabold text-navy-950">
                       {i + 1}

@@ -10,15 +10,23 @@ import { DISTRICTS, PLACE_DISTRICT } from "@/lib/districts";
 const VB = { x: 40, y: 30, w: 680, h: 810 };
 
 type Pt = [number, number];
-type Geo = { slug: string; d: string; total: number; at: number[]; pts: Pt[]; marks: Pt[] };
+type Geo = { slug: string; d: string; total: number; at: number[]; pts: Pt[]; marks: Pt[]; runway: Pt };
 type Phase = { kind: "dwell" | "move"; i: number; t0: number; t1: number };
 type Sample = { L: number; reached: number; active: number; done: boolean };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 /** Smooth curve through every stop, plus the length along it at which each stop sits. */
+/** Bandaranaike Airport is only about 20px from Negombo on this map, so its start/finish badge is set out in the sea
+ *  (a dotted leader still points to the real airport). Start and finish share the one badge. */
+const AIRPORT_BADGE: Pt = [-60, 2];
+const runwayPt = (): Pt => project(PLACES.airport.lon, PLACES.airport.lat);
+
 function buildGeo(tour: Tour): Geo {
-  const pts = tour.stops.map((s) => project(PLACES[s.id].lon, PLACES[s.id].lat));
+  const pts = tour.stops.map((s) => {
+    const q = project(PLACES[s.id].lon, PLACES[s.id].lat);
+    return (s.id === "airport" ? [q[0] + AIRPORT_BADGE[0], q[1] + AIRPORT_BADGE[1]] : q) as Pt;
+  });
   const limit = (v: Pt, max: number): Pt => {
     const m = Math.hypot(v[0], v[1]);
     return m > max && m > 0 ? [(v[0] / m) * max, (v[1] / m) * max] : v;
@@ -51,10 +59,11 @@ function buildGeo(tour: Tour): Geo {
 
   // A stop visited twice (Colombo) gets its second marker nudged aside so both stay readable.
   const marks = pts.map((p, i) => {
+    if (tour.stops[i].id === "airport") return p;
     const repeat = pts.slice(0, i).filter((q) => q[0] === p[0] && q[1] === p[1]).length;
     return [p[0] + repeat * 15, p[1] + repeat * 9] as Pt;
   });
-  return { slug: tour.slug, d, total, at, pts, marks };
+  return { slug: tour.slug, d, total, at, pts, marks, runway: runwayPt() };
 }
 
 function buildTimeline(geo: Geo) {
@@ -469,10 +478,19 @@ export default function TourMap({
                 style={{ strokeDasharray: g.total, strokeDashoffset: g.total }}
               />
 
+              {/* the real airport, with a dotted leader to its start/finish badge */}
+              {tour.stops.some((st) => st.id === "airport") && (
+                <g>
+                  <line x1={g.runway[0]} y1={g.runway[1]} x2={g.pts[0][0]} y2={g.pts[0][1]} stroke="#0a2352" strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="2.5 3" strokeLinecap="round" />
+                  <circle cx={g.runway[0]} cy={g.runway[1]} r="3.4" fill="#0a2352" stroke="#ffffff" strokeWidth="1.4" />
+                </g>
+              )}
+
               {/* stops */}
               {g.marks.map((m, i) => {
                 const reached = i < v.reached;
                 const active = i === v.active;
+                const isAirport = tour.stops[i].id === "airport";
                 return (
                   <g key={i} transform={`translate(${m[0]} ${m[1]})`}>
                     {active && (
@@ -488,16 +506,22 @@ export default function TourMap({
                     )}
                     <motion.circle
                       initial={false}
-                      animate={{ r: reached ? 11.5 : 5, fill: reached ? "#f7941d" : "#ffffff" }}
+                      animate={{ r: reached ? (isAirport ? 12.5 : 11.5) : 5, fill: reached ? (isAirport ? "#0a2352" : "#f7941d") : "#ffffff" }}
                       transition={{ type: "spring", stiffness: 320, damping: 18 }}
                       stroke={reached ? "#ffffff" : "#0a2352"}
                       strokeOpacity={reached ? 1 : 0.6}
                       strokeWidth={reached ? 2.4 : 1.5}
                     />
-                    {reached && (
+                    {reached && !isAirport && (
                       <text textAnchor="middle" dy="0.35em" fontSize="11" fontWeight="800" fill="#061733">
                         {i + 1}
                       </text>
+                    )}
+                    {reached && isAirport && (
+                      <g transform="rotate(-35) scale(0.52)">
+                        <path d="M15 0 L-9 -9 L-4.5 0 L-9 9 Z" fill="#ffffff" />
+                        <path d="M15 0 L-4.5 0" stroke="#f7941d" strokeWidth="2.4" strokeLinecap="round" />
+                      </g>
                     )}
                   </g>
                 );
@@ -637,7 +661,7 @@ export default function TourMap({
                 }`}
               >
                 <span className="tabular-nums opacity-70">{i + 1}</span>
-                {PLACES[s.id].name}
+                {s.id === "airport" ? (i === 0 ? "Airport · start" : "Airport · finish") : PLACES[s.id].name}
               </li>
             );
           })}

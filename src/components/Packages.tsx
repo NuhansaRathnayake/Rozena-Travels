@@ -62,8 +62,10 @@ function Card({
   onDetails: () => void;
 }) {
   const near = Math.abs(offset) <= 1;
-  const first = PLACES[tour.stops[0].id].name;
-  const last = PLACES[tour.stops[tour.stops.length - 1].id].name;
+  // every package begins and ends at the airport; the card names the first and last place on the way
+  const towns = tour.stops.filter((st) => st.id !== "airport");
+  const first = PLACES[towns[0].id].name;
+  const last = PLACES[towns[towns.length - 1].id].name;
   return (
     <motion.article
       aria-hidden={!active}
