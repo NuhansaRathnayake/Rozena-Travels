@@ -1,14 +1,33 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { HERO } from "@/lib/data";
 import { Magnetic, SplitWords } from "./ui";
+import { Logo } from "./Navbar";
+
+const CHOICE = "rozena-sound"; // remembered for the visit: "on" or "off"
+const remembered = () => {
+  try {
+    return sessionStorage.getItem(CHOICE);
+  } catch {
+    return null;
+  }
+};
+const remember = (v: string) => {
+  try {
+    sessionStorage.setItem(CHOICE, v);
+  } catch {}
+};
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [needsTap, setNeedsTap] = useState(false);
+  const [gate, setGate] = useState(false);
+  const enterBtn = useRef<HTMLButtonElement>(null);
+  const declined = useRef(false); // "continue without sound" must not be undone by the very click that chose it
 
   // Start with sound. Browsers only allow that after a click or tap on the page, so if the
   // first attempt is refused we play silently and switch the sound on at the first interaction.
@@ -25,7 +44,10 @@ export default function Hero() {
         v.muted = true;
         v.play().catch(() => {});
         setMuted(true);
+        const choice = remembered();
+        if (choice === "off") return; // they already chose silence this visit
         setNeedsTap(true);
+        if (!choice) setGate(true); // first time here: ask once, with a real click
       },
     );
     return () => {
@@ -38,7 +60,7 @@ export default function Hero() {
     // only gestures that browsers count as "activation" can switch sound on, so listen for those
     const unlock = () => {
       const v = videoRef.current;
-      if (!v) return;
+      if (!v || declined.current) return;
       v.muted = false;
       v.play().then(
         () => {
@@ -75,12 +97,55 @@ export default function Hero() {
     };
   }, []);
 
+  // while the welcome screen is up the page stays put and Esc means "no sound"
+  useEffect(() => {
+    if (!gate) return;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    enterBtn.current?.focus();
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && skipSound();
+    window.addEventListener("keydown", esc);
+    return () => {
+      root.style.overflow = prev;
+      window.removeEventListener("keydown", esc);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gate]);
+
+  const enterWithSound = () => {
+    const v = videoRef.current;
+    if (!v) return setGate(false);
+    v.muted = false;
+    v.currentTime = 0;
+    v.play().then(
+      () => {
+        setMuted(false);
+        setNeedsTap(false);
+        setGate(false);
+        remember("on");
+      },
+      () => {
+        v.muted = true;
+        v.play().catch(() => {});
+        setGate(false);
+      },
+    );
+  };
+  const skipSound = () => {
+    declined.current = true;
+    setNeedsTap(false);
+    setGate(false);
+    remember("off");
+  };
+
   const toggleSound = () => {
     const v = videoRef.current;
     if (!v) return;
     v.muted = !v.muted;
     setMuted(v.muted);
     setNeedsTap(false);
+    remember(v.muted ? "off" : "on");
     if (v.paused) v.play().catch(() => {});
   };
 
@@ -153,7 +218,7 @@ export default function Hero() {
                   </svg>
                 )}
               </span>
-              {muted ? (needsTap ? "Tap for sound" : "Sound off") : "Sound on"}
+              {muted ? (needsTap ? "Tap for sound" : "Unmute") : "Mute"}
             </button>
           </div>
 
@@ -182,6 +247,57 @@ export default function Hero() {
           </span>
         </span>
       </motion.div>
+
+      {/* portalled to <body> so it sits above the navbar */}
+      {typeof document !== "undefined" &&
+        createPortal(
+      <AnimatePresence>
+        {gate && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Welcome"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.7 } }}
+            transition={{ duration: 0.5 }}
+            className="fixed inset-0 z-[70] grid place-items-center bg-navy-950/60 px-6 backdrop-blur-xl"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16, transition: { duration: 0.5 } }}
+              transition={{ delay: 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="flex max-w-2xl flex-col items-center text-center"
+            >
+              <Logo large />
+              <p className="mt-10 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-sun-light">
+                <span className="h-px w-8 bg-sun" /> Welcome to Sri Lanka <span className="h-px w-8 bg-sun" />
+              </p>
+              <h2 className="mt-5 text-balance font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
+                See the island, <span className="italic text-sun">hear</span> it too
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-white/75">Our welcome film is best with the sound on.</p>
+              <button
+                ref={enterBtn}
+                onClick={enterWithSound}
+                className="mt-9 inline-flex items-center gap-3 rounded-full bg-sun px-9 py-4 text-base font-bold text-navy-950 shadow-xl shadow-sun/30 transition hover:bg-sun-light"
+              >
+                <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M3 8v4h3l4 3.5v-11L6 8H3Z" fill="currentColor" stroke="none" />
+                  <path d="M13 7.2a4 4 0 0 1 0 5.6M15.3 5a7 7 0 0 1 0 10" />
+                </svg>
+                Enter with sound
+              </button>
+              <button onClick={skipSound} className="mt-5 text-sm font-semibold text-white/60 underline-offset-4 transition hover:text-white hover:underline">
+                Continue without sound
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>,
+          document.body,
+        )}
     </section>
   );
 }
