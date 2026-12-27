@@ -59,7 +59,7 @@ export default function Navbar() {
         <ul className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1.5 text-[0.95rem] font-medium text-white/85 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl lg:flex">
           {LINKS.map(([l, h]) => (
             <li key={h}>
-              <a href={h} className="block rounded-full px-5 py-2.5 transition-colors duration-300 hover:bg-white/15 hover:text-white">
+              <a href={h} className="block rounded-full px-5 py-2.5 transition-all duration-300 hover:bg-sun hover:font-semibold hover:text-navy-950 hover:shadow-[0_6px_22px_-4px_rgba(247,148,29,0.7)] focus-visible:bg-sun focus-visible:text-navy-950 focus-visible:outline-none">
                 {l}
               </a>
             </li>
