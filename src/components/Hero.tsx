@@ -7,7 +7,6 @@ import { Magnetic, SplitWords } from "./ui";
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [muted, setMuted] = useState(true);
   const [needsTap, setNeedsTap] = useState(false);
 
   // Start with sound. Browsers only allow that after a click or tap on the page, so if the
@@ -19,12 +18,11 @@ export default function Hero() {
     v.muted = false;
     v.volume = 0.8;
     v.play().then(
-      () => !cancelled && setMuted(false),
+      () => {},
       () => {
         if (cancelled) return;
         v.muted = true;
         v.play().catch(() => {});
-        setMuted(true);
         setNeedsTap(true);
       },
     );
@@ -42,7 +40,6 @@ export default function Hero() {
       v.muted = false;
       v.play().then(
         () => {
-          setMuted(false);
           setNeedsTap(false);
         },
         () => {
@@ -74,15 +71,6 @@ export default function Hero() {
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
-
-  const toggleSound = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = !v.muted;
-    setMuted(v.muted);
-    setNeedsTap(false);
-    if (v.paused) v.play().catch(() => {});
-  };
 
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -130,34 +118,8 @@ export default function Hero() {
           <SplitWords text="Create Unforgettable Memories" delay={0.75} italic={["Memories"]} />
         </h1>
 
-        <div className="mt-7 grid items-end gap-7 md:mt-10 md:gap-10 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <button
-              onClick={toggleSound}
-              aria-pressed={!muted}
-              aria-label={muted ? "Turn the sound on" : "Turn the sound off"}
-              className={`group inline-flex items-center gap-3 rounded-full border py-2.5 pl-3 pr-5 text-sm font-semibold backdrop-blur transition ${
-                muted ? "border-white/35 bg-white/10 text-white hover:bg-white/20" : "border-sun/60 bg-sun/15 text-white hover:bg-sun/25"
-              } ${needsTap ? "animate-pulse" : ""}`}
-            >
-              <span className={`grid h-8 w-8 place-items-center rounded-full ${muted ? "bg-white/15" : "bg-sun text-navy-950"}`}>
-                {muted ? (
-                  <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M3 8v4h3l4 3.5v-11L6 8H3Z" fill="currentColor" stroke="none" />
-                    <path d="m13.5 7.5 4 5m0-5-4 5" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M3 8v4h3l4 3.5v-11L6 8H3Z" fill="currentColor" stroke="none" />
-                    <path d="M13 7.2a4 4 0 0 1 0 5.6M15.3 5a7 7 0 0 1 0 10" />
-                  </svg>
-                )}
-              </span>
-              {muted ? (needsTap ? "Tap for sound" : "Unmute") : "Mute"}
-            </button>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4 lg:justify-end">
+        <div className="mt-7 md:mt-10">
+          <div className="flex flex-wrap items-center gap-4">
             <Magnetic>
               <a href="#plan" className="inline-flex items-center gap-2 rounded-full bg-sun px-8 py-4 font-bold text-navy-950 shadow-xl shadow-sun/30 transition hover:bg-sun-light">
                 Plan my trip <span aria-hidden>→</span>
