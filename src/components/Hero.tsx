@@ -1,46 +1,81 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useScroll, useTransform } from "motion/react";
-import { MOODS } from "@/lib/data";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { HERO } from "@/lib/data";
 import { Magnetic, SplitWords } from "./ui";
 
-const SLIDES = MOODS;
-const FILM = "highlights"; // the showreel plays to its end; the other clips run for DWELL
-const DWELL = 9000;
-
 export default function Hero() {
-  const [active, setActive] = useState(0);
-  const slide = SLIDES[active];
-  const isFilm = slide.id === FILM;
   const videoRef = useRef<HTMLVideoElement>(null);
-  const progress = useMotionValue(0);
-  const next = useCallback(() => setActive((i) => (i + 1) % SLIDES.length), []);
-  const prev = useCallback(() => setActive((i) => (i - 1 + SLIDES.length) % SLIDES.length), []);
+  const [muted, setMuted] = useState(true);
+  const [needsTap, setNeedsTap] = useState(false);
 
-  // advance the carousel: the showreel when it ends, every other clip after DWELL
+  // Start with sound. Browsers only allow that after a click or tap on the page, so if the
+  // first attempt is refused we play silently and switch the sound on at the first interaction.
   useEffect(() => {
-    progress.set(0);
-    let raf = 0;
-    let last = performance.now();
-    let elapsed = 0;
-    const tick = (now: number) => {
-      elapsed += Math.min(now - last, 100); // a hidden tab doesn't skip ahead
-      last = now;
-      const v = videoRef.current;
-      if (isFilm && v && v.duration > 0 && !(v.paused && elapsed > 4000)) {
-        progress.set(Math.min(1, v.currentTime / v.duration));
-        if (v.ended) return next();
-      } else {
-        const limit = isFilm ? DWELL + 3000 : DWELL; // a showreel that never loads moves on
-        progress.set(Math.min(1, elapsed / limit));
-        if (elapsed >= limit) return next();
-      }
-      raf = requestAnimationFrame(tick);
+    const v = videoRef.current;
+    if (!v) return;
+    let cancelled = false;
+    v.muted = false;
+    v.volume = 0.8;
+    v.play().then(
+      () => !cancelled && setMuted(false),
+      () => {
+        if (cancelled) return;
+        v.muted = true;
+        v.play().catch(() => {});
+        setMuted(true);
+        setNeedsTap(true);
+      },
+    );
+    return () => {
+      cancelled = true;
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [active, isFilm, next, progress]);
+  }, []);
+
+  useEffect(() => {
+    if (!needsTap) return;
+    const unlock = () => {
+      const v = videoRef.current;
+      if (v) {
+        v.muted = false;
+        setMuted(false);
+        setNeedsTap(false);
+        v.play().catch(() => {});
+      }
+    };
+    const evs = ["pointerdown", "keydown", "touchstart"] as const;
+    evs.forEach((e) => window.addEventListener(e, unlock, { once: true, passive: true }));
+    return () => evs.forEach((e) => window.removeEventListener(e, unlock));
+  }, [needsTap]);
+
+  // the film (and its sound) only plays while the hero is on screen and the tab is open
+  useEffect(() => {
+    const v = videoRef.current;
+    const el = v?.parentElement;
+    if (!v || !el) return;
+    let visible = true;
+    const sync = () => (visible && !document.hidden ? v.play().catch(() => {}) : v.pause());
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      sync();
+    }, { threshold: 0.15 });
+    io.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  const toggleSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+    setNeedsTap(false);
+    if (v.paused) v.play().catch(() => {});
+  };
 
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -52,32 +87,19 @@ export default function Hero() {
     <section id="top" ref={ref} className="relative isolate h-[100svh] min-h-[640px] overflow-hidden grain">
       {/* media layer */}
       <motion.div style={{ scale }} className="absolute inset-0 -z-20 bg-gradient-to-br from-navy-900 via-navy-950 to-ocean/40">
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={slide.id}
-            className="absolute inset-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.2 }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={slide.poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
-            <video
-              key={slide.video}
-              ref={videoRef}
-              className="absolute inset-0 h-full w-full object-cover"
-              src={slide.video}
-              poster={slide.poster}
-              autoPlay
-              muted
-              loop={!isFilm}
-              playsInline
-              preload="auto"
-              onError={(e) => (e.currentTarget.style.display = "none")}
-            />
-          </motion.div>
-        </AnimatePresence>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={HERO.poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover"
+          src={HERO.video}
+          poster={HERO.poster}
+          autoPlay
+          loop
+          playsInline
+          preload="auto"
+          onError={(e) => (e.currentTarget.style.display = "none")}
+        />
       </motion.div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/40 to-navy-950/55" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/70 via-transparent to-transparent" />
@@ -103,41 +125,29 @@ export default function Hero() {
 
         <div className="mt-7 grid items-end gap-7 md:mt-10 md:gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <div className="flex items-center gap-5" role="group" aria-label="Hero videos">
-              <div className="flex items-center gap-2">
-                {SLIDES.map((sl, i) => (
-                  <button
-                    key={sl.id}
-                    onClick={() => setActive(i)}
-                    aria-label={`Show video ${i + 1}: ${sl.caption}`}
-                    aria-current={i === active}
-                    className="group flex h-8 w-10 items-center sm:w-14"
-                  >
-                    <span className="relative block h-[3px] w-full overflow-hidden rounded-full bg-white/30 transition-[height] group-hover:h-[5px]">
-                      {i === active ? (
-                        <motion.span style={{ scaleX: progress }} className="absolute inset-0 origin-left rounded-full bg-sun" />
-                      ) : (
-                        <span className={`absolute inset-0 rounded-full bg-sun transition-opacity ${i < active ? "opacity-100" : "opacity-0"}`} />
-                      )}
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <div className="flex items-center gap-2">
-                {([["Previous video", prev, "M10 3 5 8l5 5"], ["Next video", next, "m6 3 5 5-5 5"]] as const).map(([label, fn, d]) => (
-                  <button
-                    key={label}
-                    onClick={fn}
-                    aria-label={label}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-white/30 text-white backdrop-blur transition hover:border-white hover:bg-white/10"
-                  >
-                    <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d={d} />
-                    </svg>
-                  </button>
-                ))}
-              </div>
-            </div>
+            <button
+              onClick={toggleSound}
+              aria-pressed={!muted}
+              aria-label={muted ? "Turn the sound on" : "Turn the sound off"}
+              className={`group inline-flex items-center gap-3 rounded-full border py-2.5 pl-3 pr-5 text-sm font-semibold backdrop-blur transition ${
+                muted ? "border-white/35 bg-white/10 text-white hover:bg-white/20" : "border-sun/60 bg-sun/15 text-white hover:bg-sun/25"
+              }`}
+            >
+              <span className={`grid h-8 w-8 place-items-center rounded-full ${muted ? "bg-white/15" : "bg-sun text-navy-950"}`}>
+                {muted ? (
+                  <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M3 8v4h3l4 3.5v-11L6 8H3Z" fill="currentColor" stroke="none" />
+                    <path d="m13.5 7.5 4 5m0-5-4 5" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M3 8v4h3l4 3.5v-11L6 8H3Z" fill="currentColor" stroke="none" />
+                    <path d="M13 7.2a4 4 0 0 1 0 5.6M15.3 5a7 7 0 0 1 0 10" />
+                  </svg>
+                )}
+              </span>
+              {muted ? (needsTap ? "Tap for sound" : "Sound off") : "Sound on"}
+            </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 lg:justify-end">
@@ -157,11 +167,7 @@ export default function Hero() {
       </motion.div>
 
       <motion.div style={{ opacity: fade }} className="absolute bottom-6 left-5 right-5 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.25em] text-white/60 md:left-8 md:right-8">
-        <AnimatePresence mode="wait">
-          <motion.span key={slide.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            ● {slide.caption}
-          </motion.span>
-        </AnimatePresence>
+        <span>● {HERO.caption}</span>
         <span className="hidden items-center gap-3 sm:flex">
           Scroll
           <span className="relative block h-10 w-px overflow-hidden bg-white/25">

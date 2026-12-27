@@ -33,57 +33,12 @@ export const PHOTOS = {
   hillRoad: "photo-1552055642-554ec085233a",
 };
 
-export type Mood = {
-  id: string;
-  label: string;
-  line: string;
-  caption: string;
-  video: string;
-  poster: string;
+/** The welcome film that plays behind the home-page headline. */
+export const HERO = {
+  video: "/videos/highlights.mp4",
+  poster: "/videos/highlights.jpg",
+  caption: "Rozena Travels showreel",
 };
-
-export const MOODS: Mood[] = [
-  {
-    id: "highlights",
-    label: "Highlights",
-    line: "Rock fortresses, hill-country trains, ancient temples and wild elephants, all in one minute.",
-    caption: "Rozena Travels showreel",
-    video: "/videos/highlights.mp4",
-    poster: "/videos/highlights.jpg",
-  },
-  {
-    id: "cultural",
-    label: "Cultural",
-    line: "Walk through two thousand years of kingdoms, temples and living tradition.",
-    caption: "Sigiriya rock fortress, aerial",
-    video: px("2022/12/09/142346-779987400_large.mp4"),
-    poster: img(PHOTOS.sigiriya, 1800),
-  },
-  {
-    id: "wild",
-    label: "Wild",
-    line: "Elephants, leopards and rainforest canopies, with guides who know where to look.",
-    caption: "Elephant herd, Minneriya National Park",
-    video: px("2024/11/20/242272_large.mp4"),
-    poster: img(PHOTOS.elephants, 1800),
-  },
-  {
-    id: "coastal",
-    label: "Coastal",
-    line: "Golden-hour beaches, whale watching and slow days on the south coast.",
-    caption: "Sunset over Dikwella Beach",
-    video: px("2025/06/18/286459_large.mp4"),
-    poster: img(PHOTOS.beachAerial, 1800),
-  },
-  {
-    id: "highland",
-    label: "Highland",
-    line: "Misty tea country, scenic train rides and waterfalls hidden in the hills.",
-    caption: "Foggy sunrise, Nuwara Eliya",
-    video: px("2024/10/11/235859_large.mp4"),
-    poster: img(PHOTOS.highlands, 1800),
-  },
-];
 
 export const EXPERIENCES = [
   "Wildlife safaris",
