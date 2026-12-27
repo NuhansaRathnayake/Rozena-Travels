@@ -44,6 +44,14 @@ export type Mood = {
 
 export const MOODS: Mood[] = [
   {
+    id: "highlights",
+    label: "Highlights",
+    line: "Rock fortresses, hill-country trains, ancient temples and wild elephants, all in one minute.",
+    caption: "Rozena Travels showreel",
+    video: "/videos/highlights.mp4",
+    poster: "/videos/highlights.jpg",
+  },
+  {
     id: "cultural",
     label: "Cultural",
     line: "Walk through two thousand years of kingdoms, temples and living tradition.",

@@ -1,13 +1,47 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useScroll, useTransform } from "motion/react";
 import { MOODS } from "@/lib/data";
 import { Magnetic, SplitWords } from "./ui";
 
+const SLIDES = MOODS;
+const FILM = "highlights"; // the showreel plays to its end; the other clips run for DWELL
+const DWELL = 9000;
+
 export default function Hero() {
   const [active, setActive] = useState(0);
-  const mood = MOODS[active];
+  const slide = SLIDES[active];
+  const isFilm = slide.id === FILM;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const progress = useMotionValue(0);
+  const next = useCallback(() => setActive((i) => (i + 1) % SLIDES.length), []);
+  const prev = useCallback(() => setActive((i) => (i - 1 + SLIDES.length) % SLIDES.length), []);
+
+  // advance the carousel: the showreel when it ends, every other clip after DWELL
+  useEffect(() => {
+    progress.set(0);
+    let raf = 0;
+    let last = performance.now();
+    let elapsed = 0;
+    const tick = (now: number) => {
+      elapsed += Math.min(now - last, 100); // a hidden tab doesn't skip ahead
+      last = now;
+      const v = videoRef.current;
+      if (isFilm && v && v.duration > 0 && !(v.paused && elapsed > 4000)) {
+        progress.set(Math.min(1, v.currentTime / v.duration));
+        if (v.ended) return next();
+      } else {
+        const limit = isFilm ? DWELL + 3000 : DWELL; // a showreel that never loads moves on
+        progress.set(Math.min(1, elapsed / limit));
+        if (elapsed >= limit) return next();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, isFilm, next, progress]);
+
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.25]);
@@ -20,7 +54,7 @@ export default function Hero() {
       <motion.div style={{ scale }} className="absolute inset-0 -z-20 bg-gradient-to-br from-navy-900 via-navy-950 to-ocean/40">
         <AnimatePresence mode="sync">
           <motion.div
-            key={mood.id}
+            key={slide.id}
             className="absolute inset-0"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -28,15 +62,16 @@ export default function Hero() {
             transition={{ duration: 1.2 }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={mood.poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={slide.poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
             <video
-              key={mood.video}
+              key={slide.video}
+              ref={videoRef}
               className="absolute inset-0 h-full w-full object-cover"
-              src={mood.video}
-              poster={mood.poster}
+              src={slide.video}
+              poster={slide.poster}
               autoPlay
               muted
-              loop
+              loop={!isFilm}
               playsInline
               preload="auto"
               onError={(e) => (e.currentTarget.style.display = "none")}
@@ -68,35 +103,41 @@ export default function Hero() {
 
         <div className="mt-7 grid items-end gap-7 md:mt-10 md:gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <p className="mb-3 text-sm font-semibold text-white/70">How do you want to feel?</p>
-            <div className="flex flex-wrap gap-2.5">
-              {MOODS.map((m, i) => (
-                <button
-                  key={m.id}
-                  onClick={() => setActive(i)}
-                  className={`relative rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${
-                    i === active ? "border-transparent text-navy-950" : "border-white/30 text-white hover:border-white"
-                  }`}
-                >
-                  {i === active && (
-                    <motion.span layoutId="mood-pill" className="absolute inset-0 rounded-full bg-sun" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
-                  )}
-                  <span className="relative">{m.label}</span>
-                </button>
-              ))}
+            <div className="flex items-center gap-5" role="group" aria-label="Hero videos">
+              <div className="flex items-center gap-2">
+                {SLIDES.map((sl, i) => (
+                  <button
+                    key={sl.id}
+                    onClick={() => setActive(i)}
+                    aria-label={`Show video ${i + 1}: ${sl.caption}`}
+                    aria-current={i === active}
+                    className="group flex h-8 w-10 items-center sm:w-14"
+                  >
+                    <span className="relative block h-[3px] w-full overflow-hidden rounded-full bg-white/30 transition-[height] group-hover:h-[5px]">
+                      {i === active ? (
+                        <motion.span style={{ scaleX: progress }} className="absolute inset-0 origin-left rounded-full bg-sun" />
+                      ) : (
+                        <span className={`absolute inset-0 rounded-full bg-sun transition-opacity ${i < active ? "opacity-100" : "opacity-0"}`} />
+                      )}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
+                {([["Previous video", prev, "M10 3 5 8l5 5"], ["Next video", next, "m6 3 5 5-5 5"]] as const).map(([label, fn, d]) => (
+                  <button
+                    key={label}
+                    onClick={fn}
+                    aria-label={label}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/30 text-white backdrop-blur transition hover:border-white hover:bg-white/10"
+                  >
+                    <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d={d} />
+                    </svg>
+                  </button>
+                ))}
+              </div>
             </div>
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={mood.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.4 }}
-                className="mt-4 max-w-xl text-base leading-relaxed text-white/85 md:text-lg"
-              >
-                {mood.line}
-              </motion.p>
-            </AnimatePresence>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 lg:justify-end">
@@ -117,8 +158,8 @@ export default function Hero() {
 
       <motion.div style={{ opacity: fade }} className="absolute bottom-6 left-5 right-5 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.25em] text-white/60 md:left-8 md:right-8">
         <AnimatePresence mode="wait">
-          <motion.span key={mood.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            ● {mood.caption}
+          <motion.span key={slide.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            ● {slide.caption}
           </motion.span>
         </AnimatePresence>
         <span className="hidden items-center gap-3 sm:flex">
