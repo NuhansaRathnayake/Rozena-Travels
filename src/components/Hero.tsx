@@ -7,6 +7,7 @@ import { Magnetic, SplitWords } from "./ui";
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(false);
   const [needsTap, setNeedsTap] = useState(false);
 
   // Start with sound. Browsers only allow that after a click or tap on the page, so if the
@@ -23,6 +24,7 @@ export default function Hero() {
         if (cancelled) return;
         v.muted = true;
         v.play().catch(() => {});
+        setMuted(true);
         setNeedsTap(true);
       },
     );
@@ -40,6 +42,7 @@ export default function Hero() {
       v.muted = false;
       v.play().then(
         () => {
+          setMuted(false);
           setNeedsTap(false);
         },
         () => {
@@ -71,6 +74,15 @@ export default function Hero() {
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
+
+  const toggleSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+    if (!v.muted) setNeedsTap(false);
+    if (v.paused) v.play().catch(() => {});
+  };
 
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -134,6 +146,26 @@ export default function Hero() {
           </div>
         </div>
       </motion.div>
+
+      <motion.button
+        style={{ opacity: fade }}
+        onClick={toggleSound}
+        aria-pressed={muted}
+        aria-label={muted ? "Unmute video" : "Mute video"}
+        className="absolute bottom-[6.25rem] right-5 z-10 grid h-12 w-12 place-items-center rounded-full border border-white/35 bg-white/10 text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md transition hover:scale-105 hover:bg-white/20 md:right-8"
+      >
+        {muted ? (
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 9.5v5h3.5l5 4v-13l-5 4H4Z" fill="currentColor" stroke="none" />
+            <path d="m16.5 9.5 4 5m0-5-4 5" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 9.5v5h3.5l5 4v-13l-5 4H4Z" fill="currentColor" stroke="none" />
+            <path d="M16 9a4 4 0 0 1 0 6M18.6 6.5a7.6 7.6 0 0 1 0 11" />
+          </svg>
+        )}
+      </motion.button>
 
       <motion.div style={{ opacity: fade }} className="absolute bottom-6 left-5 right-5 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.25em] text-white/60 md:left-8 md:right-8">
         <span>● {HERO.caption}</span>
