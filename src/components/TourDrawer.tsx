@@ -7,6 +7,23 @@ import { BUSINESS, img } from "@/lib/data";
 import { PLACES, nightsOf, type Tour } from "@/lib/tours";
 import { Photo } from "./ui";
 
+const ICON = {
+  pin: "M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+  spark: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Zm7 12 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z",
+  bed: "M3 18v-6.5A2.5 2.5 0 0 1 5.5 9H11a3 3 0 0 1 3 3v1h5a2 2 0 0 1 2 2v3M3 15h18M3 18v2M21 18v2M7 9.5a1.5 1.5 0 1 0 0-.01",
+};
+
+function Label({ icon, text, tone }: { icon: string; text: string; tone: string }) {
+  return (
+    <p className={`flex shrink-0 items-center gap-2 text-[0.64rem] font-bold uppercase tracking-[0.22em] ${tone}`}>
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d={icon} />
+      </svg>
+      {text}
+    </p>
+  );
+}
+
 /** Side sheet with the full day-by-day programme of one package. */
 export default function TourDrawer({ tour, onClose }: { tour: Tour; onClose: () => void }) {
   const [host, setHost] = useState<HTMLElement | null>(null);
@@ -95,14 +112,50 @@ export default function TourDrawer({ tour, onClose }: { tour: Tour; onClose: () 
 
             <section>
               <h4 className="mb-5 text-[0.7rem] font-bold uppercase tracking-[0.28em] text-ocean-light">Day by day</h4>
-              <ol className="relative space-y-6 border-l border-white/15 pl-6">
+              <ol className="relative space-y-5 border-l border-white/15 pl-6">
                 {tour.itinerary.map((d, i) => (
                   <li key={i} className="relative">
-                    <span className="absolute -left-[2.07rem] top-0.5 grid h-[1.65rem] min-w-[1.65rem] place-items-center rounded-full border border-sun bg-navy-950 px-1 text-[0.65rem] font-extrabold text-sun">
+                    <span className="absolute -left-[2.07rem] top-1 grid h-[1.65rem] min-w-[1.65rem] place-items-center rounded-full border border-sun bg-navy-950 px-1 text-[0.65rem] font-extrabold text-sun">
                       {d.d}
                     </span>
-                    <p className="font-display text-lg font-semibold leading-snug">{d.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-white/70">{d.text}</p>
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                      <p className="font-display text-lg font-semibold leading-snug">{d.title}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-white/65">{d.text}</p>
+
+                      {d.visit.length > 0 && (
+                        <div className="mt-4">
+                          <Label icon={ICON.pin} text="Places to visit" tone="text-ocean-light" />
+                          <ul className="mt-2 flex flex-wrap gap-1.5">
+                            {d.visit.map((v) => (
+                              <li key={v} className="rounded-full border border-ocean/30 bg-ocean/10 px-3 py-1 text-xs font-medium leading-snug text-white/90">
+                                {v}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {d.do.length > 0 && (
+                        <div className="mt-4">
+                          <Label icon={ICON.spark} text="Activities" tone="text-sun" />
+                          <ul className="mt-2 space-y-1.5">
+                            {d.do.map((a) => (
+                              <li key={a} className="flex gap-2.5 text-sm leading-snug text-white/80">
+                                <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
+                                {a}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {d.stay && (
+                        <div className="mt-4 flex items-center gap-2.5 rounded-xl bg-navy-900/80 px-3.5 py-2.5">
+                          <Label icon={ICON.bed} text="Stay" tone="text-white/55" />
+                          <p className="text-sm font-semibold text-white">Overnight in {d.stay}</p>
+                        </div>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ol>
