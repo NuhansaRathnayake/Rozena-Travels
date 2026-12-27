@@ -37,7 +37,6 @@ export const PHOTOS = {
 export const HERO = {
   video: "/videos/highlights.mp4",
   poster: "/videos/highlights.jpg",
-  caption: "Rozena Travels showreel",
 };
 
 export const EXPERIENCES = [

@@ -139,12 +139,6 @@ export default function Hero() {
                 Plan my trip <span aria-hidden>→</span>
               </a>
             </Magnetic>
-            <Magnetic>
-              <a href="#reels" className="inline-flex items-center gap-3 rounded-full border border-white/40 px-7 py-4 font-semibold text-white backdrop-blur transition hover:bg-white/10">
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-white text-[0.6rem] text-navy-950">▶</span>
-                Watch the island
-              </a>
-            </Magnetic>
           </div>
         </div>
       </motion.div>
@@ -169,8 +163,7 @@ export default function Hero() {
         )}
       </motion.button>
 
-      <motion.div style={{ opacity: fade }} className="absolute bottom-6 left-5 right-5 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.25em] text-white/60 md:left-8 md:right-8">
-        <span>● {HERO.caption}</span>
+      <motion.div style={{ opacity: fade }} className="absolute bottom-6 left-5 right-5 flex items-center justify-end text-[0.7rem] uppercase tracking-[0.25em] text-white/60 md:left-8 md:right-8">
         <span className="hidden items-center gap-3 sm:flex">
           Scroll
           <span className="relative block h-10 w-px overflow-hidden bg-white/25">
