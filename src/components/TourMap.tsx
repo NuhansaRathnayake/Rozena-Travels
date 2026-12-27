@@ -10,22 +10,16 @@ import { DISTRICTS, PLACE_DISTRICT } from "@/lib/districts";
 const VB = { x: 40, y: 30, w: 680, h: 810 };
 
 type Pt = [number, number];
-type Geo = { slug: string; d: string; total: number; at: number[]; pts: Pt[]; marks: Pt[]; runway: Pt };
+type Geo = { slug: string; d: string; total: number; at: number[]; pts: Pt[]; marks: Pt[] };
 type Phase = { kind: "dwell" | "move"; i: number; t0: number; t1: number };
 type Sample = { L: number; reached: number; active: number; done: boolean };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 /** Smooth curve through every stop, plus the length along it at which each stop sits. */
-/** Bandaranaike Airport is only about 20px from Negombo on this map, so its start/finish badge is set out in the sea
- *  (a dotted leader still points to the real airport). Start and finish share the one badge. */
-const AIRPORT_BADGE: Pt = [-60, 2];
-const runwayPt = (): Pt => project(PLACES.airport.lon, PLACES.airport.lat);
-
 function buildGeo(tour: Tour): Geo {
   const pts = tour.stops.map((s) => {
-    const q = project(PLACES[s.id].lon, PLACES[s.id].lat);
-    return (s.id === "airport" ? [q[0] + AIRPORT_BADGE[0], q[1] + AIRPORT_BADGE[1]] : q) as Pt;
+    return project(PLACES[s.id].lon, PLACES[s.id].lat) as Pt;
   });
   const limit = (v: Pt, max: number): Pt => {
     const m = Math.hypot(v[0], v[1]);
@@ -63,7 +57,7 @@ function buildGeo(tour: Tour): Geo {
     const repeat = pts.slice(0, i).filter((q) => q[0] === p[0] && q[1] === p[1]).length;
     return [p[0] + repeat * 15, p[1] + repeat * 9] as Pt;
   });
-  return { slug: tour.slug, d, total, at, pts, marks, runway: runwayPt() };
+  return { slug: tour.slug, d, total, at, pts, marks };
 }
 
 function buildTimeline(geo: Geo) {
@@ -478,14 +472,6 @@ export default function TourMap({
                 style={{ strokeDasharray: g.total, strokeDashoffset: g.total }}
               />
 
-              {/* the real airport, with a dotted leader to its start/finish badge */}
-              {tour.stops.some((st) => st.id === "airport") && (
-                <g>
-                  <line x1={g.runway[0]} y1={g.runway[1]} x2={g.pts[0][0]} y2={g.pts[0][1]} stroke="#0a2352" strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="2.5 3" strokeLinecap="round" />
-                  <circle cx={g.runway[0]} cy={g.runway[1]} r="3.4" fill="#0a2352" stroke="#ffffff" strokeWidth="1.4" />
-                </g>
-              )}
-
               {/* stops */}
               {g.marks.map((m, i) => {
                 const reached = i < v.reached;
@@ -506,7 +492,7 @@ export default function TourMap({
                     )}
                     <motion.circle
                       initial={false}
-                      animate={{ r: reached ? (isAirport ? 12.5 : 11.5) : 5, fill: reached ? (isAirport ? "#0a2352" : "#f7941d") : "#ffffff" }}
+                      animate={{ r: reached ? (isAirport ? 7 : 11.5) : 5, fill: reached ? (isAirport ? "#0a2352" : "#f7941d") : "#ffffff" }}
                       transition={{ type: "spring", stiffness: 320, damping: 18 }}
                       stroke={reached ? "#ffffff" : "#0a2352"}
                       strokeOpacity={reached ? 1 : 0.6}
@@ -517,18 +503,12 @@ export default function TourMap({
                         {i + 1}
                       </text>
                     )}
-                    {reached && isAirport && (
-                      <g transform="rotate(-35) scale(0.52)">
-                        <path d="M15 0 L-9 -9 L-4.5 0 L-9 9 Z" fill="#ffffff" />
-                        <path d="M15 0 L-4.5 0" stroke="#f7941d" strokeWidth="2.4" strokeLinecap="round" />
-                      </g>
-                    )}
                   </g>
                 );
               })}
 
               {/* plane */}
-              <g ref={planeRef} transform={`translate(${route0[0]} ${route0[1]})`}>
+              <g ref={planeRef} transform={`translate(${route0[0]} ${route0[1]})`} style={{ opacity: v.done ? 0 : 1, transition: "opacity 400ms ease" }}>
                 <circle r="17" fill="#ffffff" fillOpacity="0.45" />
                 <path d="M15 0 L-9 -9 L-4.5 0 L-9 9 Z" fill="#0a2352" stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
                 <path d="M15 0 L-4.5 0" stroke="#f7941d" strokeWidth="1.8" strokeLinecap="round" />
