@@ -108,8 +108,8 @@ export default function Hero() {
           onError={(e) => (e.currentTarget.style.display = "none")}
         />
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/40 to-navy-950/55" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/70 via-transparent to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-navy-950/15" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/45 via-transparent to-transparent" />
 
       <motion.div
         style={{ y: textY, opacity: fade }}
@@ -125,9 +125,9 @@ export default function Hero() {
         </motion.p>
 
         <h1 className="font-display text-[2.35rem] font-semibold leading-[1] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-[5.75rem]">
-          <SplitWords text="Explore Sri Lanka," delay={0.4} italic={["Sri", "Lanka"]} />
+          <SplitWords text="Journey" delay={0.4} />
           <br />
-          <SplitWords text="Create Unforgettable Memories" delay={0.75} italic={["Memories"]} />
+          <SplitWords text="Beyond Expectations" delay={0.7} italic={["Expectations"]} />
         </h1>
 
         <div className="mt-7 md:mt-10">
