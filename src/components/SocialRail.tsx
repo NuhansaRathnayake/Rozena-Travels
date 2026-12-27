@@ -18,7 +18,7 @@ export default function SocialRail() {
         const inner = (
           <>
             {/* the socket: dark glass tile, lights up golden on hover */}
-            <span className="absolute inset-0 rounded-2xl border border-white/15 bg-navy-950/55 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.7)] backdrop-blur-md transition-all duration-500 group-hover:border-sun/60 group-hover:bg-gradient-to-l group-hover:from-sun/35 group-hover:via-sun/10 group-hover:to-transparent group-hover:shadow-[0_0_30px_-4px_rgba(247,148,29,0.65)] group-focus-visible:border-sun/60" />
+            <span className="absolute inset-0 rounded-2xl border border-white/20 bg-white/10 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl transition-all duration-500 group-hover:border-sun/60 group-hover:bg-gradient-to-l group-hover:from-sun/35 group-hover:via-sun/10 group-hover:to-transparent group-hover:shadow-[0_0_30px_-4px_rgba(247,148,29,0.65)] group-focus-visible:border-sun/60" />
             {/* resting icon, fades as the disc leaves */}
             <svg
               viewBox="0 0 24 24"
