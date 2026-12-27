@@ -64,14 +64,45 @@ export const EXPERIENCES = [
   "Ayurveda",
 ];
 
-export type Dest = { name: string; line: string; photo: string };
+export type CatId = "heritage" | "wild" | "coastal" | "nature" | "adventure" | "highland";
+
+export const CATEGORIES: { id: CatId; title: string; blurb: string }[] = [
+  { id: "heritage", title: "Heritage Trails", blurb: "Sacred temples, ancient capitals and the living culture of Kandy." },
+  { id: "wild", title: "Wild Encounters", blurb: "Jeep safaris for elephants, leopards and more in Sri Lanka's national parks." },
+  { id: "coastal", title: "Coastal Escape", blurb: "Golden beaches, stilt fishermen and sunsets along the southern shore." },
+  { id: "nature", title: "Nature's Sanctuaries", blurb: "Rainforest, cloud forest and mountain ranges, protected and unspoilt." },
+  { id: "adventure", title: "Adventure Quest", blurb: "Rafting, summit hikes and bridges worth the walk." },
+  { id: "highland", title: "Highland Horizon", blurb: "Tea country, misty viewpoints and the scenic train through the hills." },
+];
+
+/** `cats` lists every category a place belongs to. `pos` nudges the photo crop (CSS object-position),
+ *  useful where one photo is shared by two places. */
+export type Dest = { name: string; line: string; photo: string; cats: CatId[]; pos?: string;
+  /** ids of the places (see PLACES in tours.ts) that this destination covers, for the map and the "in these tours" list */
+  places: string[] };
 
 export const DESTINATIONS: Dest[] = [
-  { name: "Kandy", line: "Our home. Temple of the Tooth, Kandyan dance and lake-side evenings.", photo: PHOTOS.templeTooth2 },
-  { name: "Yala National Park", line: "Safari at dawn, with leopards, elephants and wide skies.", photo: PHOTOS.leopard },
-  { name: "South Coast", line: "Beaches, Galle's lighthouse and stilt fishermen at sunrise.", photo: PHOTOS.stilt },
-  { name: "Ella", line: "Nine Arches Bridge, scenic trains and hill-country hikes.", photo: PHOTOS.ellaTrain },
-  { name: "Sinharaja", line: "Ancient rainforest, waterfalls and birdsong.", photo: PHOTOS.waterfall },
+  { name: "Kandy", line: "Our home. Temple of the Tooth, Kandyan dance and lake-side evenings.", photo: PHOTOS.templeTooth2, cats: ["heritage"], places: ["kandy"] },
+  { name: "Sigiriya & Dambulla", line: "The rock fortress rising from the jungle and the golden cave temple.", photo: PHOTOS.sigiriya, cats: ["heritage"], places: ["sigiriya", "dambulla"] },
+  { name: "Anuradhapura & Polonnaruwa", line: "Two ancient capitals, both UNESCO World Heritage Sites.", photo: PHOTOS.templeTooth, cats: ["heritage"], pos: "50% 30%", places: ["anuradhapura", "polonnaruwa"] },
+
+  { name: "Yala National Park", line: "Safari at dawn, with leopards, elephants and wide skies.", photo: PHOTOS.leopard, cats: ["wild"], places: ["yala"] },
+  { name: "Udawalawe & Minneriya", line: "Wild elephants in open grassland and around the lake.", photo: PHOTOS.elephants, cats: ["wild"], places: ["udawalawe", "minneriya"] },
+  { name: "Wilpattu", line: "One of the largest parks, with forest, natural lakes and sloth bears.", photo: PHOTOS.leopard, cats: ["wild"], pos: "80% 50%", places: ["wilpattu"] },
+
+  { name: "Mirissa", line: "Golden sands, turquoise water and sunset from Coconut Tree Hill.", photo: PHOTOS.beachAerial, cats: ["coastal"], places: ["mirissa"] },
+  { name: "Galle Fort", line: "Ramparts, cobbled lanes and the old lighthouse by the sea.", photo: PHOTOS.galleLighthouse, cats: ["coastal"], places: ["galle"] },
+  { name: "South Coast", line: "Stilt fishermen at sunrise and long, unhurried beaches.", photo: PHOTOS.stilt, cats: ["coastal"], places: ["weligama", "tangalle"] },
+  { name: "Bentota", line: "Palm-lined sand on the southwest coast, a gentle beach stop.", photo: PHOTOS.palms, cats: ["coastal"], places: ["bentota"] },
+
+  { name: "Sinharaja", line: "Ancient rainforest, waterfalls and birdsong.", photo: PHOTOS.waterfall, cats: ["nature"], places: ["sinharaja"] },
+  { name: "Horton Plains", line: "Grassland and misty cloud forest, with the drop at World's End.", photo: PHOTOS.highlands, cats: ["nature", "highland"], places: ["hortonplains"] },
+  { name: "Knuckles Range", line: "A UNESCO-listed mountain landscape of villages, streams and viewpoints.", photo: PHOTOS.hillRoad, cats: ["nature"], pos: "50% 70%", places: ["knuckles"] },
+
+  { name: "Kitulgala", line: "White-water rafting on the Kelani River, in the rainforest.", photo: PHOTOS.waterfall, cats: ["adventure"], pos: "30% 60%", places: ["kitulgala"] },
+  { name: "Ella & Nine Arches", line: "Hill-country hikes, scenic trains and the famous Nine Arches Bridge.", photo: PHOTOS.nineArches, cats: ["adventure", "highland"], places: ["ella"] },
+
+  { name: "Nuwara Eliya", line: "Cool tea country: plantations, estate walks and factory visits.", photo: PHOTOS.hillRoad, cats: ["highland"], places: ["nuwaraeliya"] },
 ];
 
 export type Reel = { title: string; place: string; src: string };

@@ -116,16 +116,19 @@ export function Photo({
   alt,
   className = "",
   style,
+  position,
 }: {
   src: string;
   alt: string;
   className?: string;
   style?: React.CSSProperties;
+  /** CSS object-position, to choose which part of the photo stays in view */
+  position?: string;
 }) {
   return (
     <div className={`bg-gradient-to-br from-navy-800 via-navy-900 to-ocean/60 ${className}`} style={style}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover" onError={(e) => (e.currentTarget.style.opacity = "0")} />
+      <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover" style={position ? { objectPosition: position } : undefined} onError={(e) => (e.currentTarget.style.opacity = "0")} />
     </div>
   );
 }

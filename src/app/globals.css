@@ -103,7 +103,27 @@ body {
   }
 }
 
+@keyframes drift-a { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(5%, 6%, 0) scale(1.12); } }
+@keyframes drift-b { 0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); } 50% { transform: translate3d(-6%, -4%, 0) scale(0.94); } }
+@keyframes contour-spin { to { transform: rotate(360deg); } }
+@keyframes route-dash { to { stroke-dashoffset: -64; } }
+.animate-drift-a { animation: drift-a 26s ease-in-out infinite; }
+.animate-drift-b { animation: drift-b 32s ease-in-out infinite; }
+.animate-contour { animation: contour-spin 240s linear infinite; }
+.animate-contour-rev { animation: contour-spin 300s linear infinite reverse; }
+.animate-route { animation: route-dash 6s linear infinite; }
+@keyframes wave-slide { to { transform: translate3d(-50%, 0, 0); } }
+.animate-wave { animation: wave-slide 40s linear infinite; }
+.animate-wave-rev { animation: wave-slide 52s linear infinite reverse; }
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-drift-a,
+  .animate-drift-b,
+  .animate-contour,
+  .animate-contour-rev,
+  .animate-route,
+  .animate-wave,
+  .animate-wave-rev,
   .animate-smoke,
   .animate-smoke-slow,
   .animate-float {
