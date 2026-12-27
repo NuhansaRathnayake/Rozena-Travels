@@ -4,8 +4,10 @@ import { motion } from "motion/react";
 import { SOCIALS } from "@/lib/data";
 import { SOCIAL_PATHS } from "@/lib/social-icons";
 
-/** Vertical stack of social tiles. Each tile is a dark glass rounded square that
- *  floats gently; on hover it turns into a glowing teal circle and slides out. */
+const SPRING = "ease-[cubic-bezier(0.34,1.56,0.64,1)]"; // soft overshoot
+
+/** Vertical stack of social tiles. On hover the tile stays put as an empty glowing
+ *  socket while a golden disc pops out of it toward the page; leaving sinks it back. */
 export default function SocialRail() {
   return (
     <ul
@@ -13,23 +15,29 @@ export default function SocialRail() {
       className="pointer-events-auto absolute right-5 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-4 md:right-8 md:gap-5"
     >
       {SOCIALS.map((s, i) => {
-        const tile = (
+        const inner = (
           <>
-            {/* teal wash that fills the tile on hover */}
-            <span className="absolute inset-0 rounded-[inherit] bg-gradient-to-br from-[#5ff0d8] via-ocean to-[#0e7f84] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            {/* pulse ring */}
-            <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-ocean/0 transition group-hover:animate-[socialPulse_1.4s_ease-out_infinite]" />
+            {/* the socket: dark glass tile, lights up golden on hover */}
+            <span className="absolute inset-0 rounded-2xl border border-white/15 bg-navy-950/55 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.7)] backdrop-blur-md transition-all duration-500 group-hover:border-sun/60 group-hover:bg-gradient-to-l group-hover:from-sun/35 group-hover:via-sun/10 group-hover:to-transparent group-hover:shadow-[0_0_30px_-4px_rgba(247,148,29,0.65)] group-focus-visible:border-sun/60" />
+            {/* resting icon, fades as the disc leaves */}
             <svg
               viewBox="0 0 24 24"
               aria-hidden
-              className="relative h-6 w-6 fill-white transition-colors duration-300 group-hover:fill-navy-950 md:h-7 md:w-7"
+              className="relative h-6 w-6 fill-white transition duration-300 group-hover:scale-75 group-hover:opacity-0 group-focus-visible:opacity-0 md:h-7 md:w-7"
             >
               <path d={SOCIAL_PATHS[s.id]} />
             </svg>
+            {/* the disc that pops out */}
+            <span
+              className={`pointer-events-none absolute inset-0 grid scale-75 place-items-center rounded-full bg-gradient-to-br from-sun-light via-sun to-[#e07f0c] opacity-0 shadow-[0_0_34px_2px_rgba(247,148,29,0.7)] transition duration-500 ${SPRING} group-hover:-translate-x-9 group-hover:scale-110 group-hover:opacity-100 group-focus-visible:-translate-x-9 group-focus-visible:scale-110 group-focus-visible:opacity-100 md:group-hover:-translate-x-11 md:group-focus-visible:-translate-x-11`}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden className="h-6 w-6 fill-navy-950 md:h-7 md:w-7">
+                <path d={SOCIAL_PATHS[s.id]} />
+              </svg>
+            </span>
           </>
         );
-        const cls =
-          "group relative grid h-12 w-12 place-items-center rounded-2xl border border-white/15 bg-navy-950/55 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.7)] backdrop-blur-md transition-[border-radius,box-shadow,border-color] duration-300 hover:rounded-full hover:border-ocean/60 hover:shadow-[0_0_34px_-2px_rgba(19,156,156,0.75)] md:h-14 md:w-14";
+        const cls = "group relative grid h-12 w-12 cursor-pointer place-items-center outline-none md:h-14 md:w-14";
         return (
           <motion.li
             key={s.id}
@@ -37,23 +45,15 @@ export default function SocialRail() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             transition={{ delay: 1.1 + i * 0.14, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* idle float, offset per tile so they move like a wave */}
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: i * 0.5 }}
-            >
-              <motion.div whileHover={{ x: -8, scale: 1.12 }} whileTap={{ scale: 0.94 }} transition={{ type: "spring", stiffness: 320, damping: 18 }}>
-                {s.url ? (
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`Rozena Travels on ${s.label}`} title={s.label} className={cls}>
-                    {tile}
-                  </a>
-                ) : (
-                  <span role="img" aria-label={s.label} title={s.label} className={cls}>
-                    {tile}
-                  </span>
-                )}
-              </motion.div>
-            </motion.div>
+            {s.url ? (
+              <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`Rozena Travels on ${s.label}`} title={s.label} className={cls}>
+                {inner}
+              </a>
+            ) : (
+              <span role="img" aria-label={s.label} title={s.label} className={cls}>
+                {inner}
+              </span>
+            )}
           </motion.li>
         );
       })}
