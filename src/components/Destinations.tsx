@@ -279,6 +279,64 @@ export function CatIcon({ id, className = "h-[1.15rem] w-[1.15rem]" }: { id: Cat
 
 /* ---------- the section ---------- */
 
+/** The six categories as tiles that are always all on screen (two across on a phone, six across on a desktop) */
+export function CategoryTiles({
+  active,
+  onPick,
+  layoutId,
+  allCount,
+}: {
+  active: CatId | "all";
+  onPick: (id: CatId | "all") => void;
+  layoutId: string;
+  allCount?: number;
+}) {
+  const tile = (on: boolean) =>
+    `group relative flex flex-col items-center gap-2 rounded-2xl border px-3 py-4 text-center transition-colors duration-300 ${
+      on ? "border-transparent text-white" : "border-navy-900/10 bg-white/60 text-navy-900 backdrop-blur-md hover:border-sun hover:bg-sun/90"
+    }`;
+  const bg = (on: boolean) =>
+    on && (
+      <motion.span
+        layoutId={layoutId}
+        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+        className="absolute inset-0 rounded-2xl bg-navy-900 shadow-[0_18px_34px_-14px_rgba(10,35,82,0.75)] ring-1 ring-white/10"
+      />
+    );
+  return (
+    <div role="tablist" aria-label="Destination categories">
+      {allCount !== undefined && (
+        <div className="mb-3 flex justify-center">
+          <button role="tab" aria-selected={active === "all"} onClick={() => onPick("all")} className={`${tile(active === "all")} !flex-row !gap-2.5 !rounded-full !px-6 !py-2.5`}>
+            {bg(active === "all")}
+            <span className="relative text-sm font-semibold">All destinations</span>
+            <span className={`relative rounded-full px-1.5 py-0.5 text-[10px] font-bold ${active === "all" ? "bg-white/15 text-white" : "bg-navy-900/10 text-navy-900/60"}`}>{allCount}</span>
+          </button>
+        </div>
+      )}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {CATEGORIES.map((c) => {
+          const on = active === c.id;
+          const n = DESTINATIONS.filter((d) => d.cats.includes(c.id)).length;
+          return (
+            <button key={c.id} role="tab" aria-selected={on} onClick={() => onPick(c.id)} className={tile(on)}>
+              {bg(on)}
+              <span className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors duration-300 ${on ? "bg-white/10 text-sun" : "bg-navy-900/[0.07] text-ocean group-hover:bg-navy-950/10 group-hover:text-navy-950"}`}>
+                <CatIcon id={c.id} className="h-5 w-5" />
+              </span>
+              <span className="relative text-[15px] font-semibold leading-tight">{c.title}</span>
+              <span className={`relative text-[11px] font-bold uppercase tracking-[0.14em] ${on ? "text-white/65" : "text-navy-900/50 group-hover:text-navy-950/70"}`}>
+                {n} {n === 1 ? "place" : "places"}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+
 export default function Destinations() {
   const [cat, setCat] = useState<CatId>("heritage");
   const [open, setOpen] = useState(0);
@@ -308,40 +366,8 @@ export default function Destinations() {
       <Backdrop cat={cat} dots={dots} />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-8">
-        {/* the six categories */}
-        <div role="tablist" aria-label="Destination categories" className="no-scrollbar -mx-5 flex snap-x gap-2.5 overflow-x-auto px-5 pb-2 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
-          {CATEGORIES.map((c) => {
-            const active = c.id === cat;
-            return (
-              <button
-                key={c.id}
-                role="tab"
-                aria-selected={active}
-                onClick={() => pickCat(c.id)}
-                className={`group relative inline-flex shrink-0 snap-start items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-[13px] font-semibold transition-colors duration-300 ${
-                  active
-                    ? "border-transparent text-white"
-                    : "border-navy-900/10 bg-white/55 text-navy-900/80 backdrop-blur-md hover:border-sun hover:bg-sun hover:text-navy-950"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="dest-cat-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-navy-900 shadow-[0_14px_30px_-12px_rgba(10,35,82,0.7)] ring-1 ring-white/10"
-                  />
-                )}
-                <span className={`relative transition-colors ${active ? "text-sun" : ""}`}>
-                  <CatIcon id={c.id} />
-                </span>
-                <span className="relative whitespace-nowrap">{c.title}</span>
-                <span className={`relative rounded-full px-1.5 py-0.5 text-[10px] font-bold ${active ? "bg-white/15 text-white" : "bg-navy-900/8 text-navy-900/60 group-hover:bg-navy-950/10 group-hover:text-navy-950"}`}>
-                  {DESTINATIONS.filter((d) => d.cats.includes(c.id)).length}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        {/* the six categories, all on screen at once */}
+        <CategoryTiles active={cat} onPick={(id) => pickCat(id as CatId)} layoutId="dest-cat-tile" />
 
         <div className="mt-6 flex min-h-[3rem] justify-center text-center">
           <AnimatePresence mode="wait">

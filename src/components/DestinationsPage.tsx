@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { BUSINESS, CATEGORIES, DESTINATIONS, img, type CatId, type Dest } from "@/lib/data";
 import { TOURS } from "@/lib/tours";
-import { Backdrop, CatIcon } from "./Destinations";
+import { Backdrop, CatIcon, CategoryTiles } from "./Destinations";
 import { Photo, Reveal, SectionLabel, SplitWords } from "./ui";
 
 /** the packages whose route passes through any of this destination's places */
@@ -94,12 +94,6 @@ export default function DestinationsPage() {
   const list = useMemo(() => (filter === "all" ? DESTINATIONS : DESTINATIONS.filter((d) => d.cats.includes(filter))), [filter]);
   const mood: CatId = filter === "all" ? CATEGORIES[auto].id : filter;
   const current = filter === "all" ? null : CATEGORIES.find((c) => c.id === filter)!;
-  const count = (id: CatId) => DESTINATIONS.filter((d) => d.cats.includes(id)).length;
-
-  const chip = (active: boolean) =>
-    `group relative inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors duration-300 ${
-      active ? "border-transparent text-white" : "border-navy-900/10 bg-white/60 text-navy-900/80 backdrop-blur-md hover:border-sun hover:bg-sun hover:text-navy-950"
-    }`;
 
   return (
     <>
@@ -135,19 +129,7 @@ export default function DestinationsPage() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-5 pb-28 pt-14 md:px-8 md:pb-40 md:pt-20">
-          <div role="tablist" aria-label="Destination categories" className="no-scrollbar -mx-5 flex snap-x gap-2.5 overflow-x-auto px-5 pb-2 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
-            {[{ id: "all" as const, title: "All destinations", n: DESTINATIONS.length }, ...CATEGORIES.map((c) => ({ id: c.id, title: c.title, n: count(c.id) }))].map((c) => {
-              const active = filter === c.id;
-              return (
-                <button key={c.id} role="tab" aria-selected={active} onClick={() => setFilter(c.id)} className={chip(active)}>
-                  {active && <motion.span layoutId="all-dest-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} className="absolute inset-0 rounded-full bg-navy-900 shadow-[0_14px_30px_-12px_rgba(10,35,82,0.7)] ring-1 ring-white/10" />}
-                  {c.id !== "all" && <span className={`relative transition-colors ${active ? "text-sun" : ""}`}><CatIcon id={c.id} /></span>}
-                  <span className="relative whitespace-nowrap">{c.title}</span>
-                  <span className={`relative rounded-full px-1.5 py-0.5 text-[10px] font-bold ${active ? "bg-white/15 text-white" : "bg-navy-900/10 text-navy-900/60 group-hover:bg-navy-950/10 group-hover:text-navy-950"}`}>{c.n}</span>
-                </button>
-              );
-            })}
-          </div>
+          <CategoryTiles active={filter} onPick={setFilter} layoutId="all-dest-tile" allCount={DESTINATIONS.length} />
 
           <div className="mt-6 flex min-h-[3rem] justify-center text-center">
             <AnimatePresence mode="wait">
