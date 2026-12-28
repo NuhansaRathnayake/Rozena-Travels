@@ -66,13 +66,13 @@ export const EXPERIENCES = [
 
 export type CatId = "heritage" | "wild" | "coastal" | "nature" | "adventure" | "highland";
 
-export const CATEGORIES: { id: CatId; title: string; blurb: string }[] = [
-  { id: "heritage", title: "Heritage Trails", blurb: "Sacred temples, ancient capitals and the living culture of Kandy." },
-  { id: "wild", title: "Wild Encounters", blurb: "Jeep safaris for elephants, leopards and more in Sri Lanka's national parks." },
-  { id: "coastal", title: "Coastal Escape", blurb: "Golden beaches, stilt fishermen and sunsets along the southern shore." },
-  { id: "nature", title: "Nature's Sanctuaries", blurb: "Rainforest, cloud forest and mountain ranges, protected and unspoilt." },
-  { id: "adventure", title: "Adventure Quest", blurb: "Rafting, summit hikes and bridges worth the walk." },
-  { id: "highland", title: "Highland Horizon", blurb: "Tea country, misty viewpoints and the scenic train through the hills." },
+export const CATEGORIES: { id: CatId; title: string; blurb: string; photo: string; pos?: string }[] = [
+  { id: "heritage", title: "Heritage Trails", blurb: "Sacred temples, ancient capitals and the living culture of Kandy.", photo: PHOTOS.sigiriya },
+  { id: "wild", title: "Wild Encounters", blurb: "Jeep safaris for elephants, leopards and more in Sri Lanka's national parks.", photo: PHOTOS.elephants },
+  { id: "coastal", title: "Coastal Escape", blurb: "Golden beaches, stilt fishermen and sunsets along the southern shore.", photo: PHOTOS.beachAerial },
+  { id: "nature", title: "Nature's Sanctuaries", blurb: "Rainforest, cloud forest and mountain ranges, protected and unspoilt.", photo: PHOTOS.waterfall },
+  { id: "adventure", title: "Adventure Quest", blurb: "Rafting, summit hikes and bridges worth the walk.", photo: PHOTOS.ellaTrain },
+  { id: "highland", title: "Highland Horizon", blurb: "Tea country, misty viewpoints and the scenic train through the hills.", photo: PHOTOS.highlands },
 ];
 
 /** `cats` lists every category a place belongs to. `pos` nudges the photo crop (CSS object-position),

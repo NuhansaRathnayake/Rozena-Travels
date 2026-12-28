@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { BUSINESS, CATEGORIES, DESTINATIONS, img, type CatId, type Dest } from "@/lib/data";
+import { DEST_DETAILS } from "@/lib/destination-details";
+import { DISTRICTS, PLACE_DISTRICT } from "@/lib/districts";
 import { TOURS } from "@/lib/tours";
 import { Backdrop, CatIcon, CategoryTiles } from "./Destinations";
 import { Photo, Reveal, SectionLabel, SplitWords } from "./ui";
+
+const DISTRICT_NAME: Record<string, string> = Object.fromEntries(DISTRICTS.map((x) => [x.id, x.name]));
 
 /** the packages whose route passes through any of this destination's places */
 const toursFor = (d: Dest) => TOURS.filter((t) => t.stops.some((s) => d.places.includes(s.id)));
@@ -19,81 +23,114 @@ const BANNER_ICONS = [
   { n: "sinharaja", cls: "right-[1%] bottom-[34%] hidden h-28 w-28 lg:block", d: 2.4 },
 ];
 
-function Card({ d, i }: { d: Dest; i: number }) {
+function Row({ d, flip }: { d: Dest; flip: boolean }) {
   const tours = toursFor(d);
+  const info = DEST_DETAILS[d.name];
+  const districts = [...new Set(d.places.map((id) => DISTRICT_NAME[PLACE_DISTRICT[id]]).filter(Boolean))];
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
-      transition={{ duration: 0.5, delay: Math.min(i, 8) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col"
-    >
-      <div className="relative">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-[0_26px_50px_-30px_rgba(10,35,82,0.6)]">
-          <Photo src={img(d.photo, 900)} alt={d.name} position={d.pos} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/5 to-transparent" />
-          <div className="absolute left-4 top-4 flex flex-wrap gap-1.5 pr-4">
-            {d.cats.map((id) => (
-              <span key={id} className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-navy-900 backdrop-blur-md">
-                <CatIcon id={id} className="h-3 w-3 text-ocean" />
-                {CATEGORIES.find((c) => c.id === id)!.title}
+    <article className="grid items-start gap-8 py-10 md:grid-cols-12 md:gap-10 md:py-14">
+      <Reveal className={`md:col-span-5 ${flip ? "md:order-2" : ""}`}>
+        <div className="relative">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-[0_26px_50px_-30px_rgba(10,35,82,0.6)]">
+            <Photo src={img(d.photo, 1000)} alt={d.name} position={d.pos} className="absolute inset-0" />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-transparent" />
+            {districts.length > 0 && (
+              <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-navy-900 backdrop-blur-md">
+                <svg viewBox="0 0 16 16" className="h-3 w-3 text-ocean" fill="currentColor" aria-hidden><path d="M8 0a5 5 0 0 0-5 5c0 3.6 5 11 5 11s5-7.4 5-11a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" /></svg>
+                {districts.join(" · ")} {districts.length > 1 ? "Districts" : "District"}
               </span>
-            ))}
+            )}
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/destinations/${d.places[0]}.webp`}
+            alt=""
+            width={112}
+            height={112}
+            loading="lazy"
+            className="pointer-events-none absolute -bottom-6 right-4 h-28 w-28 drop-shadow-[0_10px_10px_rgba(10,35,82,0.35)]"
+          />
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.08} className={`md:col-span-7 ${flip ? "md:order-1" : ""}`}>
+        <h3 className="font-display text-3xl font-semibold leading-tight text-navy-900 md:text-4xl">{d.name}</h3>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-navy-900/75">{info.about}</p>
+
+        <div className="mt-7 grid gap-7 sm:grid-cols-2">
+          <div>
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-ocean">Places to see</h4>
+            <ul className="mt-3 space-y-2">
+              {info.see.map((x) => (
+                <li key={x} className="flex gap-2.5 text-[0.95rem] leading-snug text-navy-900/85">
+                  <span aria-hidden className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-ocean">Things to do</h4>
+            <ul className="mt-3 space-y-2">
+              {info.do.map((x) => (
+                <li key={x} className="flex gap-2.5 text-[0.95rem] leading-snug text-navy-900/85">
+                  <span aria-hidden className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-ocean" />
+                  {x}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-        {/* the illustration sits on the photo's lower edge */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/destinations/${d.places[0]}.webp`}
-          alt=""
-          width={96}
-          height={96}
-          loading="lazy"
-          className="pointer-events-none absolute -bottom-5 right-4 h-24 w-24 drop-shadow-[0_10px_10px_rgba(10,35,82,0.35)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-2"
-        />
-      </div>
 
-      <div className="px-2 pt-6">
-        <h3 className="font-display text-2xl font-semibold leading-tight text-navy-900">{d.name}</h3>
-        <p className="mt-2 max-w-[28ch] text-[0.95rem] leading-relaxed text-navy-900/70">{d.line}</p>
-        <div className="mt-4 border-t border-navy-900/10 pt-3">
+        {info.note && (
+          <p className="mt-6 rounded-2xl border border-sun/40 bg-sun/10 px-4 py-3 text-sm font-medium text-navy-900/85">
+            <span className="mr-1.5 font-bold text-orange-700">Good to know:</span>
+            {info.note}
+          </p>
+        )}
+
+        <div className="mt-6 border-t border-navy-900/10 pt-4">
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-navy-900/50">
             {tours.length ? `On ${tours.length} ${tours.length === 1 ? "tour" : "tours"}` : "Ask us to add it to your trip"}
           </p>
           {tours.length > 0 && (
             <ul className="mt-2 flex flex-wrap gap-1.5">
-              {tours.slice(0, 3).map((t) => (
+              {tours.map((t) => (
                 <li key={t.slug}>
                   <Link href="/#tours" className="inline-block rounded-full bg-navy-900/[0.06] px-2.5 py-1 text-xs font-semibold text-navy-900/80 transition-colors hover:bg-sun hover:text-navy-950">
                     {t.name}
                   </Link>
                 </li>
               ))}
-              {tours.length > 3 && <li className="px-1 py-1 text-xs font-semibold text-navy-900/50">+{tours.length - 3} more</li>}
             </ul>
           )}
         </div>
-      </div>
-    </motion.article>
+      </Reveal>
+    </article>
   );
 }
 
 export default function DestinationsPage() {
-  const [filter, setFilter] = useState<CatId | "all">("all");
-  const [auto, setAuto] = useState(0);
+  const [active, setActive] = useState<CatId>(CATEGORIES[0].id);
 
-  // with "All" selected the background walks through the six moods, so the page is never still
+  // the background and the category tiles follow whichever category you are reading
   useEffect(() => {
-    if (filter !== "all") return;
-    const t = setInterval(() => setAuto((a) => (a + 1) % CATEGORIES.length), 9000);
-    return () => clearInterval(t);
-  }, [filter]);
+    const els = CATEGORIES.map((c) => document.getElementById(c.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id as CatId);
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
-  const list = useMemo(() => (filter === "all" ? DESTINATIONS : DESTINATIONS.filter((d) => d.cats.includes(filter))), [filter]);
-  const mood: CatId = filter === "all" ? CATEGORIES[auto].id : filter;
-  const current = filter === "all" ? null : CATEGORIES.find((c) => c.id === filter)!;
+  const jump = (id: CatId) => {
+    setActive(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", `#${id}`);
+  };
 
   return (
     <>
@@ -117,33 +154,52 @@ export default function DestinationsPage() {
             <SplitWords text="Every place worth the journey" delay={0.2} italic={["journey"]} />
           </h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }} className="mt-6 max-w-xl text-lg text-white/80">
-            Sixteen destinations across six kinds of trip, from ancient capitals to cloud forest. See where each one fits in our tours.
+            {DESTINATIONS.length} destinations across six kinds of trip, from ancient capitals to cloud forest. Each one in detail, with where it fits in our tours.
           </motion.p>
         </div>
       </section>
 
-      {/* the list, over a background that changes with the category */}
+      {/* the destinations, grouped by category, over a background that follows the category you are reading */}
       <section id="all-destinations" className="relative text-navy-900">
         <div aria-hidden className="pointer-events-none sticky top-0 -mb-[100svh] h-[100svh]">
-          <Backdrop cat={mood} dots={[]} island={false} />
+          <Backdrop cat={active} dots={[]} island={false} />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-5 pb-28 pt-14 md:px-8 md:pb-40 md:pt-20">
-          <CategoryTiles active={filter} onPick={setFilter} layoutId="all-dest-tile" allCount={DESTINATIONS.length} />
+          <CategoryTiles active={active} onPick={jump} layoutId="all-dest-tile" />
 
-          <div className="mt-6 flex min-h-[3rem] justify-center text-center">
-            <AnimatePresence mode="wait">
-              <motion.p key={filter} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="max-w-xl text-balance text-base text-navy-900/70 md:text-lg">
-                {current ? current.blurb : "Pick a kind of trip, or browse them all."}
-              </motion.p>
-            </AnimatePresence>
+          <div className="mt-16 space-y-20 md:space-y-28">
+            {CATEGORIES.map((c, ci) => {
+              const members = DESTINATIONS.filter((d) => d.cats.includes(c.id));
+              return (
+                <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-28">
+                  <div className="rounded-[2rem] border border-white/60 bg-white/55 p-6 shadow-[0_40px_80px_-50px_rgba(10,35,82,0.55)] backdrop-blur-xl md:p-10">
+                    <header className="border-b border-navy-900/10 pb-7 md:flex md:items-center md:gap-6">
+                      <div className="flex items-center gap-4 md:gap-6">
+                        <span className="font-display text-5xl font-semibold text-navy-900/20 md:text-6xl">{String(ci + 1).padStart(2, "0")}</span>
+                        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-navy-900 text-sun">
+                          <CatIcon id={c.id} className="h-6 w-6" />
+                        </span>
+                        <span className="ml-auto rounded-full bg-navy-900/[0.07] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-navy-900/70 md:hidden">
+                          {members.length} {members.length === 1 ? "place" : "places"}
+                        </span>
+                      </div>
+                      <div className="mt-4 min-w-0 flex-1 md:mt-0">
+                        <h2 id={`${c.id}-title`} className="font-display text-3xl font-semibold leading-tight md:text-4xl">{c.title}</h2>
+                        <p className="mt-1 max-w-2xl text-navy-900/70">{c.blurb}</p>
+                      </div>
+                      <span className="hidden shrink-0 rounded-full bg-navy-900/[0.07] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-navy-900/70 md:inline-block">
+                        {members.length} {members.length === 1 ? "place" : "places"}
+                      </span>
+                    </header>
+                    <div className="divide-y divide-navy-900/10">
+                      {members.map((d, i) => <Row key={d.name} d={d} flip={i % 2 === 1} />)}
+                    </div>
+                  </div>
+                </section>
+              );
+            })}
           </div>
-
-          <motion.div layout className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {list.map((d, i) => <Card key={d.name} d={d} i={i} />)}
-            </AnimatePresence>
-          </motion.div>
 
           {/* closing call to action */}
           <Reveal>

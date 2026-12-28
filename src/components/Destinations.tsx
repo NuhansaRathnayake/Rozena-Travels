@@ -284,151 +284,131 @@ export function CategoryTiles({
   active,
   onPick,
   layoutId,
-  allCount,
 }: {
-  active: CatId | "all";
-  onPick: (id: CatId | "all") => void;
+  active: CatId;
+  onPick: (id: CatId) => void;
   layoutId: string;
-  allCount?: number;
 }) {
-  const tile = (on: boolean) =>
-    `group relative flex flex-col items-center gap-2 rounded-2xl border px-3 py-4 text-center transition-colors duration-300 ${
-      on ? "border-transparent text-white" : "border-navy-900/10 bg-white/60 text-navy-900 backdrop-blur-md hover:border-sun hover:bg-sun/90"
-    }`;
-  const bg = (on: boolean) =>
-    on && (
-      <motion.span
-        layoutId={layoutId}
-        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-        className="absolute inset-0 rounded-2xl bg-navy-900 shadow-[0_18px_34px_-14px_rgba(10,35,82,0.75)] ring-1 ring-white/10"
-      />
-    );
   return (
-    <div role="tablist" aria-label="Destination categories">
-      {allCount !== undefined && (
-        <div className="mb-3 flex justify-center">
-          <button role="tab" aria-selected={active === "all"} onClick={() => onPick("all")} className={`${tile(active === "all")} !flex-row !gap-2.5 !rounded-full !px-6 !py-2.5`}>
-            {bg(active === "all")}
-            <span className="relative text-sm font-semibold">All destinations</span>
-            <span className={`relative rounded-full px-1.5 py-0.5 text-[10px] font-bold ${active === "all" ? "bg-white/15 text-white" : "bg-navy-900/10 text-navy-900/60"}`}>{allCount}</span>
+    <div role="tablist" aria-label="Destination categories" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      {CATEGORIES.map((c) => {
+        const on = active === c.id;
+        const n = DESTINATIONS.filter((d) => d.cats.includes(c.id)).length;
+        return (
+          <button
+            key={c.id}
+            role="tab"
+            aria-selected={on}
+            onClick={() => onPick(c.id)}
+            className={`group relative flex flex-col items-center gap-2 rounded-2xl border px-3 py-4 text-center transition-colors duration-300 ${
+              on ? "border-transparent text-white" : "border-navy-900/10 bg-white/60 text-navy-900 backdrop-blur-md hover:border-sun hover:bg-sun/90"
+            }`}
+          >
+            {on && (
+              <motion.span
+                layoutId={layoutId}
+                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                className="absolute inset-0 rounded-2xl bg-navy-900 shadow-[0_18px_34px_-14px_rgba(10,35,82,0.75)] ring-1 ring-white/10"
+              />
+            )}
+            <span className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors duration-300 ${on ? "bg-white/10 text-sun" : "bg-navy-900/[0.07] text-ocean group-hover:bg-navy-950/10 group-hover:text-navy-950"}`}>
+              <CatIcon id={c.id} className="h-5 w-5" />
+            </span>
+            <span className="relative text-[15px] font-semibold leading-tight">{c.title}</span>
+            <span className={`relative text-[11px] font-bold uppercase tracking-[0.14em] ${on ? "text-white/65" : "text-navy-900/50 group-hover:text-navy-950/70"}`}>
+              {n} {n === 1 ? "place" : "places"}
+            </span>
           </button>
-        </div>
-      )}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {CATEGORIES.map((c) => {
-          const on = active === c.id;
-          const n = DESTINATIONS.filter((d) => d.cats.includes(c.id)).length;
-          return (
-            <button key={c.id} role="tab" aria-selected={on} onClick={() => onPick(c.id)} className={tile(on)}>
-              {bg(on)}
-              <span className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors duration-300 ${on ? "bg-white/10 text-sun" : "bg-navy-900/[0.07] text-ocean group-hover:bg-navy-950/10 group-hover:text-navy-950"}`}>
-                <CatIcon id={c.id} className="h-5 w-5" />
-              </span>
-              <span className="relative text-[15px] font-semibold leading-tight">{c.title}</span>
-              <span className={`relative text-[11px] font-bold uppercase tracking-[0.14em] ${on ? "text-white/65" : "text-navy-900/50 group-hover:text-navy-950/70"}`}>
-                {n} {n === 1 ? "place" : "places"}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+        );
+      })}
     </div>
   );
 }
 
-
 export default function Destinations() {
-  const [cat, setCat] = useState<CatId>("heritage");
   const [open, setOpen] = useState(0);
+  const cat = CATEGORIES[open].id;
 
-  const list = useMemo(() => DESTINATIONS.filter((d) => d.cats.includes(cat)), [cat]);
-  const current = CATEGORIES.find((c) => c.id === cat)!;
-
-  // the places of this category, placed on the dotted island; the open destination's places pulse
+  // the places in the open category, lit up on the dotted island
   const dots = useMemo<Dot[]>(
     () =>
-      list.flatMap((d, i) =>
+      DESTINATIONS.filter((d) => d.cats.includes(cat)).flatMap((d) =>
         d.places.map((id) => {
           const q = project(PLACES[id as PlaceId].lon, PLACES[id as PlaceId].lat) as P;
-          return { x: q[0], y: q[1], on: i === open };
+          return { x: q[0], y: q[1], on: true };
         }),
       ),
-    [list, open],
+    [cat],
   );
-
-  const pickCat = (id: CatId) => {
-    setCat(id);
-    setOpen(0);
-  };
 
   return (
     <section id="destinations" className="relative overflow-hidden pb-28 pt-14 text-navy-900 md:pb-40 md:pt-20">
       <Backdrop cat={cat} dots={dots} />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-8">
-        {/* the six categories, all on screen at once */}
-        <CategoryTiles active={cat} onPick={(id) => pickCat(id as CatId)} layoutId="dest-cat-tile" />
-
-        <div className="mt-6 flex min-h-[3rem] justify-center text-center">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={cat}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="max-w-xl text-balance text-base text-navy-900/70 md:text-lg"
-            >
-              {current.blurb}
-            </motion.p>
-          </AnimatePresence>
-        </div>
-
-        {/* the carousel */}
-        <div key={cat} className="mt-8 flex h-[640px] scroll-mt-24 flex-col gap-3 md:h-[560px] md:flex-row">
-          {list.map((d, i) => {
+        {/* the carousel: one card for each of the six categories */}
+        <div className="flex h-[760px] flex-col gap-3 md:h-[580px] md:flex-row">
+          {CATEGORIES.map((c, i) => {
             const active = open === i;
+            const members = DESTINATIONS.filter((d) => d.cats.includes(c.id));
             return (
-              <motion.button
-                key={d.name}
+              <motion.div
+                key={c.id}
+                role="button"
+                tabIndex={0}
                 onMouseEnter={() => setOpen(i)}
                 onFocus={() => setOpen(i)}
                 onClick={() => setOpen(i)}
                 initial={{ opacity: 0, y: 34, flexGrow: 1 }}
-                animate={{ opacity: 1, y: 0, flexGrow: active ? 4.5 : 1 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                animate={{ flexGrow: active ? 5 : 1 }}
                 transition={{
                   flexGrow: { type: "spring", stiffness: 160, damping: 24 },
-                  opacity: { duration: 0.45, delay: i * 0.08 },
-                  y: { type: "spring", stiffness: 140, damping: 20, delay: i * 0.08 },
+                  opacity: { duration: 0.45, delay: i * 0.07 },
+                  y: { type: "spring", stiffness: 140, damping: 20, delay: i * 0.07 },
                 }}
-                className="relative min-h-0 min-w-0 flex-1 basis-0 overflow-hidden rounded-[1.75rem] text-left text-white shadow-[0_26px_50px_-28px_rgba(10,35,82,0.55)]"
+                className="relative min-h-0 min-w-0 flex-1 basis-0 cursor-pointer overflow-hidden rounded-[1.75rem] text-left text-white shadow-[0_26px_50px_-28px_rgba(10,35,82,0.55)] outline-none focus-visible:ring-4 focus-visible:ring-sun"
                 aria-expanded={active}
+                aria-label={c.title}
               >
-                <Photo src={img(d.photo, 1200)} alt={d.name} position={d.pos} className="absolute inset-0" />
-                <div className={`absolute inset-0 transition-colors duration-500 ${active ? "bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent" : "bg-navy-950/45"}`} />
-                <span className="absolute left-5 top-5 font-display text-4xl font-semibold text-white/40">{String(i + 1).padStart(2, "0")}</span>
-                <div className="absolute inset-x-0 bottom-0 p-6">
+                <Photo src={img(c.photo, 1200)} alt={c.title} position={c.pos} className="absolute inset-0" />
+                <div className={`absolute inset-0 transition-colors duration-500 ${active ? "bg-gradient-to-t from-navy-950/92 via-navy-950/25 to-navy-950/5" : "bg-navy-950/50"}`} />
+                <span className={`absolute left-5 top-5 font-display text-4xl font-semibold text-white/40 ${active ? "" : "hidden"}`}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={`absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full transition-colors duration-500 ${active ? "bg-sun text-navy-950" : "bg-white/15 text-white backdrop-blur-md"}`}>
+                  <CatIcon id={c.id} className="h-5 w-5" />
+                </span>
+
+                <div className={`absolute inset-x-0 bottom-0 ${active ? "p-6" : "p-6 md:px-0 md:pb-6 md:text-center md:flex md:justify-center"}`}>
+                  <h3 className={`font-display font-semibold leading-tight ${active ? "text-3xl transition-all duration-500 md:text-4xl" : "text-xl md:[writing-mode:vertical-rl] md:rotate-180 md:whitespace-nowrap md:text-2xl"}`}>{c.title}</h3>
                   <motion.div initial={false} animate={{ opacity: active ? 1 : 0, height: active ? "auto" : 0 }} className="overflow-hidden">
-                    <div className="flex flex-wrap gap-1.5 pb-3">
-                      {d.cats.map((id) => (
-                        <span key={id} className="inline-flex items-center gap-1.5 rounded-full bg-sun px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-navy-950">
-                          <CatIcon id={id} className="h-3 w-3" />
-                          {CATEGORIES.find((c) => c.id === id)!.title}
-                        </span>
+                    <p className="max-w-md pt-2 text-white/85">{c.blurb}</p>
+                    <ul className="flex flex-wrap gap-1.5 pt-4">
+                      {members.map((d) => (
+                        <li key={d.name} className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                          {d.name}
+                        </li>
                       ))}
-                    </div>
+                    </ul>
+                    <Link
+                      href={`/destinations#${c.id}`}
+                      tabIndex={active ? 0 : -1}
+                      onClick={(e) => e.stopPropagation()}
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-sun transition-colors hover:text-white"
+                    >
+                      Explore {members.length} {members.length === 1 ? "place" : "places"}
+                      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M3 8h10M9 4l4 4-4 4" />
+                      </svg>
+                    </Link>
                   </motion.div>
-                  <h3 className={`font-display font-semibold leading-tight transition-all duration-500 ${active ? "text-3xl md:text-4xl" : "text-xl md:rotate-0 md:text-xl"}`}>{d.name}</h3>
-                  <motion.p initial={false} animate={{ opacity: active ? 1 : 0, height: active ? "auto" : 0 }} className="max-w-sm overflow-hidden pt-2 text-white/85">
-                    {d.line}
-                  </motion.p>
                 </div>
-              </motion.button>
+              </motion.div>
             );
           })}
         </div>
 
-        {/* all destinations live on their own page */}
+        {/* every destination, in detail, on its own page */}
         <div className="mt-10 flex justify-center">
           <Link
             href="/destinations"
