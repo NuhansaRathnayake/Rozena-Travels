@@ -111,26 +111,29 @@ function Row({ d, flip }: { d: Dest; flip: boolean }) {
 }
 
 export default function DestinationsPage() {
+  // the first category is open when the page loads; a link such as /destinations#coastal opens that one instead
   const [active, setActive] = useState<CatId>(CATEGORIES[0].id);
 
-  // the background and the category tiles follow whichever category you are reading
   useEffect(() => {
-    const els = CATEGORIES.map((c) => document.getElementById(c.id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id as CatId);
-      },
-      { rootMargin: "-35% 0px -60% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const fromHash = (scroll: boolean) => {
+      const id = window.location.hash.slice(1) as CatId;
+      if (!CATEGORIES.some((c) => c.id === id)) return;
+      setActive(id);
+      if (scroll) requestAnimationFrame(() => document.getElementById("categories")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    };
+    fromHash(true);
+    const onHash = () => fromHash(false);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  const jump = (id: CatId) => {
+  const pick = (id: CatId) => {
     setActive(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     history.replaceState(null, "", `#${id}`);
   };
+  const cat = CATEGORIES.find((c) => c.id === active)!;
+  const ci = CATEGORIES.indexOf(cat);
+  const members = DESTINATIONS.filter((d) => d.cats.includes(active));
 
   return (
     <>
@@ -154,7 +157,7 @@ export default function DestinationsPage() {
             <SplitWords text="Every place worth the journey" delay={0.2} italic={["journey"]} />
           </h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }} className="mt-6 max-w-xl text-lg text-white/80">
-            {DESTINATIONS.length} destinations across six kinds of trip, from ancient capitals to cloud forest. Each one in detail, with where it fits in our tours.
+            {DESTINATIONS.length} destinations across six kinds of trip, from ancient capitals to cloud forest. Choose a kind of trip to see its places in detail, and where each fits in our tours.
           </motion.p>
         </div>
       </section>
@@ -166,39 +169,46 @@ export default function DestinationsPage() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-5 pb-28 pt-14 md:px-8 md:pb-40 md:pt-20">
-          <CategoryTiles active={active} onPick={jump} layoutId="all-dest-tile" />
+          <div id="categories" className="scroll-mt-28">
+            <CategoryTiles active={active} onPick={pick} layoutId="all-dest-tile" />
+          </div>
 
-          <div className="mt-16 space-y-20 md:space-y-28">
-            {CATEGORIES.map((c, ci) => {
-              const members = DESTINATIONS.filter((d) => d.cats.includes(c.id));
-              return (
-                <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-28">
-                  <div className="rounded-[2rem] border border-white/60 bg-white/55 p-6 shadow-[0_40px_80px_-50px_rgba(10,35,82,0.55)] backdrop-blur-xl md:p-10">
-                    <header className="border-b border-navy-900/10 pb-7 md:flex md:items-center md:gap-6">
-                      <div className="flex items-center gap-4 md:gap-6">
-                        <span className="font-display text-5xl font-semibold text-navy-900/20 md:text-6xl">{String(ci + 1).padStart(2, "0")}</span>
-                        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-navy-900 text-sun">
-                          <CatIcon id={c.id} className="h-6 w-6" />
-                        </span>
-                        <span className="ml-auto rounded-full bg-navy-900/[0.07] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-navy-900/70 md:hidden">
-                          {members.length} {members.length === 1 ? "place" : "places"}
-                        </span>
-                      </div>
-                      <div className="mt-4 min-w-0 flex-1 md:mt-0">
-                        <h2 id={`${c.id}-title`} className="font-display text-3xl font-semibold leading-tight md:text-4xl">{c.title}</h2>
-                        <p className="mt-1 max-w-2xl text-navy-900/70">{c.blurb}</p>
-                      </div>
-                      <span className="hidden shrink-0 rounded-full bg-navy-900/[0.07] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-navy-900/70 md:inline-block">
-                        {members.length} {members.length === 1 ? "place" : "places"}
-                      </span>
-                    </header>
-                    <div className="divide-y divide-navy-900/10">
-                      {members.map((d, i) => <Row key={d.name} d={d} flip={i % 2 === 1} />)}
-                    </div>
+          {/* only the chosen category's places are shown; the others stay hidden until their tile is clicked */}
+          <div className="mt-10 md:mt-14">
+            <AnimatePresence mode="wait">
+              <motion.section
+                key={active}
+                role="tabpanel"
+                aria-labelledby={`${active}-title`}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-[2rem] border border-white/60 bg-white/55 p-6 shadow-[0_40px_80px_-50px_rgba(10,35,82,0.55)] backdrop-blur-xl md:p-10"
+              >
+                <header className="border-b border-navy-900/10 pb-7 md:flex md:items-center md:gap-6">
+                  <div className="flex items-center gap-4 md:gap-6">
+                    <span className="font-display text-5xl font-semibold text-navy-900/20 md:text-6xl">{String(ci + 1).padStart(2, "0")}</span>
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-navy-900 text-sun">
+                      <CatIcon id={cat.id} className="h-6 w-6" />
+                    </span>
+                    <span className="ml-auto rounded-full bg-navy-900/[0.07] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-navy-900/70 md:hidden">
+                      {members.length} {members.length === 1 ? "place" : "places"}
+                    </span>
                   </div>
-                </section>
-              );
-            })}
+                  <div className="mt-4 min-w-0 flex-1 md:mt-0">
+                    <h2 id={`${cat.id}-title`} className="font-display text-3xl font-semibold leading-tight md:text-4xl">{cat.title}</h2>
+                    <p className="mt-1 max-w-2xl text-navy-900/70">{cat.blurb}</p>
+                  </div>
+                  <span className="hidden shrink-0 rounded-full bg-navy-900/[0.07] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-navy-900/70 md:inline-block">
+                    {members.length} {members.length === 1 ? "place" : "places"}
+                  </span>
+                </header>
+                <div className="divide-y divide-navy-900/10">
+                  {members.map((d, i) => <Row key={d.name} d={d} flip={i % 2 === 1} />)}
+                </div>
+              </motion.section>
+            </AnimatePresence>
           </div>
 
           {/* closing call to action */}
