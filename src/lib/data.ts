@@ -19,8 +19,9 @@ export const SOCIALS = [
   { id: "tripadvisor", label: "Tripadvisor", url: "" },
 ] as const;
 
+/** Unsplash photo id, or a path under /public (starts with "/") used as it is */
 export const img = (id: string, w = 1400) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&q=75&w=${w}`;
+  id.startsWith("/") ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&q=75&w=${w}`;
 
 const px = (path: string) => `https://cdn.pixabay.com/video/${path}`;
 
@@ -78,13 +79,15 @@ export const CATEGORIES: { id: CatId; title: string; blurb: string; photo: strin
 /** `cats` lists every category a place belongs to. `pos` nudges the photo crop (CSS object-position),
  *  useful where one photo is shared by two places. */
 export type Dest = { name: string; line: string; photo: string; cats: CatId[]; pos?: string;
+  /** a second photo for destinations that cover two places; the card shows both */
+  photo2?: string; pos2?: string;
   /** ids of the places (see PLACES in tours.ts) that this destination covers, for the map and the "in these tours" list */
   places: string[] };
 
 export const DESTINATIONS: Dest[] = [
-  { name: "Kandy", line: "Our home. Temple of the Tooth, Kandyan dance and lake-side evenings.", photo: PHOTOS.templeTooth2, cats: ["heritage"], places: ["kandy"] },
-  { name: "Sigiriya & Dambulla", line: "The rock fortress rising from the jungle and the golden cave temple.", photo: PHOTOS.sigiriya, cats: ["heritage"], places: ["sigiriya", "dambulla"] },
-  { name: "Anuradhapura & Polonnaruwa", line: "Two ancient capitals, both UNESCO World Heritage Sites.", photo: PHOTOS.templeTooth, cats: ["heritage"], pos: "50% 30%", places: ["anuradhapura", "polonnaruwa"] },
+  { name: "Kandy", line: "Our home. Temple of the Tooth, Kandyan dance and lake-side evenings.", photo: "/destinations/photos/kandy.webp", pos: "50% 78%", cats: ["heritage"], places: ["kandy"] },
+  { name: "Sigiriya & Dambulla", line: "The rock fortress rising from the jungle and the golden cave temple.", photo: "/destinations/photos/dambulla.webp", pos: "50% 55%", cats: ["heritage"], places: ["sigiriya", "dambulla"] },
+  { name: "Anuradhapura & Polonnaruwa", line: "Two ancient capitals, both UNESCO World Heritage Sites.", photo: "/destinations/photos/anuradhapura.webp", pos: "50% 45%", photo2: "/destinations/photos/polonnaruwa.webp", pos2: "50% 60%", cats: ["heritage"], places: ["anuradhapura", "polonnaruwa"] },
 
   { name: "Yala National Park", line: "Safari at dawn, with leopards, elephants and wide skies.", photo: PHOTOS.leopard, cats: ["wild"], places: ["yala"] },
   { name: "Udawalawe & Minneriya", line: "Wild elephants in open grassland and around the lake.", photo: PHOTOS.elephants, cats: ["wild"], places: ["udawalawe", "minneriya"] },
