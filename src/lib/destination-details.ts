@@ -12,19 +12,29 @@ export type DestDetail = {
 
 export const DEST_DETAILS: Record<string, DestDetail> = {
   Kandy: {
-    about: "Our home town and the most sacred Buddhist city in the country, set around a lake in the hills.",
+    about: "Nestled among the lush green hills of Sri Lanka, Kandy is a charming city rich in culture, history, and natural beauty. Home to the sacred Temple of the Tooth Relic, the scenic Kandy Lake, and beautiful botanical gardens, the city offers a perfect blend of spiritual heritage and peaceful landscapes. From traditional Kandyan dance performances to breathtaking hill-country views, Kandy invites you to experience the timeless charm of Sri Lanka.",
     see: ["Temple of the Sacred Tooth Relic", "Kandy Lake", "Royal Botanical Gardens, Peradeniya", "A scenic viewpoint over Kandy", "Local markets"],
     do: ["Stroll around the lake", "Traditional Sri Lankan dance and drumming, if time permits", "Discover Sri Lanka's spices and Ayurvedic herbs at a Matale spice garden"],
   },
-  "Sigiriya & Dambulla": {
-    about: "The famous rock fortress rising from the jungle and the golden cave temple, in the heart of the Cultural Triangle.",
-    see: ["Sigiriya Rock Fortress", "Frescoes and landscaped gardens", "Dambulla Cave Temple", "A local village home", "A nearby spice market"],
-    do: ["Early-morning climb of Sigiriya Rock", "Hands-on village cooking class, then share the rice and curry lunch you prepared", "Shop for spices at the market", "Afternoon at Dambulla Cave Temple"],
+  Sigiriya: {
+    about: "Rising majestically above the lush green landscapes of Sri Lanka, Sigiriya is a breathtaking destination steeped in history, mystery, and natural beauty. Home to the iconic Sigiriya Rock Fortress, this UNESCO World Heritage Site showcases ancient architecture, remarkable frescoes, and beautifully designed gardens. Climb to the summit for spectacular panoramic views and experience the timeless wonder of Sri Lanka's rich cultural heritage. Sigiriya is where history meets adventure, creating memories that last a lifetime.",
+    see: ["Sigiriya Rock Fortress", "Frescoes and landscaped gardens", "A local village home", "A nearby spice market"],
+    do: ["Early-morning climb of Sigiriya Rock", "Hands-on village cooking class, then share the rice and curry lunch you prepared", "Shop for spices at the market"],
   },
-  "Anuradhapura & Polonnaruwa": {
-    about: "Two ancient capitals, both UNESCO World Heritage Sites: the sacred city of the north and Sri Lanka's medieval capital.",
-    see: ["Sri Maha Bodhi, one of the world's oldest historically recorded sacred trees", "Ruwanwelisaya", "Ancient stupas, monasteries and sacred temples", "Polonnaruwa's Royal Palace ruins and the Quadrangle", "Parakrama Samudra reservoir"],
-    do: ["Explore the ruins of the ancient city", "Experience the peaceful atmosphere of the sacred sites", "Explore the Polonnaruwa heritage site and visit the ancient reservoir"],
+  Dambulla: {
+    about: "Discover the enchanting charm of Dambulla, a destination celebrated for its ancient heritage and breathtaking landscapes. The magnificent Dambulla Cave Temple, a UNESCO World Heritage Site, features remarkable Buddha statues, vibrant murals, and sacred caves filled with centuries of history. Surrounded by lush greenery and scenic countryside, Dambulla offers a peaceful escape where spirituality, culture, and nature come together to create an unforgettable Sri Lankan experience.",
+    see: ["Dambulla Cave Temple"],
+    do: ["Afternoon at Dambulla Cave Temple"],
+  },
+  Anuradhapura: {
+    about: "Step into Anuradhapura, the sacred ancient capital of Sri Lanka and a UNESCO World Heritage Site. Home to the Sri Maha Bodhi, one of the world's oldest historically recorded sacred trees, and the great Ruwanwelisaya stupa, the city is filled with ancient stupas, monasteries, and sacred temples. Wander among its ruins and soak up the peaceful atmosphere of a place that has been a centre of pilgrimage for generations.",
+    see: ["Sri Maha Bodhi, one of the world's oldest historically recorded sacred trees", "Ruwanwelisaya", "Ancient stupas, monasteries and sacred temples"],
+    do: ["Explore the ruins of the ancient city", "Experience the peaceful atmosphere of the sacred sites"],
+  },
+  Polonnaruwa: {
+    about: "Explore the timeless wonders of Polonnaruwa, a historic city filled with magnificent ruins, ancient temples, and remarkable stone carvings. Once the royal capital of Sri Lanka, this UNESCO World Heritage Site showcases the island's rich history and architectural brilliance. Discover the majestic Gal Vihara Buddha statues, the impressive Royal Palace ruins, and the ancient Parakrama Samudra reservoir. Polonnaruwa offers a fascinating journey into Sri Lanka's glorious past, where history, culture, and heritage come alive.",
+    see: ["Royal Palace ruins and the Quadrangle", "Gal Vihara Buddha statues", "Parakrama Samudra reservoir"],
+    do: ["Explore the Polonnaruwa heritage site and visit the ancient reservoir"],
   },
   "Yala National Park": {
     about: "Safari country in the dry south-east, with forest, grassland, lagoons and rocky landscapes.",

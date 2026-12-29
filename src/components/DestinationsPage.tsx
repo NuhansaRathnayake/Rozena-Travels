@@ -35,14 +35,7 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
       className="group flex flex-col overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-[0_30px_60px_-36px_rgba(10,35,82,0.55)] md:flex-row"
     >
       <div className="relative aspect-[16/10] shrink-0 overflow-hidden md:aspect-auto md:min-h-[22rem] md:w-[38%]">
-        {d.photo2 ? (
-          <div className="absolute inset-0 grid grid-cols-2 gap-1 md:grid-cols-1 md:grid-rows-2">
-            <Photo src={img(d.photo, 1000)} alt={d.name.split(" & ")[0]} position={d.pos} className="relative h-full overflow-hidden" />
-            <Photo src={img(d.photo2, 1000)} alt={d.name.split(" & ")[1] ?? d.name} position={d.pos2} className="relative h-full overflow-hidden" />
-          </div>
-        ) : (
-          <Photo src={img(d.photo, 1000)} alt={d.name} position={d.pos} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
-        )}
+        <Photo src={img(d.photo, 1000)} alt={d.name} position={d.pos} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent" />
         {districts.length > 0 && (
           <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-navy-900 backdrop-blur-md">

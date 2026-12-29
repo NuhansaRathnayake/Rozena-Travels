@@ -79,15 +79,15 @@ export const CATEGORIES: { id: CatId; title: string; blurb: string; photo: strin
 /** `cats` lists every category a place belongs to. `pos` nudges the photo crop (CSS object-position),
  *  useful where one photo is shared by two places. */
 export type Dest = { name: string; line: string; photo: string; cats: CatId[]; pos?: string;
-  /** a second photo for destinations that cover two places; the card shows both */
-  photo2?: string; pos2?: string;
   /** ids of the places (see PLACES in tours.ts) that this destination covers, for the map and the "in these tours" list */
   places: string[] };
 
 export const DESTINATIONS: Dest[] = [
   { name: "Kandy", line: "Our home. Temple of the Tooth, Kandyan dance and lake-side evenings.", photo: "/destinations/photos/kandy.webp", pos: "50% 78%", cats: ["heritage"], places: ["kandy"] },
-  { name: "Sigiriya & Dambulla", line: "The rock fortress rising from the jungle and the golden cave temple.", photo: "/destinations/photos/dambulla.webp", pos: "50% 55%", cats: ["heritage"], places: ["sigiriya", "dambulla"] },
-  { name: "Anuradhapura & Polonnaruwa", line: "Two ancient capitals, both UNESCO World Heritage Sites.", photo: "/destinations/photos/anuradhapura.webp", pos: "50% 45%", photo2: "/destinations/photos/polonnaruwa.webp", pos2: "50% 60%", cats: ["heritage"], places: ["anuradhapura", "polonnaruwa"] },
+  { name: "Sigiriya", line: "The rock fortress rising from the jungle, with frescoes and ancient gardens.", photo: PHOTOS.sigiriya, cats: ["heritage"], places: ["sigiriya"] },
+  { name: "Dambulla", line: "The golden cave temple, with Buddha statues and painted ceilings.", photo: "/destinations/photos/dambulla.webp", pos: "50% 55%", cats: ["heritage"], places: ["dambulla"] },
+  { name: "Anuradhapura", line: "The sacred ancient capital, a UNESCO World Heritage Site.", photo: "/destinations/photos/anuradhapura.webp", pos: "50% 45%", cats: ["heritage"], places: ["anuradhapura"] },
+  { name: "Polonnaruwa", line: "The medieval royal capital, with ruins, temples and stone carvings.", photo: "/destinations/photos/polonnaruwa.webp", pos: "50% 60%", cats: ["heritage"], places: ["polonnaruwa"] },
 
   { name: "Yala National Park", line: "Safari at dawn, with leopards, elephants and wide skies.", photo: PHOTOS.leopard, cats: ["wild"], places: ["yala"] },
   { name: "Udawalawe & Minneriya", line: "Wild elephants in open grassland and around the lake.", photo: PHOTOS.elephants, cats: ["wild"], places: ["udawalawe", "minneriya"] },
