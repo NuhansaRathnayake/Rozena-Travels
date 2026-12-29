@@ -6,14 +6,12 @@ import { AnimatePresence, motion } from "motion/react";
 import { BUSINESS, CATEGORIES, DESTINATIONS, img, type CatId, type Dest } from "@/lib/data";
 import { DEST_DETAILS } from "@/lib/destination-details";
 import { DISTRICTS, PLACE_DISTRICT } from "@/lib/districts";
-import { TOURS } from "@/lib/tours";
 import { Backdrop, CatIcon, CategoryTiles } from "./Destinations";
 import { Photo, Reveal, SectionLabel, SplitWords } from "./ui";
 
 const DISTRICT_NAME: Record<string, string> = Object.fromEntries(DISTRICTS.map((x) => [x.id, x.name]));
 
 /** the packages whose route passes through any of this destination's places */
-const toursFor = (d: Dest) => TOURS.filter((t) => t.stops.some((s) => d.places.includes(s.id)));
 
 const BANNER_ICONS = [
   { n: "sigiriya", cls: "right-2 top-[15%] h-28 w-28 md:right-[4%] md:top-[18%] md:h-56 md:w-56", d: 0 },
@@ -24,7 +22,6 @@ const BANNER_ICONS = [
 ];
 
 function DetailCard({ d, i }: { d: Dest; i: number }) {
-  const tours = toursFor(d);
   const info = DEST_DETAILS[d.name];
   const districts = [...new Set(d.places.map((id) => DISTRICT_NAME[PLACE_DISTRICT[id]]).filter(Boolean))];
   return (
@@ -43,15 +40,6 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
             {districts.join(" · ")} {districts.length > 1 ? "Districts" : "District"}
           </span>
         )}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/destinations/${d.places[0]}.webp`}
-          alt=""
-          width={104}
-          height={104}
-          loading="lazy"
-          className="pointer-events-none absolute bottom-2 right-3 h-24 w-24 drop-shadow-[0_10px_10px_rgba(10,35,82,0.45)] transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:rotate-2"
-        />
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col p-6 md:p-8 lg:p-9">
@@ -89,22 +77,6 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
           )}
         </div>
 
-        <div className="mt-auto mt-6 border-t border-navy-900/10 pt-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-navy-900/50">
-            {tours.length ? `On ${tours.length} ${tours.length === 1 ? "tour" : "tours"}` : "Ask us to add it to your trip"}
-          </p>
-          {tours.length > 0 && (
-            <ul className="mt-2 flex flex-wrap gap-1.5">
-              {tours.map((t) => (
-                <li key={t.slug}>
-                  <Link href="/#tours" className="inline-block rounded-full bg-navy-900/[0.06] px-2.5 py-1 text-xs font-semibold text-navy-900/80 transition-colors hover:bg-sun hover:text-navy-950">
-                    {t.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
       </div>
     </motion.article>
   );
