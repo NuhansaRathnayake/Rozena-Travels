@@ -36,20 +36,25 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     see: ["Royal Palace ruins and the Quadrangle", "Gal Vihara Buddha statues", "Parakrama Samudra reservoir"],
     do: ["Explore the Polonnaruwa heritage site and visit the ancient reservoir"],
   },
-  "Yala National Park": {
-    about: "Safari country in the dry south-east, with forest, grassland, lagoons and rocky landscapes.",
+  Yala: {
+    about: "Experience the thrill of Sri Lanka's wildlife at Yala National Park, a spectacular wilderness filled with diverse animals, golden landscapes, and natural beauty. Famous for its leopards, Yala offers exciting safari adventures where visitors can spot elephants, sloth bears, crocodiles, and a variety of exotic birds in their natural habitats. From rugged forests to peaceful lagoons and sandy coastlines, every journey through Yala brings a chance to connect with nature and discover the wild side of Sri Lanka.",
     see: ["Yala National Park", "Wild elephants, crocodiles, spotted deer, monkeys and colourful birds", "Peacocks and bears, and with luck the leopard"],
     do: ["Jeep safari through forests, grasslands, lagoons and rocky landscapes", "Early-morning jeep safari for elephant herds, peacocks, bears and leopards"],
     note: "The dry season, March to April, is the best time to visit.",
   },
-  "Udawalawe & Minneriya": {
-    about: "Open grassland and a lake where wild elephants gather in large numbers.",
-    see: ["Udawalawe National Park", "Minneriya National Park", "Deer, water buffalo, wild boar, peacocks, pelicans, kingfishers and eagles"],
-    do: ["4x4 jeep safari to see large wild elephant gatherings", "Afternoon or morning safari at Udawalawe for elephants and other wildlife", "A village day near Habarana: bullock cart ride, local catamaran boat ride and an authentic village lunch"],
+  Udawalawe: {
+    about: "Immerse yourself in the natural beauty of Udawalawe National Park, one of Sri Lanka's most beloved destinations for wildlife enthusiasts. Famous for its large herds of wild elephants, the park offers unforgettable safari experiences across open grasslands, scenic wetlands, and beautiful landscapes. Visitors can also encounter water buffalo, crocodiles, deer, and a variety of colorful bird species. Whether watching elephants roam freely or enjoying the peaceful wilderness, Udawalawe promises a memorable journey into Sri Lanka's remarkable natural world.",
+    see: ["Udawalawe National Park", "Wild elephants in open grassland", "Other wildlife along the way"],
+    do: ["Afternoon or morning safari at Udawalawe for elephants and other wildlife"],
+  },
+  Minneriya: {
+    about: "Discover the wild beauty of Minneriya National Park, famous for its spectacular elephant gatherings and peaceful natural surroundings. During the dry season, herds of wild elephants gather near the Minneriya Tank, creating an unforgettable wildlife spectacle. The park's lush forests, open grasslands, and wetlands also provide a home to diverse birdlife and other fascinating animals. A safari through Minneriya offers a wonderful opportunity to witness Sri Lanka's wildlife up close and experience the magic of nature.",
+    see: ["Minneriya National Park", "Deer, water buffalo, monkeys, wild boar, peacocks, pelicans, kingfishers, eagles and jungle fowl"],
+    do: ["4x4 jeep safari to see large wild elephant gatherings", "A village day near Habarana: bullock cart ride, local catamaran boat ride and an authentic village lunch"],
     note: "Elephant gatherings are at their largest in the dry season.",
   },
   Wilpattu: {
-    about: "One of Sri Lanka's largest and most beautiful national parks, with forest, natural lakes and open landscapes.",
+    about: "Venture into the peaceful wilderness of Wilpattu National Park, Sri Lanka's largest national park, renowned for its natural beauty and unique landscape of forest-covered areas and natural lakes known as villus. This remarkable sanctuary is home to leopards, sloth bears, elephants, deer, and a rich variety of birdlife. With its quiet trails, scenic waterholes, and untouched surroundings, Wilpattu offers an authentic safari experience for nature lovers seeking adventure, wildlife, and tranquillity.",
     see: ["Wilpattu National Park", "Puttalam Lagoon", "Elephants, crocodiles, deer, sloth bears and, with luck, the Sri Lankan leopard"],
     do: ["Full-day jeep safari through forests, natural lakes and open landscapes", "Watch traditional fishing at Puttalam on the way"],
   },
