@@ -89,10 +89,10 @@ export const DESTINATIONS: Dest[] = [
   { name: "Anuradhapura", line: "The sacred ancient capital, a UNESCO World Heritage Site.", photo: "/destinations/photos/anuradhapura.webp", pos: "50% 45%", cats: ["heritage"], places: ["anuradhapura"] },
   { name: "Polonnaruwa", line: "The medieval royal capital, with ruins, temples and stone carvings.", photo: "/destinations/photos/polonnaruwa.webp", pos: "50% 60%", cats: ["heritage"], places: ["polonnaruwa"] },
 
-  { name: "Yala", line: "Safari at dawn, with leopards, elephants and wide skies.", photo: PHOTOS.leopard, cats: ["wild"], places: ["yala"] },
-  { name: "Udawalawe", line: "Large herds of wild elephants across open grassland and wetlands.", photo: PHOTOS.elephants, cats: ["wild"], places: ["udawalawe"] },
-  { name: "Minneriya", line: "Dry-season elephant gatherings beside the Minneriya Tank.", photo: PHOTOS.elephants, pos: "15% 50%", cats: ["wild"], places: ["minneriya"] },
-  { name: "Wilpattu", line: "Sri Lanka's largest national park, with forest and natural lakes called villus.", photo: PHOTOS.leopard, cats: ["wild"], pos: "80% 50%", places: ["wilpattu"] },
+  { name: "Yala", line: "Safari at dawn, with leopards, elephants and wide skies.", photo: "/destinations/photos/yala.webp", pos: "50% 80%", cats: ["wild"], places: ["yala"] },
+  { name: "Udawalawe", line: "Large herds of wild elephants across open grassland and wetlands.", photo: "/destinations/photos/udawalawe.webp", pos: "50% 40%", cats: ["wild"], places: ["udawalawe"] },
+  { name: "Minneriya", line: "Dry-season elephant gatherings beside the Minneriya Tank.", photo: "/destinations/photos/minneriya.webp", pos: "50% 62%", cats: ["wild"], places: ["minneriya"] },
+  { name: "Wilpattu", line: "Sri Lanka's largest national park, with forest and natural lakes called villus.", photo: "/destinations/photos/wilpattu.webp", pos: "50% 40%", cats: ["wild"], places: ["wilpattu"] },
 
   { name: "Mirissa", line: "Golden sands, turquoise water and sunset from Coconut Tree Hill.", photo: PHOTOS.beachAerial, cats: ["coastal"], places: ["mirissa"] },
   { name: "Galle Fort", line: "Ramparts, cobbled lanes and the old lighthouse by the sea.", photo: PHOTOS.galleLighthouse, cats: ["coastal"], places: ["galle"] },
