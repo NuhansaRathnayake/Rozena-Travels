@@ -32,9 +32,9 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.1 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/70 bg-white shadow-[0_30px_60px_-36px_rgba(10,35,82,0.55)]"
+      className="group flex flex-col overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-[0_30px_60px_-36px_rgba(10,35,82,0.55)] md:flex-row"
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div className="relative aspect-[16/10] shrink-0 overflow-hidden md:aspect-auto md:min-h-[22rem] md:w-[38%]">
         <Photo src={img(d.photo, 1000)} alt={d.name} position={d.pos} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent" />
         {districts.length > 0 && (
@@ -54,11 +54,11 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
         />
       </div>
 
-      <div className="flex flex-1 flex-col p-6 md:p-7">
+      <div className="flex min-w-0 flex-1 flex-col p-6 md:p-8 lg:p-9">
         <h3 className="font-display text-2xl font-semibold leading-tight text-navy-900 md:text-3xl">{d.name}</h3>
         <p className="mt-2 text-[0.98rem] leading-relaxed text-navy-900/70">{info.about}</p>
 
-        <div className="mt-5 space-y-3">
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
           <div className="rounded-2xl bg-ocean/[0.08] p-4">
             <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-ocean">Places to see</h4>
             <ul className="mt-2.5 space-y-1.5">
@@ -82,7 +82,7 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
             </ul>
           </div>
           {info.note && (
-            <div className="rounded-2xl bg-navy-900/[0.05] p-4 text-sm leading-snug text-navy-900/85">
+            <div className="rounded-2xl bg-navy-900/[0.05] p-4 text-sm leading-snug text-navy-900/85 md:col-span-2">
               <h4 className="mb-1 text-[11px] font-bold uppercase tracking-[0.2em] text-navy-900/60">Good to know</h4>
               {info.note}
             </div>
@@ -205,7 +205,7 @@ export default function DestinationsPage() {
                 </header>
 
                 {/* one detail card for each destination */}
-                <div className="mt-6 grid gap-6 md:mt-8 md:gap-8 lg:grid-cols-2">
+                <div className="mt-6 grid gap-6 md:mt-8 md:gap-8">
                   {members.map((d, i) => <DetailCard key={d.name} d={d} i={i} />)}
                 </div>
               </motion.div>
