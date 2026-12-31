@@ -3,6 +3,7 @@ import "@fontsource-variable/fraunces";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
+import { PlanProvider } from "@/components/PlanModal";
 
 export const metadata: Metadata = {
   title: "Rozena Travels | Explore Sri Lanka, Create Unforgettable Memories",
@@ -24,7 +25,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <PlanProvider>{children}</PlanProvider>
+      </body>
     </html>
   );
 }

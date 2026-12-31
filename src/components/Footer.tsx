@@ -1,5 +1,6 @@
 import { BUSINESS } from "@/lib/data";
 import { Logo } from "./Navbar";
+import { PlanTrigger } from "./PlanModal";
 
 export default function Footer() {
   return (
@@ -15,12 +16,12 @@ export default function Footer() {
             ["Tours", "/#tours"],
             ["Destinations", "/#destinations"],
             ["Reviews", "/#reviews"],
-            ["Plan my trip", "/#plan"],
           ].map(([l, h]) => (
             <a key={h} href={h} className="hover:text-sun">
               {l}
             </a>
           ))}
+          <PlanTrigger className="text-left hover:text-sun">Plan my trip</PlanTrigger>
         </nav>
         <address className="text-sm not-italic leading-relaxed text-white/70">
           {BUSINESS.address}

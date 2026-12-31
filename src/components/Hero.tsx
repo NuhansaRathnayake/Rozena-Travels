@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { HERO } from "@/lib/data";
 import { Magnetic, SplitWords } from "./ui";
 import SocialRail from "./SocialRail";
+import { PlanTrigger } from "./PlanModal";
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -136,9 +137,9 @@ export default function Hero() {
         <div className="mt-7 md:mt-10">
           <div className="flex flex-wrap items-center gap-4">
             <Magnetic>
-              <a href="#plan" className="inline-flex items-center gap-2 rounded-full bg-sun px-8 py-4 font-bold text-navy-950 shadow-xl shadow-sun/30 transition hover:bg-sun-light">
+              <PlanTrigger className="inline-flex items-center gap-2 rounded-full bg-sun px-8 py-4 font-bold text-navy-950 shadow-xl shadow-sun/30 transition hover:bg-sun-light">
                 Plan my trip <span aria-hidden>→</span>
-              </a>
+              </PlanTrigger>
             </Magnetic>
           </div>
         </div>

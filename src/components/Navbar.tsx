@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "motion/react";
+import { PlanTrigger } from "./PlanModal";
 import { BUSINESS } from "@/lib/data";
 import LanguageSwitcher from "./LanguageSwitcher";
 
@@ -92,10 +93,13 @@ export default function Navbar() {
               </a>
             </li>
           ))}
-          <li className="pt-4">
+          <li className="pt-4" onClick={() => setOpen(false)}>
+            <PlanTrigger className="block w-full rounded-full bg-sun py-3 text-center font-bold text-navy-950">Plan my trip</PlanTrigger>
+          </li>
+          <li className="pt-3">
             <a
               href={`https://wa.me/${BUSINESS.whatsapp}`}
-              className="block rounded-full bg-sun py-3 text-center font-bold text-navy-950"
+              className="block rounded-full border border-white/30 py-3 text-center font-semibold text-white"
             >
               Chat on WhatsApp
             </a>

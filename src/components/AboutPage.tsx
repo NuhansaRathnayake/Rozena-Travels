@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import { PlanTrigger } from "./PlanModal";
 import { motion, useScroll, useTransform } from "motion/react";
 import { BUSINESS, PHOTOS, img } from "@/lib/data";
 import { Magnetic, Photo, Reveal, SectionLabel, SplitWords } from "./ui";
@@ -179,9 +180,9 @@ export default function AboutPage() {
           </Reveal>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Magnetic>
-              <Link href="/#plan" className="inline-flex items-center gap-2 rounded-full bg-sun px-9 py-4 font-bold text-navy-950 shadow-xl shadow-sun/30 transition hover:bg-sun-light">
+              <PlanTrigger className="inline-flex items-center gap-2 rounded-full bg-sun px-9 py-4 font-bold text-navy-950 shadow-xl shadow-sun/30 transition hover:bg-sun-light">
                 Plan my trip →
-              </Link>
+              </PlanTrigger>
             </Magnetic>
             <Magnetic>
               <a
