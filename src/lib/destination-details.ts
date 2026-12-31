@@ -63,6 +63,16 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     see: ["Wilpattu National Park", "Puttalam Lagoon", "Elephants, crocodiles, deer, sloth bears and, with luck, the Sri Lankan leopard"],
     do: ["Full-day jeep safari through forests, natural lakes and open landscapes", "Watch traditional fishing at Puttalam on the way"],
   },
+  Bundala: {
+    about: "Discover the coastal wilderness of Bundala National Park, a beautiful sanctuary where shimmering lagoons, golden shores, and wetlands create a paradise for wildlife. Recognized as an important habitat for migratory waterbirds, Bundala is especially famous for its spectacular flocks of flamingos and diverse bird species. Visitors can also spot crocodiles, elephants, and other fascinating wildlife while exploring the park on a scenic safari. With its peaceful landscapes and rich biodiversity, Bundala offers a memorable escape for birdwatchers, photographers, and nature enthusiasts.",
+    see: ["Bundala National Park", "Lagoons, golden shores and wetlands", "Flocks of flamingos and migratory waterbirds", "Crocodiles, elephants and other wildlife"],
+    do: ["Scenic safari through the park", "Birdwatching and wildlife photography"],
+  },
+  Kumana: {
+    about: "Escape into the tranquil wilderness of Kumana National Park, a coastal sanctuary renowned for its rich birdlife and beautiful natural landscapes. Famous for the Kumana Villu, a seasonal wetland that attracts numerous resident and migratory birds, the park is a haven for birdwatchers and wildlife photographers. Explore its lagoons, mangrove forests, and open grasslands, where you may encounter elephants, crocodiles, deer, and other fascinating wildlife. With its peaceful surroundings and remarkable biodiversity, Kumana offers an authentic safari experience in the wild heart of Sri Lanka.",
+    see: ["Kumana National Park", "Kumana Villu, a seasonal wetland for resident and migratory birds", "Lagoons, mangrove forests and open grasslands", "Elephants, crocodiles, deer and other wildlife"],
+    do: ["Safari through the park", "Birdwatching and wildlife photography"],
+  },
   Mirissa: {
     about: "Golden sands and turquoise water on the south coast.",
     see: ["Mirissa Beach", "Coconut Tree Hill", "Galle Fort, if time permits"],
