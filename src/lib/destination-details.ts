@@ -101,20 +101,20 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     see: ["Bentota Beach", "The Bentota River and its mangrove-lined waterways", "Madu River"],
     do: ["Jet skiing and other water sports", "River safari along the Bentota River", "Swim or relax by the ocean", "Optional Madu River boat safari, if time permits", "Watch the sunset over the sea"],
   },
-  Sinharaja: {
-    about: "Ancient rainforest, with waterfalls and birdsong.",
-    see: ["Sinharaja Rainforest", "Waterfalls and rainforest landscapes on the way"],
-    do: ["Guided forest walk among plants, colourful birds and butterflies"],
+  "Sinharaja Rainforest": {
+    about: "Explore the lush green world of Sinharaja Rainforest, a UNESCO World Heritage Site filled with towering trees, flowing streams, and extraordinary biodiversity. Home to rare endemic birds, colourful butterflies, and unique wildlife, this tropical rainforest offers an unforgettable experience for nature lovers and adventurous explorers. Wander along shaded forest trails and discover the untouched beauty of Sri Lanka's natural heritage.",
+    see: ["Sinharaja Rainforest, a UNESCO World Heritage Site", "Towering trees and flowing streams", "Rare endemic birds, colourful butterflies and unique wildlife", "Waterfalls and rainforest landscapes on the way"],
+    do: ["Guided forest walk among plants, colourful birds and butterflies", "Wander along shaded forest trails"],
   },
   "Horton Plains": {
-    about: "Grassland and misty cloud forest on the highland plateau, with the drop at World's End.",
-    see: ["Horton Plains National Park", "World's End viewpoint"],
-    do: ["Early-morning excursion with a scenic walk through grasslands and misty cloud forest", "Take in the views across the landscape"],
+    about: "Experience the breathtaking landscapes of Horton Plains National Park, where misty grasslands, cloud forests, and rolling mountain views create a magical atmosphere. Discover the famous World's End viewpoint, admire the cascading Baker's Falls, and explore scenic hiking trails surrounded by cool mountain air. This beautiful highland destination is perfect for travellers seeking adventure, tranquillity, and spectacular natural scenery.",
+    see: ["Horton Plains National Park", "World's End viewpoint", "Baker's Falls", "Misty grasslands and cloud forest"],
+    do: ["Early-morning excursion with a scenic walk through grasslands and misty cloud forest", "Hike the scenic trails in the cool mountain air", "Take in the views across the landscape"],
   },
-  "Knuckles Range": {
-    about: "A UNESCO-listed natural heritage landscape of mist-covered peaks, forests and waterfalls.",
-    see: ["Knuckles Mountain Range", "Traditional villages, streams and viewpoints"],
-    do: ["Guided hike on mountain trails through mist-covered peaks, forests and waterfalls"],
+  "Knuckles Mountain Range": {
+    about: "Discover the rugged beauty of the Knuckles Mountain Range, where mist-covered peaks, lush forests, hidden waterfalls, and remote villages create a captivating escape. Ideal for trekking, hiking, birdwatching, and photography, this UNESCO World Heritage-listed highland region offers breathtaking panoramic views and rich biodiversity. Every trail reveals a new perspective of Sri Lanka's extraordinary landscapes, making Knuckles a memorable destination for adventure seekers and nature enthusiasts.",
+    see: ["Knuckles Mountain Range, a UNESCO World Heritage-listed highland region", "Mist-covered peaks, lush forests and hidden waterfalls", "Traditional villages, streams and viewpoints"],
+    do: ["Guided hike on mountain trails through mist-covered peaks, forests and waterfalls", "Trekking, birdwatching and photography"],
   },
   Kitulgala: {
     about: "A day of adventure on the Kelani River, in the rainforest.",

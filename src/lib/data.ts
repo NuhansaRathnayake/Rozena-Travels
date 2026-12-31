@@ -103,9 +103,9 @@ export const DESTINATIONS: Dest[] = [
   { name: "Pasikuda Beach", line: "A crescent-shaped bay with shallow turquoise water.", photo: "/destinations/photos/pasikuda.webp", pos: "35% 50%", cats: ["coastal"], places: ["pasikuda"] },
   { name: "Bentota Beach", line: "Golden sands, water sports and river safaris on the southwest coast.", photo: "/destinations/photos/bentota.webp", pos: "50% 55%", cats: ["coastal"], places: ["bentota"] },
 
-  { name: "Sinharaja", line: "Ancient rainforest, waterfalls and birdsong.", photo: PHOTOS.waterfall, cats: ["nature"], places: ["sinharaja"] },
-  { name: "Horton Plains", line: "Grassland and misty cloud forest, with the drop at World's End.", photo: PHOTOS.highlands, cats: ["nature", "highland"], places: ["hortonplains"] },
-  { name: "Knuckles Range", line: "A UNESCO-listed mountain landscape of villages, streams and viewpoints.", photo: PHOTOS.hillRoad, cats: ["nature"], pos: "50% 70%", places: ["knuckles"] },
+  { name: "Sinharaja Rainforest", line: "A UNESCO-listed rainforest of towering trees, streams and endemic birds.", photo: "/destinations/photos/sinharaja.webp", pos: "50% 55%", cats: ["nature"], places: ["sinharaja"] },
+  { name: "Horton Plains", line: "Misty grasslands, cloud forest, World's End and Baker's Falls.", photo: "/destinations/photos/hortonplains.webp", pos: "50% 40%", cats: ["nature", "highland"], places: ["hortonplains"] },
+  { name: "Knuckles Mountain Range", line: "Mist-covered peaks, hidden waterfalls and remote villages.", photo: "/destinations/photos/knuckles.webp", pos: "50% 45%", cats: ["nature"], places: ["knuckles"] },
 
   { name: "Kitulgala", line: "White-water rafting on the Kelani River, in the rainforest.", photo: PHOTOS.waterfall, cats: ["adventure"], pos: "30% 60%", places: ["kitulgala"] },
   { name: "Ella & Nine Arches", line: "Hill-country hikes, scenic trains and the famous Nine Arches Bridge.", photo: PHOTOS.nineArches, cats: ["adventure", "highland"], places: ["ella"] },
