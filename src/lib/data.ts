@@ -88,6 +88,7 @@ export const DESTINATIONS: Dest[] = [
   { name: "Dambulla", line: "The golden cave temple, with Buddha statues and painted ceilings.", photo: "/destinations/photos/dambulla.webp", pos: "50% 55%", cats: ["heritage"], places: ["dambulla"] },
   { name: "Anuradhapura", line: "The sacred ancient capital, a UNESCO World Heritage Site.", photo: "/destinations/photos/anuradhapura.webp", pos: "50% 45%", cats: ["heritage"], places: ["anuradhapura"] },
   { name: "Polonnaruwa", line: "The medieval royal capital, with ruins, temples and stone carvings.", photo: "/destinations/photos/polonnaruwa.webp", pos: "50% 60%", cats: ["heritage"], places: ["polonnaruwa"] },
+  { name: "Yapahuwa", line: "A medieval rock fortress with a grand ornamental staircase.", photo: "/destinations/photos/yapahuwa.webp", pos: "50% 55%", cats: ["heritage"], places: ["yapahuwa"] },
 
   { name: "Yala", line: "Safari at dawn, with leopards, elephants and wide skies.", photo: "/destinations/photos/yala.webp", pos: "50% 80%", cats: ["wild"], places: ["yala"] },
   { name: "Udawalawe", line: "Large herds of wild elephants across open grassland and wetlands.", photo: "/destinations/photos/udawalawe.webp", pos: "50% 40%", cats: ["wild"], places: ["udawalawe"] },

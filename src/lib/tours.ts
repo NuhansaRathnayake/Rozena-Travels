@@ -18,6 +18,7 @@ export const PLACES = {
   minneriya: { name: "Habarana & Minneriya", lon: 80.8333, lat: 8.0333, kind: "elephant" },
   habarana: { name: "Habarana", lon: 80.756, lat: 8.04, kind: "elephant" },
   sigiriya: { name: "Sigiriya", lon: 80.76, lat: 7.957, kind: "rock" },
+  yapahuwa: { name: "Yapahuwa", lon: 80.367, lat: 7.817, kind: "rock" },
   polonnaruwa: { name: "Polonnaruwa", lon: 81.0188, lat: 7.9403, kind: "stupa" },
   dambulla: { name: "Dambulla", lon: 80.6511, lat: 7.8731, kind: "cave" },
   kandy: { name: "Kandy", lon: 80.6337, lat: 7.2906, kind: "temple" },

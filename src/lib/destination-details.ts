@@ -36,6 +36,11 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     see: ["Royal Palace ruins and the Quadrangle", "Gal Vihara Buddha statues", "Parakrama Samudra reservoir"],
     do: ["Explore the Polonnaruwa heritage site and visit the ancient reservoir"],
   },
+  Yapahuwa: {
+    about: "Step into the fascinating history of Yapahuwa, an ancient rock fortress that once served as a royal capital of Sri Lanka. Rising dramatically above the surrounding countryside, this historic site is renowned for its magnificent ornamental staircase, intricate stone carvings, and remnants of ancient fortifications. Climb the rocky pathways to discover panoramic views and explore the ruins that reflect the artistry and architectural brilliance of a bygone era. Yapahuwa offers a peaceful and rewarding experience for travellers seeking to uncover Sri Lanka's lesser-known historical treasures.",
+    see: ["The ornamental staircase", "Intricate stone carvings", "Remnants of the ancient fortifications"],
+    do: ["Climb the rocky pathways for panoramic views", "Explore the ruins of the royal capital"],
+  },
   Yala: {
     about: "Experience the thrill of Sri Lanka's wildlife at Yala National Park, a spectacular wilderness filled with diverse animals, golden landscapes, and natural beauty. Famous for its leopards, Yala offers exciting safari adventures where visitors can spot elephants, sloth bears, crocodiles, and a variety of exotic birds in their natural habitats. From rugged forests to peaceful lagoons and sandy coastlines, every journey through Yala brings a chance to connect with nature and discover the wild side of Sri Lanka.",
     see: ["Yala National Park", "Wild elephants, crocodiles, spotted deer, monkeys and colourful birds", "Peacocks and bears, and with luck the leopard"],
