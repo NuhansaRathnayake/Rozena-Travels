@@ -107,8 +107,10 @@ export const DESTINATIONS: Dest[] = [
   { name: "Horton Plains", line: "Misty grasslands, cloud forest, World's End and Baker's Falls.", photo: "/destinations/photos/hortonplains.webp", pos: "50% 40%", cats: ["nature", "highland"], places: ["hortonplains"] },
   { name: "Knuckles Mountain Range", line: "Mist-covered peaks, hidden waterfalls and remote villages.", photo: "/destinations/photos/knuckles.webp", pos: "50% 45%", cats: ["nature"], places: ["knuckles"] },
 
-  { name: "Kitulgala", line: "White-water rafting on the Kelani River, in the rainforest.", photo: PHOTOS.waterfall, cats: ["adventure"], pos: "30% 60%", places: ["kitulgala"] },
-  { name: "Ella & Nine Arches", line: "Hill-country hikes, scenic trains and the famous Nine Arches Bridge.", photo: PHOTOS.nineArches, cats: ["adventure", "highland"], places: ["ella"] },
+  { name: "Kitulgala", line: "White-water rafting on the Kelani River, in the rainforest.", photo: "/destinations/photos/kitulgala.webp", pos: "50% 28%", cats: ["adventure"], places: ["kitulgala"] },
+  { name: "Ella Hike", line: "Little Adam's Peak, Ella Rock and the Nine Arch Bridge.", photo: "/destinations/photos/ella.webp", pos: "50% 70%", cats: ["adventure", "highland"], places: ["ella"] },
+  { name: "Adam's Peak", line: "The Sri Pada pilgrimage climb, with sunrise above the clouds.", photo: "/destinations/photos/adamspeak.webp", pos: "50% 42%", cats: ["adventure"], places: ["nallathanniya"] },
+  { name: "Pekoe Trail", line: "A long-distance hike through tea country, villages and misty hills.", photo: "/destinations/photos/pekoe.webp", pos: "50% 72%", cats: ["adventure"], places: ["pekoe"] },
 
   { name: "Nuwara Eliya", line: "Cool tea country: plantations, estate walks and factory visits.", photo: PHOTOS.hillRoad, cats: ["highland"], places: ["nuwaraeliya"] },
 ];

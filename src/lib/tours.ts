@@ -24,6 +24,7 @@ export const PLACES = {
   hiriketiya: { name: "Hiriketiya", lon: 80.7006, lat: 5.97, kind: "beach" },
   nilaveli: { name: "Nilaveli", lon: 81.1905, lat: 8.6966, kind: "beach" },
   pasikuda: { name: "Pasikuda", lon: 81.5604, lat: 7.9234, kind: "beach" },
+  pekoe: { name: "Pekoe Trail", lon: 80.597, lat: 6.891, kind: "tea" },
   polonnaruwa: { name: "Polonnaruwa", lon: 81.0188, lat: 7.9403, kind: "stupa" },
   dambulla: { name: "Dambulla", lon: 80.6511, lat: 7.8731, kind: "cave" },
   kandy: { name: "Kandy", lon: 80.6337, lat: 7.2906, kind: "temple" },

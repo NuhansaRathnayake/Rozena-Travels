@@ -117,15 +117,26 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     do: ["Guided hike on mountain trails through mist-covered peaks, forests and waterfalls", "Trekking, birdwatching and photography"],
   },
   Kitulgala: {
-    about: "A day of adventure on the Kelani River, in the rainforest.",
-    see: ["Kelani River", "Rainforest around Kitulgala"],
-    do: ["White-water rafting with qualified professionals", "Optional guided rainforest walks and other nature activities"],
+    about: "Get your adrenaline pumping in Kitulgala, Sri Lanka's adventure capital, famous for its exciting white-water rafting experiences along the Kelani River. Surrounded by lush rainforests and scenic hills, this destination is perfect for adventure lovers seeking an unforgettable outdoor escape. Enjoy the thrill of navigating river rapids, explore hidden forest trails, and embrace the natural beauty of Sri Lanka's wet zone.",
+    see: ["Kelani River", "Rainforest and scenic hills around Kitulgala", "Hidden forest trails"],
+    do: ["White-water rafting with qualified professionals", "Explore hidden forest trails", "Optional guided rainforest walks and other nature activities"],
     note: "Rafting is subject to safety, weather and river conditions.",
   },
-  "Ella & Nine Arches": {
-    about: "Viewpoints, bridges and waterfalls in the hill country.",
-    see: ["Nine Arch Bridge", "Little Adam's Peak", "Ravana Falls"],
-    do: ["Walk along the railway tracks and photograph the bridge", "Rewarding walk to Little Adam's Peak for mountain views", "Optional Flying Ravana zipline", "Short nature walk around Ella"],
+  "Adam's Peak": {
+    about: "Embark on a memorable pilgrimage to Adam's Peak, also known as Sri Pada, a majestic mountain revered by people of different faiths. The challenging climb, traditionally undertaken at night, rewards visitors with a spectacular sunrise above the clouds and breathtaking views across the surrounding mountains. Beyond its spiritual significance, Adam's Peak offers a deeply moving experience that combines devotion, endurance, and the beauty of Sri Lanka's highlands.",
+    see: ["Adam's Peak (Sri Pada), a mountain revered by people of different faiths", "Sunrise above the clouds", "Views across the surrounding mountains"],
+    do: ["Night climb to Sri Pada for sunrise"],
+    note: "The climb is challenging and traditionally undertaken at night.",
+  },
+  "Pekoe Trail": {
+    about: "Wander through the heart of Sri Lanka's tea country along the Pekoe Trail, a long-distance hiking route that winds through lush tea estates, mist-covered hills, rural villages, and historic plantation communities. Each section reveals a different side of the island, from scenic mountain paths to vibrant local culture and breathtaking viewpoints. Whether you explore a single stage or several sections, the Pekoe Trail offers an authentic way to experience Sri Lanka's landscapes, heritage, and timeless tea-growing traditions.",
+    see: ["Lush tea estates and mist-covered hills", "Rural villages and historic plantation communities", "Scenic mountain paths and viewpoints"],
+    do: ["Hike a single stage or several sections of the long-distance trail"],
+  },
+  "Ella Hike": {
+    about: "Explore the breathtaking highlands of Ella, where emerald-green tea plantations, misty mountains, and spectacular viewpoints create a hiker's paradise. Trek to Little Adam's Peak for panoramic views, discover the iconic Nine Arch Bridge, or challenge yourself with the climb to Ella Rock. With its refreshing mountain air and stunning scenery, Ella offers a perfect blend of adventure, relaxation, and natural beauty.",
+    see: ["Little Adam's Peak", "Nine Arch Bridge", "Ella Rock", "Ravana Falls"],
+    do: ["Rewarding walk to Little Adam's Peak for panoramic mountain views", "Walk along the railway tracks and photograph the Nine Arch Bridge", "Climb Ella Rock", "Optional Flying Ravana zipline", "Short nature walk around Ella"],
   },
   "Nuwara Eliya": {
     about: "Tea country and 'Little England': a highland plateau with a lake and colonial charm.",
