@@ -1,8 +1,6 @@
 // What a visitor sees and does at each destination. Everything here is taken from the day-by-day text of the
 // nine package documents (see tours.ts); nothing is added that the documents do not say.
 export type DestDetail = {
-  /** a longer heading shown under the destination name, where the supplied text has one */
-  subtitle?: string;
   about: string;
   /** places and sights */
   see: string[];
@@ -54,8 +52,7 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     see: ["Udawalawe National Park", "Wild elephants in open grassland", "Other wildlife along the way"],
     do: ["Afternoon or morning safari at Udawalawe for elephants and other wildlife"],
   },
-  Minneriya: {
-    subtitle: "Minneriya and Kaudulla National Parks – An Elephant Lover's Paradise",
+  "Minneriya and Kaudulla": {
     about: "Experience the beauty of Sri Lanka's wildlife at Minneriya and Kaudulla National Parks, two remarkable destinations famous for their wild elephant herds and scenic natural landscapes. Surrounded by lush forests, open grasslands, and ancient reservoirs, these parks offer exciting jeep safaris where visitors can observe elephants gathering near the water, along with deer, monkeys, crocodiles, and diverse birdlife. Depending on the season and wildlife movements, either park can offer unforgettable sightings. For nature lovers and wildlife enthusiasts, these parks provide a wonderful opportunity to discover Sri Lanka's wild side.",
     see: ["Minneriya and Kaudulla National Parks", "Elephants gathering near the water", "Deer, water buffalo, monkeys, crocodiles, wild boar, peacocks, pelicans, kingfishers, eagles and jungle fowl"],
     do: ["4x4 jeep safari to see large wild elephant gatherings", "A village day near Habarana: bullock cart ride, local catamaran boat ride and an authentic village lunch"],

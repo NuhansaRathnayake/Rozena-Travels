@@ -44,9 +44,6 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
 
       <div className="flex min-w-0 flex-1 flex-col p-6 md:p-8 lg:p-9">
         <h3 className="font-display text-2xl font-semibold leading-tight text-navy-900 md:text-3xl">{d.name}</h3>
-        {info.subtitle && (
-          <p className="mt-1.5 text-sm font-semibold uppercase tracking-[0.14em] text-ocean">{info.subtitle}</p>
-        )}
         <p className="mt-2 text-[0.98rem] leading-relaxed text-navy-900/70">{info.about}</p>
 
         <div className="mt-5 grid gap-3 md:grid-cols-2">

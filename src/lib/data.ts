@@ -92,7 +92,7 @@ export const DESTINATIONS: Dest[] = [
 
   { name: "Yala", line: "Safari at dawn, with leopards, elephants and wide skies.", photo: "/destinations/photos/yala.webp", pos: "50% 80%", cats: ["wild"], places: ["yala"] },
   { name: "Udawalawe", line: "Large herds of wild elephants across open grassland and wetlands.", photo: "/destinations/photos/udawalawe.webp", pos: "50% 40%", cats: ["wild"], places: ["udawalawe"] },
-  { name: "Minneriya", line: "Elephant gatherings at Minneriya and Kaudulla National Parks.", photo: "/destinations/photos/minneriya.webp", pos: "50% 62%", cats: ["wild"], places: ["minneriya"] },
+  { name: "Minneriya and Kaudulla", line: "Elephant gatherings at Minneriya and Kaudulla National Parks.", photo: "/destinations/photos/minneriya.webp", pos: "50% 62%", cats: ["wild"], places: ["minneriya"] },
   { name: "Wilpattu", line: "Sri Lanka's largest national park, with forest and natural lakes called villus.", photo: "/destinations/photos/wilpattu.webp", pos: "50% 40%", cats: ["wild"], places: ["wilpattu"] },
 
   { name: "Mirissa", line: "Golden sands, turquoise water and sunset from Coconut Tree Hill.", photo: PHOTOS.beachAerial, cats: ["coastal"], places: ["mirissa"] },
