@@ -156,3 +156,5 @@ font[style] { vertical-align: baseline !important; }
       radial-gradient(circle var(--r) at var(--nx) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
   }
 }
+
+@keyframes act-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
