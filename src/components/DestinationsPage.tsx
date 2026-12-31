@@ -24,6 +24,7 @@ const BANNER_ICONS = [
 function DetailCard({ d, i }: { d: Dest; i: number }) {
   const info = DEST_DETAILS[d.name];
   const districts = [...new Set(d.places.map((id) => DISTRICT_NAME[PLACE_DISTRICT[id]]).filter(Boolean))];
+  const label = d.area ?? (districts.length ? `${districts.join(" · ")} ${districts.length > 1 ? "Districts" : "District"}` : "");
   return (
     <motion.article
       initial={{ opacity: 0, y: 30 }}
@@ -34,10 +35,10 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
       <div className="relative aspect-[16/10] shrink-0 overflow-hidden md:aspect-auto md:min-h-[22rem] md:w-[38%]">
         <Photo src={img(d.photo, 1000)} alt={d.name} position={d.pos} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent" />
-        {districts.length > 0 && (
+        {label && (
           <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-navy-900 backdrop-blur-md">
             <svg viewBox="0 0 16 16" className="h-3 w-3 text-ocean" fill="currentColor" aria-hidden><path d="M8 0a5 5 0 0 0-5 5c0 3.6 5 11 5 11s5-7.4 5-11a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" /></svg>
-            {districts.join(" · ")} {districts.length > 1 ? "Districts" : "District"}
+            {label}
           </span>
         )}
       </div>

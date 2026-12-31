@@ -79,6 +79,8 @@ export const CATEGORIES: { id: CatId; title: string; blurb: string; photo: strin
 /** `cats` lists every category a place belongs to. `pos` nudges the photo crop (CSS object-position),
  *  useful where one photo is shared by two places. */
 export type Dest = { name: string; line: string; photo: string; cats: CatId[]; pos?: string;
+  /** a label shown on the card instead of the district(s), for places that span several districts */
+  area?: string;
   /** ids of the places (see PLACES in tours.ts) that this destination covers, for the map and the "in these tours" list */
   places: string[] };
 
@@ -110,7 +112,7 @@ export const DESTINATIONS: Dest[] = [
   { name: "Kitulgala", line: "White-water rafting on the Kelani River, in the rainforest.", photo: "/destinations/photos/kitulgala.webp", pos: "50% 28%", cats: ["adventure"], places: ["kitulgala"] },
   { name: "Ella", line: "Little Adam's Peak, Ella Rock and the Nine Arch Bridge.", photo: "/destinations/photos/ella.webp", pos: "50% 70%", cats: ["adventure", "highland"], places: ["ella"] },
   { name: "Adam's Peak", line: "The Sri Pada pilgrimage climb, with sunrise above the clouds.", photo: "/destinations/photos/adamspeak.webp", pos: "50% 42%", cats: ["adventure"], places: ["nallathanniya"] },
-  { name: "Pekoe Trail", line: "A long-distance hike through tea country, villages and misty hills.", photo: "/destinations/photos/pekoe.webp", pos: "50% 72%", cats: ["adventure"], places: ["pekoe"] },
+  { name: "Pekoe Trail", area: "Central Highlands", line: "A long-distance hike through tea country, villages and misty hills.", photo: "/destinations/photos/pekoe.webp", pos: "50% 72%", cats: ["adventure"], places: ["pekoe"] },
 
   { name: "Nuwara Eliya", line: "Cool tea country: plantations, estate walks and factory visits.", photo: PHOTOS.hillRoad, cats: ["highland"], places: ["nuwaraeliya"] },
 ];
