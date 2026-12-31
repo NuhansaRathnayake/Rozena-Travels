@@ -102,8 +102,6 @@ export const DESTINATIONS: Dest[] = [
   { name: "Nilaveli Beach", line: "Soft white sand and boat trips to Pigeon Island.", photo: "/destinations/photos/nilaveli.webp", pos: "50% 50%", cats: ["coastal"], places: ["nilaveli"] },
   { name: "Pasikuda Beach", line: "A crescent-shaped bay with shallow turquoise water.", photo: "/destinations/photos/pasikuda.webp", pos: "35% 50%", cats: ["coastal"], places: ["pasikuda"] },
   { name: "Bentota Beach", line: "Golden sands, water sports and river safaris on the southwest coast.", photo: "/destinations/photos/bentota.webp", pos: "50% 55%", cats: ["coastal"], places: ["bentota"] },
-  { name: "Galle Fort", line: "Ramparts, cobbled lanes and the old lighthouse by the sea.", photo: PHOTOS.galleLighthouse, cats: ["coastal"], places: ["galle"] },
-  { name: "South Coast", line: "Stilt fishermen at sunrise and long, unhurried beaches.", photo: PHOTOS.stilt, cats: ["coastal"], places: ["weligama", "tangalle"] },
 
   { name: "Sinharaja", line: "Ancient rainforest, waterfalls and birdsong.", photo: PHOTOS.waterfall, cats: ["nature"], places: ["sinharaja"] },
   { name: "Horton Plains", line: "Grassland and misty cloud forest, with the drop at World's End.", photo: PHOTOS.highlands, cats: ["nature", "highland"], places: ["hortonplains"] },

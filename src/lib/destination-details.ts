@@ -101,17 +101,6 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     see: ["Bentota Beach", "The Bentota River and its mangrove-lined waterways", "Madu River"],
     do: ["Jet skiing and other water sports", "River safari along the Bentota River", "Swim or relax by the ocean", "Optional Madu River boat safari, if time permits", "Watch the sunset over the sea"],
   },
-  "Galle Fort": {
-    about: "A UNESCO-listed Dutch fort on the sea, with old streets, a lighthouse and ocean views.",
-    see: ["Galle Dutch Fort", "Old streets, the lighthouse and ocean views"],
-    do: ["Explore the colonial architecture of the fort", "Walk the old streets by the sea"],
-    note: "On some tours this is a short stop, flight schedule allowing.",
-  },
-  "South Coast": {
-    about: "Long, unhurried beaches, fishing villages and lagoons along the southern shore.",
-    see: ["Weligama's golden beach", "Tangalle or a similar peaceful beach destination", "Charming fishing villages", "Nearby lagoons and the Madu River (optional boat ride)"],
-    do: ["Swim in the gentle waves", "Try surfing or simply unwind", "Peaceful beach walks", "Explore coastal villages by bicycle", "Discover the lagoons"],
-  },
   Sinharaja: {
     about: "Ancient rainforest, with waterfalls and birdsong.",
     see: ["Sinharaja Rainforest", "Waterfalls and rainforest landscapes on the way"],
