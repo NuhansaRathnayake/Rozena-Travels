@@ -73,11 +73,33 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     see: ["Kumana National Park", "Kumana Villu, a seasonal wetland for resident and migratory birds", "Lagoons, mangrove forests and open grasslands", "Elephants, crocodiles, deer and other wildlife"],
     do: ["Safari through the park", "Birdwatching and wildlife photography"],
   },
-  Mirissa: {
-    about: "Golden sands and turquoise water on the south coast.",
+  "Mirissa Beach": {
+    about: "Mirissa is a tropical paradise known for its golden sands, turquoise waters, and relaxed coastal atmosphere. Enjoy breathtaking sunsets, swim in the ocean when conditions are safe, or embark on a whale-watching excursion during the appropriate season. With its charming beach cafés and vibrant seaside life, Mirissa is perfect for travellers seeking relaxation and adventure.",
     see: ["Mirissa Beach", "Coconut Tree Hill", "Galle Fort, if time permits"],
-    do: ["Relax on the beach and swim when the sea is suitable", "Drink at a beachfront café", "Sunset photographs from Coconut Tree Hill"],
+    do: ["Relax on the beach and swim when the sea is suitable", "Whale-watching excursion in the appropriate season", "Drink at a beachfront café", "Sunset photographs from Coconut Tree Hill"],
     note: "Swimming depends on the sea conditions.",
+  },
+  "Hiriketiya Beach": {
+    about: "Tucked into a beautiful horseshoe-shaped bay, Hiriketiya Beach offers a laid-back atmosphere surrounded by lush greenery and swaying palm trees. Popular for surfing, this charming beach attracts both beginners and experienced surfers. Its cosy cafés, gentle coastal charm, and scenic surroundings make it an ideal spot to unwind and enjoy Sri Lanka's southern coastline.",
+    see: ["Hiriketiya Beach, in its horseshoe-shaped bay", "Palm trees and lush greenery around the bay", "Cosy beachside cafés"],
+    do: ["Surfing, for beginners and experienced surfers", "Unwind at a café by the bay"],
+  },
+  "Nilaveli Beach": {
+    about: "Located near Trincomalee on Sri Lanka's eastern coast, Nilaveli Beach is celebrated for its soft white sand, crystal-clear waters, and peaceful atmosphere. Visitors can enjoy swimming when sea conditions permit, snorkelling, and boat trips to nearby Pigeon Island Marine National Park. With its unspoilt beauty and inviting coastal scenery, Nilaveli is perfect for a relaxing tropical getaway.",
+    see: ["Nilaveli Beach", "Pigeon Island Marine National Park, by boat"],
+    do: ["Swim and relax on soft white sand, when sea conditions permit", "Snorkelling", "Boat trip to nearby Pigeon Island"],
+    note: "Swimming depends on the sea conditions.",
+  },
+  "Pasikuda Beach": {
+    about: "Pasikuda is famous for its beautiful crescent-shaped coastline and shallow turquoise waters that stretch far into the sea. Its calm conditions during suitable seasons make it a popular destination for swimming, kayaking, and other water activities. With soft sandy beaches and picturesque ocean views, Pasikuda offers a peaceful escape for families, couples, and beach lovers.",
+    see: ["Pasikuda's crescent-shaped coastline", "Shallow turquoise waters", "Soft sandy beaches with ocean views"],
+    do: ["Swimming, in suitable seasons", "Kayaking and other water activities"],
+    note: "The sea is calmest during suitable seasons.",
+  },
+  "Bentota Beach": {
+    about: "Bentota is a beautiful coastal destination where golden beaches meet the sparkling Indian Ocean. Known for its water sports, river safaris along the Bentota River, and relaxing beachfront resorts, it offers something for every traveller. Whether you're enjoying jet skiing, exploring mangrove-lined waterways, or watching the sunset over the sea, Bentota promises a memorable blend of adventure, relaxation, and tropical charm.",
+    see: ["Bentota Beach", "The Bentota River and its mangrove-lined waterways", "Madu River"],
+    do: ["Jet skiing and other water sports", "River safari along the Bentota River", "Swim or relax by the ocean", "Optional Madu River boat safari, if time permits", "Watch the sunset over the sea"],
   },
   "Galle Fort": {
     about: "A UNESCO-listed Dutch fort on the sea, with old streets, a lighthouse and ocean views.",
@@ -89,11 +111,6 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     about: "Long, unhurried beaches, fishing villages and lagoons along the southern shore.",
     see: ["Weligama's golden beach", "Tangalle or a similar peaceful beach destination", "Charming fishing villages", "Nearby lagoons and the Madu River (optional boat ride)"],
     do: ["Swim in the gentle waves", "Try surfing or simply unwind", "Peaceful beach walks", "Explore coastal villages by bicycle", "Discover the lagoons"],
-  },
-  Bentota: {
-    about: "Palm-lined sand on the southwest coast, a gentle beach stop.",
-    see: ["Bentota beach", "Madu River"],
-    do: ["Relaxing beach morning with optional water sports or a river safari", "Swim or relax by the ocean", "Optional Madu River boat safari, if time permits"],
   },
   Sinharaja: {
     about: "Ancient rainforest, with waterfalls and birdsong.",

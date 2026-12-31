@@ -97,10 +97,13 @@ export const DESTINATIONS: Dest[] = [
   { name: "Bundala", line: "Lagoons and wetlands, famous for flocks of flamingos.", photo: "/destinations/photos/bundala.webp", pos: "50% 50%", cats: ["wild"], places: ["bundala"] },
   { name: "Kumana", line: "A coastal sanctuary for birds, with the seasonal Kumana Villu.", photo: "/destinations/photos/kumana.webp", pos: "50% 64%", cats: ["wild"], places: ["kumana"] },
 
-  { name: "Mirissa", line: "Golden sands, turquoise water and sunset from Coconut Tree Hill.", photo: PHOTOS.beachAerial, cats: ["coastal"], places: ["mirissa"] },
+  { name: "Mirissa Beach", line: "Golden sands, turquoise water and sunset from Coconut Tree Hill.", photo: "/destinations/photos/mirissa.webp", pos: "50% 55%", cats: ["coastal"], places: ["mirissa"] },
+  { name: "Hiriketiya Beach", line: "A laid-back horseshoe bay, popular for surfing.", photo: "/destinations/photos/hiriketiya.webp", pos: "50% 55%", cats: ["coastal"], places: ["hiriketiya"] },
+  { name: "Nilaveli Beach", line: "Soft white sand and boat trips to Pigeon Island.", photo: "/destinations/photos/nilaveli.webp", pos: "50% 50%", cats: ["coastal"], places: ["nilaveli"] },
+  { name: "Pasikuda Beach", line: "A crescent-shaped bay with shallow turquoise water.", photo: "/destinations/photos/pasikuda.webp", pos: "35% 50%", cats: ["coastal"], places: ["pasikuda"] },
+  { name: "Bentota Beach", line: "Golden sands, water sports and river safaris on the southwest coast.", photo: "/destinations/photos/bentota.webp", pos: "50% 55%", cats: ["coastal"], places: ["bentota"] },
   { name: "Galle Fort", line: "Ramparts, cobbled lanes and the old lighthouse by the sea.", photo: PHOTOS.galleLighthouse, cats: ["coastal"], places: ["galle"] },
   { name: "South Coast", line: "Stilt fishermen at sunrise and long, unhurried beaches.", photo: PHOTOS.stilt, cats: ["coastal"], places: ["weligama", "tangalle"] },
-  { name: "Bentota", line: "Palm-lined sand on the southwest coast, a gentle beach stop.", photo: PHOTOS.palms, cats: ["coastal"], places: ["bentota"] },
 
   { name: "Sinharaja", line: "Ancient rainforest, waterfalls and birdsong.", photo: PHOTOS.waterfall, cats: ["nature"], places: ["sinharaja"] },
   { name: "Horton Plains", line: "Grassland and misty cloud forest, with the drop at World's End.", photo: PHOTOS.highlands, cats: ["nature", "highland"], places: ["hortonplains"] },
