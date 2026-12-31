@@ -14,7 +14,6 @@ export default function Footer() {
             ["About", "/about"],
             ["Tours", "/#tours"],
             ["Destinations", "/#destinations"],
-            ["Journey", "/#journey"],
             ["Reviews", "/#reviews"],
             ["Plan my trip", "/#plan"],
           ].map(([l, h]) => (

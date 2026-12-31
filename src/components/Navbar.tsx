@@ -26,7 +26,6 @@ const LINKS = [
   ["About", "/about"],
   ["Tours", "/#tours"],
   ["Destinations", "/#destinations"],
-  ["Journey", "/#journey"],
   ["Reviews", "/#reviews"],
 ];
 
