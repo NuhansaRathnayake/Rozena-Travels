@@ -2,7 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { BUSINESS, EXPERIENCES } from "@/lib/data";
+import { BUSINESS, CATEGORIES, DESTINATIONS, EXPERIENCES } from "@/lib/data";
+import { COUNTRIES } from "@/lib/countries";
 import { TOURS } from "@/lib/tours";
 
 /* ------------------------------------------------------------------ */
@@ -69,7 +70,37 @@ const parse = (s: string) => {
 };
 const fmtDay = (s: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(parse(s));
 const fmtDayYear = (s: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(parse(s));
-const fmtMonth = (s: string) => new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(parse(`${s}-01`));
+const localToday = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
+type Mode = "package" | "custom";
+type Key = "name" | "email" | "nationality" | "from" | "to" | "tour" | "custom";
+type Errs = Partial<Record<Key, string>>;
+/** which step each field lives on, so Continue only complains about the current step */
+const FIELD_STEP: Record<Key, number> = { name: 0, email: 0, nationality: 0, from: 1, to: 1, tour: 2, custom: 2 };
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PACE = ["Relaxed", "Balanced", "Action-packed"];
+
+/** every destination once, grouped under the first category it belongs to */
+const PLACE_GROUPS = CATEGORIES.map((c) => ({
+  id: c.id,
+  title: c.title,
+  items: DESTINATIONS.filter((d) => d.cats[0] === c.id).map((d) => d.name),
+})).filter((g) => g.items.length > 0);
+
+const Req = () => (
+  <span className="text-sun" aria-hidden>
+    *
+  </span>
+);
+const Err = ({ id, msg }: { id: string; msg?: string }) =>
+  msg ? (
+    <p id={id} role="alert" className="mt-1.5 text-sm font-semibold text-[#b42318]">
+      {msg}
+    </p>
+  ) : null;
 
 /** A barcode that changes as the traveller fills the pass in. */
 function bars(seed: string, n = 36) {
@@ -110,28 +141,60 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
   const [sent, setSent] = useState(false);
 
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [nationality, setNationality] = useState("");
   const [people, setPeople] = useState(2);
   const [kind, setKind] = useState("");
-  const [flexible, setFlexible] = useState(false);
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
-  const [month, setMonth] = useState("");
   const [pickup, setPickup] = useState(true);
+  const [mode, setMode] = useState<Mode>("package");
   const [tour, setTour] = useState("");
+  const [places, setPlaces] = useState<string[]>([]);
+  const [pace, setPace] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
   const [note, setNote] = useState("");
+  const [tried, setTried] = useState([false, false, false]);
 
-  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
-  const months = useMemo(() => {
-    const now = new Date();
-    return Array.from({ length: 12 }, (_, i) => {
-      const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    });
-  }, []);
+  const today = useMemo(localToday, []);
 
   const nights = from && to ? Math.round((parse(to).getTime() - parse(from).getTime()) / 864e5) : 0;
+  const tripDays = nights >= 0 && from && to ? nights + 1 : 0;
   const toggle = (e: string) => setPicked((p) => (p.includes(e) ? p.filter((x) => x !== e) : [...p, e]));
+  const togglePlace = (e: string) => setPlaces((p) => (p.includes(e) ? p.filter((x) => x !== e) : [...p, e]));
+
+  const errs: Errs = {};
+  {
+    const n = name.trim();
+    if (!n) errs.name = "Please tell us your full name.";
+    else if (n.length < 2 || !/\p{L}/u.test(n)) errs.name = "That doesn't look like a full name.";
+    const em = email.trim();
+    if (!em) errs.email = "We need an email address so we can reply.";
+    else if (!EMAIL.test(em)) errs.email = "That email address doesn't look right.";
+    if (!nationality) errs.nationality = "Please choose your nationality.";
+    if (!from) errs.from = "Choose your arrival date.";
+    else if (from < today) errs.from = "Arrival can't be in the past.";
+    if (!to) errs.to = "Choose your departure date.";
+    else if (from && to < from) errs.to = "Departure can't be before arrival.";
+    if (mode === "package" && !tour) errs.tour = "Pick a package, or switch to Build my own.";
+    if (mode === "custom" && !places.length && !picked.length && !note.trim())
+      errs.custom = "Choose at least one place or experience, or describe your trip below.";
+  }
+  const show = (k: Key) => (tried[FIELD_STEP[k]] ? errs[k] : undefined);
+  const fc = (k: Key) => `${field}${show(k) ? " !border-[#b42318] focus:!ring-[#b42318]/15" : ""}`;
+  const aria = (k: Key) => ({
+    "aria-required": true as const,
+    "aria-invalid": !!show(k),
+    "aria-describedby": show(k) ? `plan-${k}-err` : undefined,
+  });
+  /** true when this step is fine; otherwise reveals its errors and focuses the first one */
+  const stepOk = (n: number) => {
+    const bad = (Object.keys(errs) as Key[]).some((k) => FIELD_STEP[k] === n);
+    if (!bad) return true;
+    setTried((t) => t.map((v, i) => v || i === n));
+    requestAnimationFrame(() => card.current?.querySelector<HTMLElement>('[aria-invalid="true"],[data-invalid="true"]')?.focus());
+    return false;
+  };
 
   // keyboard, scroll lock, focus
   useEffect(() => {
@@ -171,19 +234,16 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
   const message = () =>
     [
       `Hello Rozena Travels! I'd like to plan a trip to Sri Lanka.`,
-      name.trim() && `Name: ${name.trim()}`,
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      `Nationality: ${nationality}`,
       `Travellers: ${people}${kind ? ` (${kind})` : ""}`,
-      flexible
-        ? month
-          ? `Dates: flexible, around ${fmtMonth(month)}`
-          : `Dates: flexible`
-        : from && to
-          ? `Dates: ${fmtDayYear(from)} to ${fmtDayYear(to)}${nights > 0 ? ` (${nights} nights)` : ""}`
-          : from
-            ? `Arrival: ${fmtDayYear(from)}`
-            : "",
+      `Arrival: ${from ? fmtDayYear(from) : ""}`,
+      `Departure: ${to ? fmtDayYear(to) : ""}${nights > 0 ? ` (${nights} nights)` : nights === 0 && from ? " (day trip)" : ""}`,
       pickup && `Airport pickup: yes (Bandaranaike International Airport)`,
-      tour && `Package of interest: ${tour}`,
+      mode === "package" ? tour && `Package: ${tour}` : `Custom tour${tripDays ? ` (${tripDays} days)` : ""}`,
+      mode === "custom" && places.length > 0 && `Places: ${places.join(", ")}`,
+      mode === "custom" && pace && `Pace: ${pace}`,
       picked.length > 0 && `Interested in: ${picked.join(", ")}`,
       note.trim() && `Notes: ${note.trim()}`,
     ]
@@ -195,9 +255,20 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
     setDir(n > step ? 1 : -1);
     setStep(n);
   };
+  const next = () => {
+    if (stepOk(step)) go(step + 1);
+  };
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (step < 2) return go(step + 1);
+    if (step < 2) return next();
+    if (!stepOk(2)) return;
+    // an earlier step can only be invalid if its fields were emptied afterwards
+    const early = [0, 1].find((n) => (Object.keys(errs) as Key[]).some((k) => FIELD_STEP[k] === n));
+    if (early !== undefined) {
+      go(early);
+      stepOk(early);
+      return;
+    }
     window.open(waUrl(), "_blank", "noopener");
     setSent(true);
     requestAnimationFrame(() => card.current?.focus());
@@ -205,9 +276,9 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
 
   /* live pass values */
   const progress = sent ? 100 : [8, 50, 92][step];
-  const barSeed = `${name}|${people}|${kind}|${from}|${to}|${month}|${picked.join(",")}|${tour}`;
-  const dateLabel = flexible ? (month ? fmtMonth(month) : "Flexible") : from ? fmtDay(from) : "—";
-  const returnLabel = flexible ? "—" : to ? fmtDay(to) : "—";
+  const barSeed = `${name}|${email}|${nationality}|${people}|${kind}|${from}|${to}|${mode}|${places.join(",")}|${picked.join(",")}|${tour}`;
+  const planLabel = mode === "package" ? tour : places.length ? `Custom tour · ${places.length} ${places.length === 1 ? "place" : "places"}` : "Custom tour";
+  const chipsOnPass = [...places, ...picked];
 
   return (
     <motion.div
@@ -276,40 +347,40 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                 {[
                   ["Passenger", name.trim() || "Your name", true],
                   ["Travellers", `${people}${kind ? ` · ${kind}` : ""}`, false],
-                  [flexible ? "Month" : "Depart", dateLabel, false],
-                  ["Return", returnLabel, false],
+                  ["Arrival", from ? fmtDay(from) : "—", false],
+                  ["Departure", to ? fmtDay(to) : "—", false],
                 ].map(([k, v, wide]) => (
-                  <div key={k as string} className={`${wide ? "col-span-2" : ""} ${k === "Return" || k === "Depart" || k === "Month" ? "max-lg:hidden" : ""}`}>
+                  <div key={k as string} className={`${wide ? "col-span-2" : ""} ${k === "Arrival" || k === "Departure" ? "max-lg:hidden" : ""}`}>
                     <dt className="text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/45">{k}</dt>
                     <dd className="mt-0.5 truncate font-display text-lg font-semibold text-white">{v}</dd>
                   </div>
                 ))}
-                {!flexible && nights > 0 && (
+                {nights > 0 && (
                   <div className="max-lg:hidden">
                     <dt className="text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/45">Nights</dt>
                     <dd className="mt-0.5 font-display text-lg font-semibold text-sun">{nights}</dd>
                   </div>
                 )}
-                {tour && (
+                {planLabel && (
                   <div className="col-span-2 max-lg:hidden">
-                    <dt className="text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/45">Package</dt>
-                    <dd className="mt-0.5 truncate text-sm font-semibold text-white/90">{tour}</dd>
+                    <dt className="text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/45">{mode === "package" ? "Package" : "Plan"}</dt>
+                    <dd className="mt-0.5 truncate text-sm font-semibold text-white/90">{planLabel}</dd>
                   </div>
                 )}
               </dl>
 
-              {picked.length > 0 && (
+              {chipsOnPass.length > 0 && (
                 <div className="mt-5 flex flex-wrap gap-1.5 max-lg:hidden">
-                  {picked.slice(0, 4).map((p) => (
+                  {chipsOnPass.slice(0, 4).map((p) => (
                     <span key={p} className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85 ring-1 ring-white/15">
                       {p}
                     </span>
                   ))}
-                  {picked.length > 4 && <span className="rounded-full bg-sun/90 px-3 py-1 text-xs font-bold text-navy-950">+{picked.length - 4}</span>}
+                  {chipsOnPass.length > 4 && <span className="rounded-full bg-sun/90 px-3 py-1 text-xs font-bold text-navy-950">+{chipsOnPass.length - 4}</span>}
                 </div>
               )}
 
-              {/* barcode + stamp */}
+              {/* barcode */}
               <div className="relative mt-auto pt-6 max-lg:hidden">
                 <div className="flex h-11 items-end gap-[2px]" aria-hidden>
                   {bars(barSeed).map((w, i) => (
@@ -317,20 +388,6 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                   ))}
                 </div>
                 <p className="mt-2 text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-white/40">Kandy · Sri Lanka</p>
-                <AnimatePresence>
-                  {(step === 2 || sent) && (
-                    <motion.span
-                      key={sent ? "sent" : "ready"}
-                      initial={{ opacity: 0, scale: 2.2, rotate: -30 }}
-                      animate={{ opacity: 1, scale: 1, rotate: -12 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                      className="absolute bottom-3 right-0 rounded-md border-2 border-sun px-3 py-1 text-sm font-extrabold uppercase tracking-[0.25em] text-sun"
-                    >
-                      {sent ? "Sent" : "Ready"}
-                    </motion.span>
-                  )}
-                </AnimatePresence>
               </div>
             </div>
           </aside>
@@ -352,7 +409,7 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
             </button>
 
             {!sent ? (
-              <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col max-lg:flex-none">
+              <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col max-lg:flex-none">
                 {/* stepper */}
                 <ol className="flex items-center gap-2 pr-12" aria-label="Progress">
                   {STEPS.map((s, i) => (
@@ -394,24 +451,46 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                             <h2 id={titleId} className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
                               Who is <span className="italic text-sun">flying</span> with us?
                             </h2>
-                            <p className="mt-2 text-sm text-navy-900/65">We will plan around your group.</p>
+                            <p className="mt-2 text-sm text-navy-900/65">
+                              Fields marked <Req /> are required.
+                            </p>
                           </header>
-                          <label className="block">
-                            <span className={label}>Passenger name</span>
-                            <input className={field} value={name} onChange={(e) => setName(e.target.value)} placeholder="Jane Doe" autoComplete="name" />
-                          </label>
-                          <div>
-                            <span className={label}>Travellers</span>
-                            <div className="inline-flex items-center gap-1 rounded-full border border-navy-900/15 bg-white p-1.5">
-                              <button type="button" aria-label="Fewer travellers" onClick={() => setPeople((p) => Math.max(1, p - 1))} className="grid h-10 w-10 place-items-center rounded-full bg-navy-900/8 text-xl font-bold transition hover:bg-navy-900 hover:text-white">
-                                −
-                              </button>
-                              <motion.span key={people} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="w-14 text-center font-display text-2xl font-semibold" aria-live="polite">
-                                {people}
-                              </motion.span>
-                              <button type="button" aria-label="More travellers" onClick={() => setPeople((p) => Math.min(30, p + 1))} className="grid h-10 w-10 place-items-center rounded-full bg-navy-900/8 text-xl font-bold transition hover:bg-navy-900 hover:text-white">
-                                +
-                              </button>
+                          <div className="grid gap-4 sm:grid-cols-2">
+                            <div>
+                              <label htmlFor="plan-name" className={label}>Full name <Req /></label>
+                              <input id="plan-name" className={fc("name")} value={name} onChange={(e) => setName(e.target.value)} placeholder="Jane Doe" autoComplete="name" {...aria("name")} />
+                              <Err id="plan-name-err" msg={show("name")} />
+                            </div>
+                            <div>
+                              <label htmlFor="plan-email" className={label}>Email address <Req /></label>
+                              <input id="plan-email" type="email" inputMode="email" className={fc("email")} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="jane@example.com" autoComplete="email" {...aria("email")} />
+                              <Err id="plan-email-err" msg={show("email")} />
+                            </div>
+                            <div>
+                              <label htmlFor="plan-nationality" className={label}>Nationality <Req /></label>
+                              <select id="plan-nationality" className={fc("nationality")} value={nationality} onChange={(e) => setNationality(e.target.value)} autoComplete="country-name" {...aria("nationality")}>
+                                <option value="">Select your nationality</option>
+                                {COUNTRIES.map((c) => (
+                                  <option key={c} value={c}>
+                                    {c}
+                                  </option>
+                                ))}
+                              </select>
+                              <Err id="plan-nationality-err" msg={show("nationality")} />
+                            </div>
+                            <div>
+                              <span className={label}>Travellers</span>
+                              <div className="inline-flex items-center gap-1 rounded-full border border-navy-900/15 bg-white p-1">
+                                <button type="button" aria-label="Fewer travellers" onClick={() => setPeople((p) => Math.max(1, p - 1))} className="grid h-10 w-10 place-items-center rounded-full bg-navy-900/8 text-xl font-bold transition hover:bg-navy-900 hover:text-white">
+                                  −
+                                </button>
+                                <motion.span key={people} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="w-14 text-center font-display text-2xl font-semibold" aria-live="polite">
+                                  {people}
+                                </motion.span>
+                                <button type="button" aria-label="More travellers" onClick={() => setPeople((p) => Math.min(30, p + 1))} className="grid h-10 w-10 place-items-center rounded-full bg-navy-900/8 text-xl font-bold transition hover:bg-navy-900 hover:text-white">
+                                  +
+                                </button>
+                              </div>
                             </div>
                           </div>
                           <div>
@@ -431,58 +510,37 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                         <>
                           <header>
                             <h2 id={titleId} className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
-                              When do you <span className="italic text-sun">land</span>?
+                              Which days are you <span className="italic text-sun">travelling</span>?
                             </h2>
-                            <p className="mt-2 text-sm text-navy-900/65">Exact dates or just a rough month, both are fine.</p>
+                            <p className="mt-2 text-sm text-navy-900/65">We plan day by day, so we need your exact arrival and departure dates.</p>
                           </header>
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked={flexible}
-                            onClick={() => setFlexible((f) => !f)}
-                            className="flex w-full items-center justify-between rounded-2xl border border-navy-900/15 bg-white px-5 py-3.5 text-left transition hover:border-navy-900/40"
-                          >
-                            <span className="font-semibold">My dates are flexible</span>
-                            <span className={`relative h-7 w-12 rounded-full transition ${flexible ? "bg-ocean" : "bg-navy-900/20"}`}>
-                              <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${flexible ? "left-6" : "left-1"}`} />
-                            </span>
-                          </button>
-                          {flexible ? (
-                            <label className="block">
-                              <span className={label}>Roughly when?</span>
-                              <select className={field} value={month} onChange={(e) => setMonth(e.target.value)}>
-                                <option value="">Not sure yet</option>
-                                {months.map((m) => (
-                                  <option key={m} value={m}>
-                                    {fmtMonth(m)}
-                                  </option>
-                                ))}
-                              </select>
-                            </label>
-                          ) : (
-                            <div className="grid gap-4 sm:grid-cols-2">
-                              <label className="block">
-                                <span className={label}>Arrival</span>
-                                <input
-                                  type="date"
-                                  className={field}
-                                  min={today}
-                                  value={from}
-                                  onChange={(e) => {
-                                    setFrom(e.target.value);
-                                    if (to && e.target.value && to < e.target.value) setTo("");
-                                  }}
-                                />
-                              </label>
-                              <label className="block">
-                                <span className={label}>Departure</span>
-                                <input type="date" className={field} min={from || today} value={to} onChange={(e) => setTo(e.target.value)} />
-                              </label>
+                          <div className="grid gap-4 sm:grid-cols-2">
+                            <div>
+                              <label htmlFor="plan-from" className={label}>Arrival date <Req /></label>
+                              <input
+                                id="plan-from"
+                                type="date"
+                                className={fc("from")}
+                                min={today}
+                                value={from}
+                                onChange={(e) => {
+                                  setFrom(e.target.value);
+                                  if (to && e.target.value && to < e.target.value) setTo("");
+                                }}
+                                {...aria("from")}
+                              />
+                              <Err id="plan-from-err" msg={show("from")} />
                             </div>
-                          )}
-                          {!flexible && nights > 0 && (
+                            <div>
+                              <label htmlFor="plan-to" className={label}>Departure date <Req /></label>
+                              <input id="plan-to" type="date" className={fc("to")} min={from || today} value={to} onChange={(e) => setTo(e.target.value)} {...aria("to")} />
+                              <Err id="plan-to-err" msg={show("to")} />
+                            </div>
+                          </div>
+                          {from && to && nights >= 0 && (
                             <p className="inline-flex items-center gap-2 rounded-full bg-ocean/12 px-4 py-1.5 text-sm font-bold text-ocean">
-                              <span aria-hidden>☾</span> {nights} {nights === 1 ? "night" : "nights"} in Sri Lanka
+                              <span aria-hidden>☾</span>
+                              {nights === 0 ? "Day trip" : `${nights} ${nights === 1 ? "night" : "nights"} · ${tripDays} days in Sri Lanka`}
                             </p>
                           )}
                           <button
@@ -509,19 +567,83 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                             <h2 id={titleId} className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
                               What should we <span className="italic text-sun">plan</span>?
                             </h2>
-                            <p className="mt-2 text-sm text-navy-900/65">Pick a package, some experiences, or both. All optional.</p>
+                            <p className="mt-2 text-sm text-navy-900/65">Start from one of our packages, or build your own route.</p>
                           </header>
-                          <label className="block">
-                            <span className={label}>Start from a package</span>
-                            <select className={field} value={tour} onChange={(e) => setTour(e.target.value)}>
-                              <option value="">Not sure yet, surprise me</option>
-                              {TOURS.map((t) => (
-                                <option key={t.slug} value={t.name}>
-                                  {t.name} · {t.days} days
-                                </option>
-                              ))}
-                            </select>
-                          </label>
+                          <div role="radiogroup" aria-label="How would you like to travel?" className="grid gap-3 sm:grid-cols-2">
+                            {(
+                              [
+                                ["package", "One of our packages", "Nine ready-made routes, tuned by us"],
+                                ["custom", "Build my own", "Choose the places and the pace"],
+                              ] as const
+                            ).map(([id, t, sub]) => (
+                              <button
+                                type="button"
+                                role="radio"
+                                key={id}
+                                aria-checked={mode === id}
+                                onClick={() => setMode(id)}
+                                className={`rounded-2xl border p-4 text-left transition ${mode === id ? "border-sun bg-sun/10 ring-4 ring-sun/15" : "border-navy-900/15 bg-white hover:border-navy-900/40"}`}
+                              >
+                                <span className="block font-semibold">{t}</span>
+                                <span className="block text-xs text-navy-900/60">{sub}</span>
+                              </button>
+                            ))}
+                          </div>
+
+                          {mode === "package" ? (
+                            <div>
+                              <label htmlFor="plan-tour" className={label}>Package <Req /></label>
+                              <select id="plan-tour" className={fc("tour")} value={tour} onChange={(e) => setTour(e.target.value)} {...aria("tour")}>
+                                <option value="">Choose a package</option>
+                                {TOURS.map((t) => (
+                                  <option key={t.slug} value={t.name}>
+                                    {t.name} · {t.days} days
+                                  </option>
+                                ))}
+                              </select>
+                              <Err id="plan-tour-err" msg={show("tour")} />
+                              {(() => {
+                                const t = TOURS.find((x) => x.name === tour);
+                                return t && tripDays > 0 && t.days !== tripDays ? (
+                                  <p className="mt-2 text-xs text-navy-900/65">
+                                    Your dates cover {tripDays} days and this package is {t.days}. We will adjust it with you.
+                                  </p>
+                                ) : null;
+                              })()}
+                            </div>
+                          ) : (
+                            <>
+                              <div id="plan-custom" tabIndex={-1} data-invalid={!!show("custom")} className="space-y-4 outline-none">
+                                <p className="text-sm text-navy-900/65">
+                                  {tripDays > 0 ? `You have ${tripDays} days. ` : ""}Pick the places you would like to see. We will shape them into a route.
+                                </p>
+                                {PLACE_GROUPS.map((g) => (
+                                  <div key={g.id}>
+                                    <span className={label}>{g.title}</span>
+                                    <div className="flex flex-wrap gap-2">
+                                      {g.items.map((n) => (
+                                        <button type="button" key={n} aria-pressed={places.includes(n)} onClick={() => togglePlace(n)} className={chip(places.includes(n))}>
+                                          {n}
+                                        </button>
+                                      ))}
+                                    </div>
+                                  </div>
+                                ))}
+                                <Err id="plan-custom-err" msg={show("custom")} />
+                              </div>
+                              <div>
+                                <span className={label}>Pace</span>
+                                <div className="flex flex-wrap gap-2">
+                                  {PACE.map((k) => (
+                                    <button type="button" key={k} aria-pressed={pace === k} onClick={() => setPace(pace === k ? "" : k)} className={chip(pace === k)}>
+                                      {k}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            </>
+                          )}
+
                           <div>
                             <span className={label}>What excites you?</span>
                             <div className="flex flex-wrap gap-2">
@@ -532,10 +654,11 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                               ))}
                             </div>
                           </div>
-                          <label className="block">
-                            <span className={label}>Anything else?</span>
-                            <textarea className={`${field} min-h-20 resize-y`} rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Honeymoon, kids' ages, dietary needs..." />
-                          </label>
+                          <div>
+                            <label htmlFor="plan-note" className={label}>Tell us more about your ideal trip</label>
+                            <textarea id="plan-note" className={`${field} min-h-20 resize-y`} rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Specific requests, budget, special occasions..." />
+                          </div>
+                          <p className="text-xs text-navy-900/55">Start planning opens WhatsApp with your details filled in, ready to send to our team in Kandy.</p>
                         </>
                       )}
                     </motion.div>
@@ -558,7 +681,7 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                       <>Continue <span aria-hidden>→</span></>
                     ) : (
                       <>
-                        <Plane className="h-5 w-5 -rotate-45" /> Send on WhatsApp
+                        <Plane className="h-5 w-5 -rotate-45" /> Start planning
                       </>
                     )}
                   </button>
