@@ -114,7 +114,8 @@ export const DESTINATIONS: Dest[] = [
   { name: "Adam's Peak", line: "The Sri Pada pilgrimage climb, with sunrise above the clouds.", photo: "/destinations/photos/adamspeak.webp", pos: "50% 42%", cats: ["adventure"], places: ["nallathanniya"] },
   { name: "Pekoe Trail", area: "Central Highlands", line: "A long-distance hike through tea country, villages and misty hills.", photo: "/destinations/photos/pekoe.webp", pos: "50% 72%", cats: ["adventure"], places: ["pekoe"] },
 
-  { name: "Nuwara Eliya", line: "Cool tea country: plantations, estate walks and factory visits.", photo: PHOTOS.hillRoad, cats: ["highland"], places: ["nuwaraeliya"] },
+  { name: "Nuwara Eliya", line: "Cool tea country: plantations, estate walks and factory visits.", photo: "/destinations/photos/nuwaraeliya.webp", pos: "50% 50%", cats: ["highland"], places: ["nuwaraeliya"] },
+  { name: "Haputale", line: "Misty tea country, Lipton's Seat and panoramic views.", photo: "/destinations/photos/haputale.webp", pos: "50% 62%", cats: ["highland"], places: ["haputale"] },
 ];
 
 export type Reel = { title: string; place: string; src: string };

@@ -143,4 +143,9 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     see: ["Ramboda Falls", "A tea plantation and factory", "Gregory Lake", "Colonial architecture and flower gardens"],
     do: ["See how Ceylon tea is grown, processed and prepared", "Enjoy a freshly brewed cup of tea", "Optional boat ride on Gregory Lake", "Explore the town"],
   },
+  Haputale: {
+    about: "Perched high in Sri Lanka's central highlands, Haputale is a charming hill-country destination blessed with rolling tea plantations, mist-covered mountains, and breathtaking panoramic views. Visit the famous Lipton's Seat to admire sweeping landscapes, explore lush tea estates, and discover the beauty of nearby waterfalls and peaceful villages. With its cool climate, winding mountain roads, and tranquil atmosphere, Haputale offers a refreshing retreat for travellers seeking natural beauty and authentic Sri Lankan charm.",
+    see: ["Lipton's Seat", "Lush tea estates and mist-covered mountains", "Adisham Bungalow", "Bomburu Ella Waterfall, Welimada area", "Peaceful villages"],
+    do: ["Drive past tea plantations, misty mountains, viewpoints and villages", "Visit the English-style country house among pines and gardens", "Scenic train ride past tea plantations, misty mountains and picturesque valleys", "Explore nearby viewpoints"],
+  },
 };
