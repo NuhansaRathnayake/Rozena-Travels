@@ -133,7 +133,7 @@ export const DEST_DETAILS: Record<string, DestDetail> = {
     see: ["Lush tea estates and mist-covered hills", "Rural villages and historic plantation communities", "Scenic mountain paths and viewpoints"],
     do: ["Hike a single stage or several sections of the long-distance trail"],
   },
-  "Ella Hike": {
+  Ella: {
     about: "Explore the breathtaking highlands of Ella, where emerald-green tea plantations, misty mountains, and spectacular viewpoints create a hiker's paradise. Trek to Little Adam's Peak for panoramic views, discover the iconic Nine Arch Bridge, or challenge yourself with the climb to Ella Rock. With its refreshing mountain air and stunning scenery, Ella offers a perfect blend of adventure, relaxation, and natural beauty.",
     see: ["Little Adam's Peak", "Nine Arch Bridge", "Ella Rock", "Ravana Falls"],
     do: ["Rewarding walk to Little Adam's Peak for panoramic mountain views", "Walk along the railway tracks and photograph the Nine Arch Bridge", "Climb Ella Rock", "Optional Flying Ravana zipline", "Short nature walk around Ella"],
