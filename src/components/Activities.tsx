@@ -16,12 +16,24 @@ const Arrow = ({ dir }: { dir: 1 | -1 }) => (
 );
 
 export default function Activities() {
+  const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLElement | null)[]>([]);
   const [active, setActive] = useState(0);
   const [dragging, setDragging] = useState(false);
   const drag = useRef({ x: 0, left: 0, moved: 0 });
   const raf = useRef(0);
+
+  /* slow autoplay: one card every few seconds, looping; it backs off whenever the visitor takes over */
+  const [playing, setPlaying] = useState(true);
+  const [inView, setInView] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const activeRef = useRef(0);
+  const hover = useRef(false);
+  const resumeAt = useRef(0);
+  const bump = () => {
+    resumeAt.current = Date.now() + 7000;
+  };
 
   const centreOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2;
   /** where the card in focus sits: the middle of the screen on phones, the first slot on wider screens */
@@ -45,6 +57,7 @@ export default function Activities() {
         best = i;
       }
     });
+    activeRef.current = best;
     setActive(best);
   }, []);
 
@@ -57,8 +70,31 @@ export default function Activities() {
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const on = () => setReduced(mq.matches);
+    mq.addEventListener("change", on);
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    if (root.current) io.observe(root.current);
+    return () => {
+      mq.removeEventListener("change", on);
+      io.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !inView || reduced) return;
+    const id = window.setInterval(() => {
+      if (hover.current || document.hidden || Date.now() < resumeAt.current) return;
+      go(activeRef.current >= N - 1 ? 0 : activeRef.current + 1);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [playing, inView, reduced, go]);
+
   /* mouse drag; touch and trackpads already scroll natively */
   const onMouseDown = (e: React.MouseEvent) => {
+    bump();
     const t = track.current;
     if (!t || e.button !== 0) return;
     drag.current = { x: e.clientX, left: t.scrollLeft, moved: 0 };
@@ -94,6 +130,7 @@ export default function Activities() {
   };
 
   const onKey = (e: React.KeyboardEvent) => {
+    bump();
     if (e.key === "ArrowRight") {
       e.preventDefault();
       go(active + 1);
@@ -106,7 +143,7 @@ export default function Activities() {
   const a = ACTIVITIES[active];
 
   return (
-    <section id="activities" className="relative overflow-hidden bg-sand pb-24 pt-6 text-navy-900 md:pb-32">
+    <section ref={root} id="activities" className="relative overflow-hidden bg-sand pb-24 pt-6 text-navy-900 md:pb-32">
       {/* soft colour wash that follows the card in focus */}
       <div
         className="pointer-events-none absolute inset-x-0 top-[8%] h-[70%] opacity-[0.18] transition-[background] duration-700"
@@ -131,13 +168,34 @@ export default function Activities() {
               </p>
             </div>
             <div className="flex shrink-0 gap-3">
+              <button
+                type="button"
+                aria-label={playing ? "Pause automatic scrolling" : "Play automatic scrolling"}
+                aria-pressed={!playing}
+                onClick={() => setPlaying((p) => !p)}
+                className="grid h-12 w-12 place-items-center rounded-full border border-navy-900/20 bg-white text-navy-950 shadow-sm transition hover:-translate-y-0.5 hover:border-sun hover:bg-sun"
+              >
+                {playing ? (
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
+                    <rect x="6" y="5" width="4" height="14" rx="1" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
+                    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+                  </svg>
+                )}
+              </button>
               {([-1, 1] as const).map((d) => (
                 <button
                   key={d}
                   type="button"
                   aria-label={d < 0 ? "Previous activity" : "Next activity"}
                   disabled={d < 0 ? active === 0 : active === N - 1}
-                  onClick={() => go(active + d)}
+                  onClick={() => {
+                    bump();
+                    go(active + d);
+                  }}
                   className="grid h-12 w-12 place-items-center rounded-full border border-navy-900/20 bg-white text-navy-950 shadow-sm transition hover:-translate-y-0.5 hover:border-sun hover:bg-sun disabled:pointer-events-none disabled:opacity-35"
                 >
                   <Arrow dir={d} />
@@ -159,6 +217,10 @@ export default function Activities() {
         aria-label="Activities"
         tabIndex={0}
         onKeyDown={onKey}
+        onMouseEnter={() => (hover.current = true)}
+        onMouseLeave={() => (hover.current = false)}
+        onTouchStart={bump}
+        onFocus={bump}
         onMouseDown={onMouseDown}
         onScroll={() => {
           cancelAnimationFrame(raf.current);
@@ -180,7 +242,11 @@ export default function Activities() {
               }}
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${N}`}
-              onClick={() => !on && drag.current.moved <= 5 && go(i)}
+              onClick={() => {
+                if (on || drag.current.moved > 5) return;
+                bump();
+                go(i);
+              }}
               className={`w-[var(--cw)] shrink-0 snap-center origin-top transition duration-500 md:snap-start [filter:drop-shadow(0_26px_34px_rgba(6,23,51,0.16))] ${
                 on ? "scale-100 opacity-100" : "scale-[0.94] opacity-70"
               }`}
