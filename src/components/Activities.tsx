@@ -248,43 +248,39 @@ export default function Activities() {
                 go(i);
               }}
               className={`w-[var(--cw)] shrink-0 snap-center origin-top transition duration-500 md:snap-start [filter:drop-shadow(0_26px_34px_rgba(6,23,51,0.16))] ${
-                on ? "scale-100 opacity-100" : "scale-[0.94] opacity-70"
+                on ? "scale-100 opacity-100" : "scale-[0.94] opacity-90"
               }`}
             >
-              {/* arch window */}
-              <div className="relative h-[310px] overflow-hidden rounded-t-[999px]" style={{ background: `linear-gradient(160deg, ${x.tone[0]}, ${x.tone[1]})` }}>
-                <div className="absolute inset-0 opacity-[0.13] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" aria-hidden />
-                <div className="absolute left-1/2 top-[58%] h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20" aria-hidden />
-                <div className="absolute left-1/2 top-[58%] h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/25" aria-hidden />
-                {x.photo && (
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={x.photo}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 h-full w-full object-cover"
-                      style={{ objectPosition: x.pos }}
-                      onError={(e) => (e.currentTarget.style.opacity = "0")}
-                    />
-                    <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${x.tone[0]}b3 0%, transparent 34%), linear-gradient(to top, ${x.tone[0]}f2 0%, ${x.tone[0]}55 42%, transparent 75%)` }} aria-hidden />
-                  </>
-                )}
-                <span className="absolute left-1/2 top-7 -translate-x-1/2 text-[0.65rem] font-bold uppercase tracking-[0.32em] text-white/80">No. {pad(i + 1)}</span>
+              {/* full-bleed photo card: the picture is left clear, the name sits on a frosted glass plate */}
+              <div
+                className={`relative h-[470px] overflow-hidden rounded-[2rem] ring-1 transition-shadow duration-500 ${on ? "ring-sun/80" : "ring-white/40"}`}
+                style={{ background: `linear-gradient(160deg, ${x.tone[0]}, ${x.tone[1]})` }}
+              >
                 {x.photo ? (
-                  <span className="absolute bottom-5 left-1/2 grid h-16 w-16 -translate-x-1/2 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/45 backdrop-blur-md">
-                    <Icon className="h-9 w-9" />
-                  </span>
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={x.photo}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out ${on ? "scale-105" : "scale-100"}`}
+                    style={{ objectPosition: x.pos }}
+                    onError={(e) => (e.currentTarget.style.opacity = "0")}
+                  />
                 ) : (
-                  <Icon className={`absolute left-1/2 top-[58%] h-36 w-36 -translate-x-1/2 -translate-y-1/2 text-white/90 ${on ? "motion-safe:animate-[act-bob_6s_ease-in-out_infinite]" : ""}`} />
+                  <Icon className={`absolute left-1/2 top-[40%] h-36 w-36 -translate-x-1/2 -translate-y-1/2 text-white/90 ${on ? "motion-safe:animate-[act-bob_6s_ease-in-out_infinite]" : ""}`} />
                 )}
-              </div>
 
-              {/* body: just the name, the details live on the activities page */}
-              <div className="rounded-b-[1.75rem] bg-white px-6 pb-6 pt-6">
-                <h3 className="font-display text-[1.6rem] font-semibold leading-tight text-navy-950">{x.title}</h3>
-                <div className="mt-5 h-1 rounded-full" style={{ background: `linear-gradient(90deg, ${x.tone[0]}, ${x.tone[1]})` }} aria-hidden />
+                <span className="absolute left-4 top-4 rounded-full bg-navy-950/45 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.28em] text-white backdrop-blur-md">
+                  No. {pad(i + 1)}
+                </span>
+
+                <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-[1.4rem] border border-white/25 bg-navy-950/45 p-3 pr-5 backdrop-blur-xl">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sun text-navy-950 shadow-[0_8px_18px_-8px_rgba(247,148,29,0.9)]">
+                    <Icon className="h-7 w-7" />
+                  </span>
+                  <h3 className="font-display text-[1.2rem] font-semibold leading-snug text-white md:text-[1.3rem]">{x.title}</h3>
+                </div>
               </div>
             </article>
           );
