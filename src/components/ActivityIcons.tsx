@@ -149,6 +149,18 @@ export const StiltFisher = ({ className }: P) => (
   </Svg>
 );
 
+export const Lotus = ({ className }: P) => (
+  <Svg className={className}>
+    <circle cx="48" cy="24" r="8" />
+    <path d="M48 32v20" />
+    <path d="M48 38c-8 2-14 8-22 16M48 38c8 2 14 8 22 16" />
+    <path d="M26 54q8 6 22 2 14 4 22-2" />
+    <path d="M20 64q14-10 28-4 14-6 28 4-12 12-28 8-16 4-28-8z" />
+    <path d="M30 80q18 6 36 0" />
+    <path d="M48 8v-3M34 14l-2-2M62 14l2-2" />
+  </Svg>
+);
+
 export const ICONS: Record<string, (p: P) => React.ReactElement> = {
   safari: Safari,
   cooking: Cooking,
@@ -162,4 +174,5 @@ export const ICONS: Record<string, (p: P) => React.ReactElement> = {
   whale: Whale,
   tea: TeaCup,
   stilt: StiltFisher,
+  meditation: Lotus,
 };
