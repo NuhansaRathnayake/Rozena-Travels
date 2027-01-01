@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import { ACTIVITIES } from "@/lib/activities";
 import { ICONS } from "./ActivityIcons";
 import { Reveal } from "./ui";
@@ -15,60 +16,31 @@ const Arrow = ({ dir }: { dir: 1 | -1 }) => (
   </svg>
 );
 
+/** A gallery stage and a film rail: the picture in focus is shown whole (never cropped or stretched),
+    on a blurred copy of itself, and every activity is one tap away on the rail underneath. */
 export default function Activities() {
   const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const cards = useRef<(HTMLElement | null)[]>([]);
+  const rail = useRef<HTMLDivElement>(null);
+  const thumbs = useRef<(HTMLButtonElement | null)[]>([]);
   const [active, setActive] = useState(0);
-  const [dragging, setDragging] = useState(false);
-  const drag = useRef({ x: 0, left: 0, moved: 0 });
-  const raf = useRef(0);
 
-  /* slow autoplay: one card every few seconds, looping; it backs off whenever the visitor takes over */
+  /* slow autoplay: one activity every few seconds, looping; it backs off whenever the visitor takes over */
   const [playing, setPlaying] = useState(true);
   const [inView, setInView] = useState(false);
   const [reduced, setReduced] = useState(false);
   const activeRef = useRef(0);
   const hover = useRef(false);
   const resumeAt = useRef(0);
+  const swipe = useRef(0);
   const bump = () => {
     resumeAt.current = Date.now() + 7000;
   };
 
-  const centreOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2;
-  /** where the card in focus sits: the middle of the screen on phones, the first slot on wider screens */
-  const focusX = () => {
-    const t = track.current;
-    const c0 = cards.current[0];
-    return t && c0 ? parseFloat(getComputedStyle(t).paddingLeft) + c0.offsetWidth / 2 : 0;
-  };
-
-  const update = useCallback(() => {
-    const t = track.current;
-    if (!t) return;
-    const mid = t.scrollLeft + focusX();
-    let best = 0;
-    let dist = Infinity;
-    cards.current.forEach((c, i) => {
-      if (!c) return;
-      const d = Math.abs(centreOf(c) - mid);
-      if (d < dist) {
-        dist = d;
-        best = i;
-      }
-    });
-    activeRef.current = best;
-    setActive(best);
+  const go = useCallback((i: number) => {
+    const n = Math.max(0, Math.min(N - 1, i));
+    activeRef.current = n;
+    setActive(n);
   }, []);
-
-  const go = useCallback((i: number, smooth = true) => {
-    const t = track.current;
-    const c = cards.current[Math.max(0, Math.min(N - 1, i))];
-    if (!t || !c) return;
-    t.scrollTo({ left: centreOf(c) - focusX(), behavior: smooth ? "smooth" : "auto" });
-  }, []);
-
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -92,42 +64,13 @@ export default function Activities() {
     return () => window.clearInterval(id);
   }, [playing, inView, reduced, go]);
 
-  /* mouse drag; touch and trackpads already scroll natively */
-  const onMouseDown = (e: React.MouseEvent) => {
-    bump();
-    const t = track.current;
-    if (!t || e.button !== 0) return;
-    drag.current = { x: e.clientX, left: t.scrollLeft, moved: 0 };
-    const move = (ev: MouseEvent) => {
-      const dx = ev.clientX - drag.current.x;
-      drag.current.moved = Math.max(drag.current.moved, Math.abs(dx));
-      if (drag.current.moved > 5) {
-        setDragging(true);
-        t.scrollLeft = drag.current.left - dx;
-      }
-    };
-    const up = () => {
-      window.removeEventListener("mousemove", move);
-      window.removeEventListener("mouseup", up);
-      if (drag.current.moved > 5) {
-        setDragging(false);
-        requestAnimationFrame(() => {
-          const mid = t.scrollLeft + focusX();
-          let best = 0;
-          let dist = Infinity;
-          cards.current.forEach((c, i) => {
-            if (c && Math.abs(centreOf(c) - mid) < dist) {
-              dist = Math.abs(centreOf(c) - mid);
-              best = i;
-            }
-          });
-          go(best);
-        });
-      }
-    };
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseup", up);
-  };
+  /* keep the chosen thumbnail in the middle of the rail (scrolls the rail only, never the page) */
+  useEffect(() => {
+    const r = rail.current;
+    const t = thumbs.current[active];
+    if (!r || !t) return;
+    r.scrollTo({ left: t.offsetLeft - (r.clientWidth - t.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
+  }, [active, reduced]);
 
   const onKey = (e: React.KeyboardEvent) => {
     bump();
@@ -141,10 +84,11 @@ export default function Activities() {
   };
 
   const a = ACTIVITIES[active];
+  const Icon = ICONS[a.icon];
 
   return (
     <section ref={root} id="activities" className="relative overflow-hidden bg-sand pb-24 pt-6 text-navy-900 md:pb-32">
-      {/* soft colour wash that follows the card in focus */}
+      {/* soft colour wash that follows the activity in focus */}
       <div
         className="pointer-events-none absolute inset-x-0 top-[8%] h-[70%] opacity-[0.18] transition-[background] duration-700"
         style={{
@@ -209,82 +153,110 @@ export default function Activities() {
         </Reveal>
       </div>
 
-      {/* the carousel */}
-      <div
-        ref={track}
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Activities"
-        tabIndex={0}
-        onKeyDown={onKey}
-        onMouseEnter={() => (hover.current = true)}
-        onMouseLeave={() => (hover.current = false)}
-        onTouchStart={bump}
-        onFocus={bump}
-        onMouseDown={onMouseDown}
-        onScroll={() => {
-          cancelAnimationFrame(raf.current);
-          raf.current = requestAnimationFrame(update);
-        }}
-        data-lenis-prevent-wheel
-        className={`relative mt-8 flex items-start gap-5 overflow-x-auto pb-10 pt-4 outline-none [--cw:min(80vw,360px)] [--pl:calc(50%_-_var(--cw)/2)] [scroll-padding-inline-start:var(--pl)] [scrollbar-width:none] pl-[var(--pl)] pr-[calc(50%_-_var(--cw)/2)] md:gap-7 md:[--pl:max(2rem,calc((100%_-_80rem)/2_+_2rem))] md:pr-[calc(100%_-_var(--pl)_-_var(--cw))] [&::-webkit-scrollbar]:hidden ${
-          dragging ? "cursor-grabbing select-none" : "cursor-grab snap-x snap-mandatory scroll-smooth"
-        }`}
-      >
-        {ACTIVITIES.map((x, i) => {
-          const on = i === active;
-          const Icon = ICONS[x.icon];
-          return (
-            <article
-              key={x.title}
-              ref={(el) => {
-                cards.current[i] = el;
-              }}
+      {/* the gallery */}
+      <div className="relative mx-auto mt-8 max-w-7xl px-5 md:px-8">
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Activities"
+          tabIndex={0}
+          onKeyDown={onKey}
+          onMouseEnter={() => (hover.current = true)}
+          onMouseLeave={() => (hover.current = false)}
+          onFocus={bump}
+          onTouchStart={(e) => {
+            bump();
+            swipe.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            const dx = e.changedTouches[0].clientX - swipe.current;
+            if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1));
+          }}
+          className="relative h-[430px] overflow-hidden rounded-[2rem] bg-navy-950 shadow-[0_30px_60px_-28px_rgba(6,23,51,0.55)] outline-none ring-1 ring-navy-900/10 focus-visible:ring-2 focus-visible:ring-sun sm:h-[500px] md:h-[560px]"
+          style={{ background: `linear-gradient(160deg, ${a.tone[0]}, ${a.tone[1]})` }}
+        >
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={a.id}
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${N}`}
-              onClick={() => {
-                if (on || drag.current.moved > 5) return;
-                bump();
-                go(i);
-              }}
-              className={`w-[var(--cw)] shrink-0 snap-center origin-top transition duration-500 md:snap-start [filter:drop-shadow(0_26px_34px_rgba(6,23,51,0.16))] ${
-                on ? "scale-100 opacity-100" : "scale-[0.94] opacity-90"
-              }`}
+              aria-label={`${active + 1} of ${N}`}
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.9, ease: "easeOut" }}
             >
-              {/* full-bleed photo card: the picture is left clear, the name sits on a frosted glass plate */}
-              <div
-                className={`relative h-[470px] overflow-hidden rounded-[2rem] ring-1 transition-shadow duration-500 ${on ? "ring-sun/80" : "ring-white/40"}`}
+              {a.photo ? (
+                <>
+                  {/* a soft, blurred copy of the photo fills the stage behind the sharp one */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={a.photo} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-[1.45] object-cover blur-2xl brightness-[0.7] saturate-125" />
+                  <div className="absolute inset-x-4 bottom-[8rem] top-4 flex items-center justify-center md:inset-x-8 md:top-8 md:bottom-[8rem]">
+                    <motion.img
+                      // eslint-disable-next-line @next/next/no-img-element
+                      src={a.photo}
+                      alt={a.title}
+                      decoding="async"
+                      initial={{ scale: reduced ? 1 : 1.05 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: reduced ? 0 : 5, ease: "easeOut" }}
+                      className="max-h-full max-w-full rounded-2xl object-contain shadow-[0_24px_50px_-18px_rgba(0,0,0,0.7)] ring-1 ring-white/40"
+                    />
+                  </div>
+                </>
+              ) : (
+                <Icon className="absolute left-1/2 top-[40%] h-40 w-40 -translate-x-1/2 -translate-y-1/2 text-white/90" />
+              )}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* caption plate */}
+          <div className="absolute inset-x-3 bottom-3 flex items-center gap-4 rounded-[1.5rem] border border-white/25 bg-navy-950/50 p-3 pr-5 backdrop-blur-xl md:inset-x-5 md:bottom-5 md:p-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sun text-navy-950 shadow-[0_8px_18px_-8px_rgba(247,148,29,0.9)] md:h-14 md:w-14">
+              <Icon className="h-7 w-7 md:h-8 md:w-8" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-sun">No. {pad(active + 1)}</p>
+              <h3 className="mt-1 font-display text-xl font-semibold leading-snug text-white md:text-2xl">{a.title}</h3>
+            </div>
+          </div>
+        </div>
+
+        {/* film rail */}
+        <div ref={rail} className="relative mt-4 flex gap-3 overflow-x-auto pb-3 pt-1 [scrollbar-width:none]" role="tablist" aria-label="Choose an activity">
+          {ACTIVITIES.map((x, i) => {
+            const on = i === active;
+            const TIcon = ICONS[x.icon];
+            return (
+              <button
+                key={x.id}
+                ref={(el) => {
+                  thumbs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-label={x.title}
+                onClick={() => {
+                  bump();
+                  go(i);
+                }}
+                className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-xl transition duration-300 md:h-20 md:w-32 ${
+                  on ? "scale-105 opacity-100 ring-2 ring-sun ring-offset-2 ring-offset-sand" : "opacity-60 hover:opacity-100"
+                }`}
                 style={{ background: `linear-gradient(160deg, ${x.tone[0]}, ${x.tone[1]})` }}
               >
                 {x.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={x.photo}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out ${on ? "scale-105" : "scale-100"}`}
-                    style={{ objectPosition: x.pos }}
-                    onError={(e) => (e.currentTarget.style.opacity = "0")}
-                  />
+                  <img src={x.photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: x.pos }} />
                 ) : (
-                  <Icon className={`absolute left-1/2 top-[40%] h-36 w-36 -translate-x-1/2 -translate-y-1/2 text-white/90 ${on ? "motion-safe:animate-[act-bob_6s_ease-in-out_infinite]" : ""}`} />
+                  <TIcon className="mx-auto h-9 w-9 text-white/90" />
                 )}
-
-                <span className="absolute left-4 top-4 rounded-full bg-navy-950/45 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.28em] text-white backdrop-blur-md">
-                  No. {pad(i + 1)}
-                </span>
-
-                <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-[1.4rem] border border-white/25 bg-navy-950/45 p-3 pr-5 backdrop-blur-xl">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sun text-navy-950 shadow-[0_8px_18px_-8px_rgba(247,148,29,0.9)]">
-                    <Icon className="h-7 w-7" />
-                  </span>
-                  <h3 className="font-display text-[1.2rem] font-semibold leading-snug text-white md:text-[1.3rem]">{x.title}</h3>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+                <span className="absolute bottom-1 left-1.5 text-[0.6rem] font-bold tracking-[0.18em] text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">{pad(i + 1)}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* every activity, in detail, on its own page */}
