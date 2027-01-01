@@ -27,6 +27,15 @@ export type Activity = {
 
 export const ACTIVITIES: Activity[] = [
   {
+    id: "meditation",
+    group: "culture",
+    title: "Meditation",
+    where: "Temples · Hill Country",
+    text: "Slow down and find stillness in Sri Lanka's peaceful surroundings. Join a guided meditation session in a quiet temple courtyard or among the cool, misty hills, and let the calm rhythm of the island settle in. It is a gentle way to rest between journeys and to feel the spiritual side of Sri Lanka at your own pace.",
+    tone: ["#1a1446", "#8a6fd1"],
+    icon: "meditation",
+  },
+  {
     id: "safari",
     group: "wild",
     title: "An Exciting Wildlife Safari",
@@ -143,14 +152,5 @@ export const ACTIVITIES: Activity[] = [
     icon: "stilt",
     photo: img(PHOTOS.stilt, 900),
     pos: "50% 50%",
-  },
-  {
-    id: "meditation",
-    group: "culture",
-    title: "Meditation",
-    where: "Temples · Hill Country",
-    text: "Slow down and find stillness in Sri Lanka's peaceful surroundings. Join a guided meditation session in a quiet temple courtyard or among the cool, misty hills, and let the calm rhythm of the island settle in. It is a gentle way to rest between journeys and to feel the spiritual side of Sri Lanka at your own pace.",
-    tone: ["#1a1446", "#8a6fd1"],
-    icon: "meditation",
   },
 ];
