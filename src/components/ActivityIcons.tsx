@@ -148,3 +148,18 @@ export const StiltFisher = ({ className }: P) => (
     <path d="M8 76q8-6 16 0t16 0 16 0 16 0 16 0M8 86q8-6 16 0t16 0 16 0 16 0 16 0" />
   </Svg>
 );
+
+export const ICONS: Record<string, (p: P) => React.ReactElement> = {
+  safari: Safari,
+  cooking: Cooking,
+  tuktuk: TukTuk,
+  train: Train,
+  snorkel: Snorkel,
+  boat: Boat,
+  cart: BullockCart,
+  dance: Drum,
+  hiking: Hiking,
+  whale: Whale,
+  tea: TeaCup,
+  stilt: StiltFisher,
+};
