@@ -131,3 +131,31 @@ export const REELS: Reel[] = [
 
 export const TRAVELER_PRAISE = ["Knowledgeable guide", "Well-planned days", "Always punctual", "Warm and friendly"];
 export const REVIEWERS = ["mamamio", "Francis N", "Tim A", "Joelle C"];
+
+/** Verified Tripadvisor reviews shown on rozenatravels.com. `quote` and `title` are word for word; the site
+    shows no dates, countries or star counts, so none are shown here. `trip` only where the review says it. */
+export const TESTIMONIALS: { name: string; title: string; quote: string; extra?: string; trip?: string }[] = [
+  {
+    name: "mamamio",
+    title: "Excellent driver/guide and route planning",
+    quote: "Roshan was a fantastic guide and driver for our month-long trip around Sri Lanka.",
+    extra: "He was one step ahead all the way!",
+    trip: "Month-long trip",
+  },
+  {
+    name: "Francis N",
+    title: "Great holiday in Srilanka!",
+    quote: "We had a great stay in Srilanka with the very professional help of Roshan",
+  },
+  {
+    name: "Tim A",
+    title: "Superb Tour",
+    quote: "Highly recommend booking with Roshan - but book early, he is popular!",
+    trip: "Five-day driving tour",
+  },
+  {
+    name: "Joelle C",
+    title: "An unforgettable tour in Sri Lanka",
+    quote: "Our tour was perfect, I highly recommend it!",
+  },
+];
