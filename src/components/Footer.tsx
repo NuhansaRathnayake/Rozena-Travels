@@ -15,7 +15,7 @@ export default function Footer() {
             ["About", "/about"],
             ["Tours", "/#tours"],
             ["Destinations", "/#destinations"],
-            ["Activities", "/#activities"],
+            ["Activities", "/activities"],
             ["Reviews", "/#reviews"],
           ].map(([l, h]) => (
             <a key={h} href={h} className="hover:text-sun">
