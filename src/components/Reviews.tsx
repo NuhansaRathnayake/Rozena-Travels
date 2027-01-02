@@ -72,6 +72,18 @@ export default function Reviews() {
     return () => window.clearInterval(id);
   }, [inView, load]);
 
+  /* a guest who has just signed in with Google or Facebook comes back here: reopen the form for them */
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("rozena-open-review")) {
+        sessionStorage.removeItem("rozena-open-review");
+        setOpen(true);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
   const posted = (g: Guest) => setGuests((cur) => (cur.some((x) => x.id === g.id) ? cur : [g, ...cur]));
 
   const cards = [...guests.map(fromGuest), ...fromTripadvisor];

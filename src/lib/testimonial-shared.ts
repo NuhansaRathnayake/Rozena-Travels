@@ -1,6 +1,6 @@
 /** Testimonial type, limits and validation. Safe to import in the browser and on the server. */
 
-export type Guest = { id: string; name: string; country?: string; rating: number; message: string; createdAt: string };
+export type Guest = { id: string; name: string; country?: string; rating: number; message: string; createdAt: string; provider?: string };
 
 export const LIMITS = { nameMin: 2, nameMax: 60, countryMax: 60, msgMin: 20, msgMax: 600 };
 
