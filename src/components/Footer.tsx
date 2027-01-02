@@ -188,6 +188,14 @@ export default function Footer() {
                     </a>
                   </dd>
                 </div>
+                <div>
+                  <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/40">Email</dt>
+                  <dd className="mt-1 break-words">
+                    <a href={`mailto:${BUSINESS.email}`} className="font-semibold text-white transition-colors hover:text-sun">
+                      {BUSINESS.email}
+                    </a>
+                  </dd>
+                </div>
               </dl>
             </Reveal>
           </div>
@@ -195,10 +203,7 @@ export default function Footer() {
           {/* bottom bar */}
           <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-white/10 py-6 text-xs text-white/45">
             <p>© {new Date().getFullYear()} Rozena Travels. All rights reserved.</p>
-            <div className="flex items-center gap-5">
-              <p>Photography from Unsplash</p>
-              <BackToTop />
-            </div>
+            <BackToTop />
           </div>
         </div>
 

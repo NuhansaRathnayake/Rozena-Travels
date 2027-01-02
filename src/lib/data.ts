@@ -6,9 +6,10 @@ export const BUSINESS = {
   tagline: "Explore Sri Lanka, Create Unforgettable Memories",
   base: "Kandy, Sri Lanka",
   address: "21/B Tekkalanda Rd, Mahawaththa, Kandy 20000, Sri Lanka",
-  phoneDisplay: "070 789 5077",
-  phoneTel: "+94707895077",
-  whatsapp: "94707895077",
+  phoneDisplay: "+94 77 4895 077",
+  phoneTel: "+94774895077",
+  whatsapp: "94774895077",
+  email: "rozenatravels@gmail.com",
 };
 
 /** Social profiles. Leave a url empty until the real address is known: that icon
