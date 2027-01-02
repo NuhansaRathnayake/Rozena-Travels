@@ -177,7 +177,7 @@ export default function TourDrawer({ tour, onClose }: { tour: Tour; onClose: () 
             Enquire on WhatsApp
           </a>
           <a
-            href={`tel:+${BUSINESS.whatsapp}`}
+            href={`tel:${BUSINESS.phoneTel}`}
             className="rounded-full border border-white/25 px-6 py-3.5 text-sm font-bold transition hover:bg-white/10"
           >
             Call

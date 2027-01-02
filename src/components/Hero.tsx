@@ -154,7 +154,7 @@ export default function Hero() {
         onClick={toggleSound}
         aria-pressed={muted}
         aria-label={muted ? "Unmute video" : "Mute video"}
-        className="absolute bottom-[6.25rem] right-5 z-10 grid h-12 w-12 place-items-center rounded-full border border-white/35 bg-white/10 text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md transition hover:scale-105 hover:bg-white/20 md:right-8"
+        className="absolute bottom-[6.25rem] right-6 z-10 grid h-12 w-12 place-items-center rounded-full border border-white/35 bg-white/10 text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md transition hover:scale-105 hover:bg-white/20 md:bottom-[7.5rem] md:right-9"
       >
         {muted ? (
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -169,7 +169,7 @@ export default function Hero() {
         )}
       </motion.button>
 
-      <motion.div style={{ opacity: fade }} className="absolute bottom-6 left-5 right-5 flex items-center justify-end text-[0.7rem] uppercase tracking-[0.25em] text-white/60 md:left-8 md:right-8">
+      <motion.div style={{ opacity: fade }} className="absolute bottom-6 left-5 right-[5.25rem] flex items-center justify-end text-[0.7rem] uppercase tracking-[0.25em] text-white/60 md:bottom-7 md:left-8 md:right-28">
         <span className="hidden items-center gap-3 sm:flex">
           Scroll
           <span className="relative block h-10 w-px overflow-hidden bg-white/25">

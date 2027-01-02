@@ -63,12 +63,6 @@ export default function Footer() {
                     <Arrow />
                   </span>
                 </PlanTrigger>
-                <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-white transition duration-300 hover:border-sun hover:text-sun focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun">
-                  Chat on WhatsApp
-                </a>
-                <a href={`tel:${BUSINESS.phoneTel}`} className="text-sm text-white/60 transition-colors hover:text-white">
-                  or call <span className="font-semibold text-white">{BUSINESS.phoneDisplay}</span>
-                </a>
               </div>
             </Reveal>
           </div>
@@ -184,7 +178,7 @@ export default function Footer() {
                   <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/40">WhatsApp</dt>
                   <dd className="mt-1">
                     <a href={WA} target="_blank" rel="noopener noreferrer" className="font-semibold text-white transition-colors hover:text-sun">
-                      {BUSINESS.phoneDisplay}
+                      {BUSINESS.whatsappDisplay}
                     </a>
                   </dd>
                 </div>
@@ -201,7 +195,7 @@ export default function Footer() {
           </div>
 
           {/* bottom bar */}
-          <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-white/10 py-6 text-xs text-white/45">
+          <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-white/10 pb-12 pt-6 text-xs text-white/45 md:py-6">
             <p>© {new Date().getFullYear()} Rozena Travels. All rights reserved.</p>
             <BackToTop />
           </div>

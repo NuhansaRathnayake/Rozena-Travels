@@ -4,6 +4,7 @@ import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import { PlanProvider } from "@/components/PlanModal";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 export const metadata: Metadata = {
   title: "Rozena Travels | Explore Sri Lanka, Create Unforgettable Memories",
@@ -26,7 +27,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <PlanProvider>{children}</PlanProvider>
+        <PlanProvider>
+          {children}
+          <WhatsAppFloat />
+        </PlanProvider>
       </body>
     </html>
   );

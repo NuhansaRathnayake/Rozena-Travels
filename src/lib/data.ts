@@ -8,7 +8,8 @@ export const BUSINESS = {
   address: "21/B Tekkalanda Rd, Mahawaththa, Kandy 20000, Sri Lanka",
   phoneDisplay: "+94 77 4895 077",
   phoneTel: "+94774895077",
-  whatsapp: "94774895077",
+  whatsapp: "94707895077",
+  whatsappDisplay: "+94 70 7895 077",
   email: "rozenatravels@gmail.com",
 };
 
