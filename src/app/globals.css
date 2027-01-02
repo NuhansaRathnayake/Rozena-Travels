@@ -116,7 +116,11 @@ body {
 .animate-wave { animation: wave-slide 40s linear infinite; }
 .animate-wave-rev { animation: wave-slide 52s linear infinite reverse; }
 
+@keyframes ft-dash { to { stroke-dashoffset: -24; } }
+.ft-route { animation: ft-dash 2.4s linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
+  .ft-route,
   .animate-drift-a,
   .animate-drift-b,
   .animate-contour,
