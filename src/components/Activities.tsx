@@ -284,7 +284,7 @@ export default function Activities() {
 
       {/* every activity, in detail, on its own page */}
       <Reveal y={24}>
-        <div className="flex justify-center px-5">
+        <div className="mt-14 flex justify-center px-5 md:mt-20">
           <Link
             href="/activities"
             className="group inline-flex items-center gap-4 rounded-full bg-navy-900 py-2 pl-8 pr-2 text-sm font-semibold uppercase tracking-[0.14em] text-white shadow-[0_20px_40px_-18px_rgba(10,35,82,0.8)] transition-colors duration-300 hover:bg-sun hover:text-navy-950"
