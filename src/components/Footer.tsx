@@ -90,7 +90,7 @@ export default function Footer() {
             <Reveal className="col-span-2 md:col-span-1 lg:col-span-4">
               <Logo large />
               <p className="mt-6 max-w-xs text-[1.03rem] leading-relaxed text-white/60">
-                {BUSINESS.tagline}. Tailor-made tours and day trips across Sri Lanka, led by local guides from Kandy.
+                {BUSINESS.tagline}. Tailor-made tours and day trips across Sri Lanka, led by local guides.
               </p>
               <ul aria-label="Social media" className="mt-7 flex gap-3">
                 {SOCIALS.map((s) => {

@@ -9,7 +9,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 export const metadata: Metadata = {
   title: "Rozena Travels | Explore Sri Lanka, Create Unforgettable Memories",
   description:
-    "Tailor-made tours, day trips and family-friendly journeys across Sri Lanka, led by local guides from Kandy.",
+    "Tailor-made tours, day trips and family-friendly journeys across Sri Lanka, led by local guides.",
   openGraph: {
     title: "Rozena Travels",
     description: "Explore Sri Lanka, Create Unforgettable Memories",
