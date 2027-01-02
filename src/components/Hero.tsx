@@ -119,15 +119,6 @@ export default function Hero() {
         style={{ y: textY, opacity: fade }}
         className="mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-24 pt-28 md:px-8 md:pb-24 md:pt-32"
       >
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          className="mb-6 hidden items-center gap-3 text-xs sm:flex font-semibold uppercase tracking-[0.32em] text-sun-light"
-        >
-          <span className="h-px w-10 bg-sun" /> Tours from Kandy, Sri Lanka
-        </motion.p>
-
         <h1 className="font-display text-[2.35rem] font-semibold leading-[1] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-[5.75rem]">
           <SplitWords text="Journey" delay={0.4} />
           <br />
