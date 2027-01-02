@@ -565,16 +565,16 @@ export default function TourMap({
                     />
                   )}
                   {c.compact && (
-                    <b className="absolute top-0 z-10 grid h-[17px] w-[17px] place-items-center rounded-full bg-sun text-[10px] font-extrabold text-navy-950 ring-2 ring-white" style={{ left: (c.w - c.s) / 2 - 3 }}>
+                    <b className="absolute top-0 z-10 grid h-[17px] w-[17px] place-items-center rounded-full bg-sun text-[12px] font-extrabold text-navy-950 ring-2 ring-white" style={{ left: (c.w - c.s) / 2 - 3 }}>
                       {v.active + 1}
                     </b>
                   )}
                   <span
                     className={`mx-auto mt-0.5 flex w-max items-center rounded-full bg-white/90 font-bold leading-tight text-navy-900 shadow-md ring-1 ring-navy-900/10 ${
-                      c.compact ? "px-2 py-px text-[9.5px]" : "gap-1.5 py-0.5 pl-0.5 pr-2.5 text-[11px]"
+                      c.compact ? "px-2 py-px text-[12px]" : "gap-1.5 py-0.5 pl-0.5 pr-2.5 text-[12.5px]"
                     }`}
                   >
-                    {!c.compact && <b className="grid h-[18px] w-[18px] place-items-center rounded-full bg-sun text-[10px] font-extrabold text-navy-950">{v.active + 1}</b>}
+                    {!c.compact && <b className="grid h-[18px] w-[18px] place-items-center rounded-full bg-sun text-[12px] font-extrabold text-navy-950">{v.active + 1}</b>}
                     {c.name}
                   </span>
                 </motion.div>
@@ -592,7 +592,7 @@ export default function TourMap({
           <span className="pointer-events-none absolute -bottom-16 left-10 h-32 w-48 rounded-full bg-sun/10 blur-3xl" />
 
           <div className="relative flex items-start justify-between gap-4">
-            <p className="flex items-center gap-2 text-[0.64rem] font-bold uppercase tracking-[0.26em] text-sun-light">
+            <p className="flex items-center gap-2 text-[0.74rem] font-bold uppercase tracking-[0.26em] text-sun-light">
               <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-sun" />
               {v.done ? "Route complete" : moving ? "On the road" : stop ? "Now arriving" : "Route preview"}
             </p>
@@ -607,7 +607,7 @@ export default function TourMap({
               {stop && place ? place.name : "Getting ready to fly…"}
             </p>
             {stop && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-ocean/40 bg-ocean/15 px-2.5 py-0.5 text-[0.68rem] font-semibold tracking-wide text-[#7fe0dc]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-ocean/40 bg-ocean/15 px-2.5 py-0.5 text-[0.76rem] font-semibold tracking-wide text-[#7fe0dc]">
                 <svg viewBox="0 0 16 16" className="h-3 w-3" fill="currentColor" aria-hidden>
                   <path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5S12.5 9.2 12.5 6A4.5 4.5 0 0 0 8 1.5Zm0 6.2A1.7 1.7 0 1 1 8 4.3a1.7 1.7 0 0 1 0 3.4Z" />
                 </svg>
@@ -616,7 +616,7 @@ export default function TourMap({
             )}
           </div>
 
-          <p className="relative mt-2 text-[0.92rem] leading-snug text-white/75">{stop ? stop.note : tour.subtitle}</p>
+          <p className="relative mt-2 text-[1rem] leading-snug text-white/75">{stop ? stop.note : tour.subtitle}</p>
 
           {/* journey progress */}
           <div className="relative mt-3.5 h-1 overflow-hidden rounded-full bg-white/10">
@@ -633,7 +633,7 @@ export default function TourMap({
             return (
               <li
                 key={i}
-                className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.68rem] font-semibold transition-all duration-500 ${
+                className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.76rem] font-semibold transition-all duration-500 ${
                   i === v.active
                     ? "scale-105 border-sun bg-sun text-navy-950 shadow-[0_6px_16px_-6px_rgba(247,148,29,0.7)]"
                     : reached

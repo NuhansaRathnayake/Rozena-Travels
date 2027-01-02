@@ -15,7 +15,7 @@ const ICON = {
 
 function Label({ icon, text, tone }: { icon: string; text: string; tone: string }) {
   return (
-    <p className={`flex shrink-0 items-center gap-2 text-[0.64rem] font-bold uppercase tracking-[0.22em] ${tone}`}>
+    <p className={`flex shrink-0 items-center gap-2 text-[0.74rem] font-bold uppercase tracking-[0.22em] ${tone}`}>
       <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d={icon} />
       </svg>
@@ -77,7 +77,7 @@ export default function TourDrawer({ tour, onClose }: { tour: Tour; onClose: () 
               ✕
             </button>
             <div className="absolute inset-x-0 bottom-0 p-6">
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.26em] text-sun">
+              <p className="text-[0.76rem] font-bold uppercase tracking-[0.26em] text-sun">
                 {tour.days} days · {nights} nights
               </p>
               <h3 className="mt-2 font-display text-3xl font-semibold leading-tight">{tour.name}</h3>
@@ -95,11 +95,11 @@ export default function TourDrawer({ tour, onClose }: { tour: Tour; onClose: () 
             </div>
 
             <section>
-              <h4 className="mb-4 text-[0.7rem] font-bold uppercase tracking-[0.28em] text-ocean-light">Route at a glance</h4>
+              <h4 className="mb-4 text-[0.78rem] font-bold uppercase tracking-[0.28em] text-ocean-light">Route at a glance</h4>
               <ol className="space-y-3">
                 {tour.stops.filter((s) => s.id !== "airport").map((s, i) => (
                   <li key={i} className="flex gap-3">
-                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sun text-[0.7rem] font-extrabold text-navy-950">
+                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sun text-[0.78rem] font-extrabold text-navy-950">
                       {i + 1}
                     </span>
                     <p className="text-sm leading-snug text-white/75">
@@ -111,11 +111,11 @@ export default function TourDrawer({ tour, onClose }: { tour: Tour; onClose: () 
             </section>
 
             <section>
-              <h4 className="mb-5 text-[0.7rem] font-bold uppercase tracking-[0.28em] text-ocean-light">Day by day</h4>
+              <h4 className="mb-5 text-[0.78rem] font-bold uppercase tracking-[0.28em] text-ocean-light">Day by day</h4>
               <ol className="relative space-y-5 border-l border-white/15 pl-6">
                 {tour.itinerary.map((d, i) => (
                   <li key={i} className="relative">
-                    <span className="absolute -left-[2.07rem] top-1 grid h-[1.65rem] min-w-[1.65rem] place-items-center rounded-full border border-sun bg-navy-950 px-1 text-[0.65rem] font-extrabold text-sun">
+                    <span className="absolute -left-[2.07rem] top-1 grid h-[1.65rem] min-w-[1.65rem] place-items-center rounded-full border border-sun bg-navy-950 px-1 text-[0.74rem] font-extrabold text-sun">
                       {d.d}
                     </span>
                     <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">

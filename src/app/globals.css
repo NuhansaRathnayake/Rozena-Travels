@@ -12,6 +12,12 @@
   --color-sand-dark: #f1e8d4;
   --font-display: "Fraunces Variable", Georgia, serif;
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /* slightly larger text scale for easier reading */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
 }
 
 html {

@@ -123,7 +123,7 @@ export default function AdminReviews() {
                       Remove
                     </button>
                   </div>
-                  <p className="mt-3 text-[0.95rem] leading-relaxed text-navy-900/80">{g.message}</p>
+                  <p className="mt-3 text-[1.03rem] leading-relaxed text-navy-900/80">{g.message}</p>
                 </li>
               ))}
               {items.length === 0 && <li className="rounded-2xl border border-dashed border-navy-900/20 p-8 text-center text-navy-900/55">No guest reviews yet.</li>}

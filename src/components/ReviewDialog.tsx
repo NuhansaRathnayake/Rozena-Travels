@@ -178,7 +178,7 @@ export default function ReviewDialog({ onClose, onPosted }: { onClose: () => voi
                   key={p.id}
                   type="button"
                   onClick={() => startSignIn(p.id)}
-                  className="flex items-center justify-center gap-3 rounded-full border border-navy-900/15 bg-white px-6 py-3.5 text-[0.95rem] font-semibold text-navy-950 transition hover:border-navy-900/40 hover:bg-navy-900/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean"
+                  className="flex items-center justify-center gap-3 rounded-full border border-navy-900/15 bg-white px-6 py-3.5 text-[1.03rem] font-semibold text-navy-950 transition hover:border-navy-900/40 hover:bg-navy-900/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean"
                 >
                   {p.id === "google" ? <GoogleG /> : <FacebookF />}
                   Continue with {p.label}

@@ -169,7 +169,7 @@ export default function Hero() {
         )}
       </motion.button>
 
-      <motion.div style={{ opacity: fade }} className="absolute bottom-6 left-5 right-[5.25rem] flex items-center justify-end text-[0.7rem] uppercase tracking-[0.25em] text-white/60 md:bottom-7 md:left-8 md:right-28">
+      <motion.div style={{ opacity: fade }} className="absolute bottom-6 left-5 right-[5.25rem] flex items-center justify-end text-[0.78rem] uppercase tracking-[0.25em] text-white/60 md:bottom-7 md:left-8 md:right-28">
         <span className="hidden items-center gap-3 sm:flex">
           Scroll
           <span className="relative block h-10 w-px overflow-hidden bg-white/25">

@@ -17,8 +17,8 @@ const EXPLORE = [
 const MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS.address)}`;
 const WA = `https://wa.me/${BUSINESS.whatsapp}`;
 
-const heading = "text-[0.7rem] font-bold uppercase tracking-[0.24em] text-ocean-light";
-const link = "group/link inline-block py-1 text-[0.95rem] text-white/65 transition-colors duration-300 hover:text-white focus-visible:text-white";
+const heading = "text-[0.78rem] font-bold uppercase tracking-[0.24em] text-ocean-light";
+const link = "group/link inline-block py-1 text-[1.03rem] text-white/65 transition-colors duration-300 hover:text-white focus-visible:text-white";
 const rule = "absolute -bottom-0.5 left-0 h-px w-0 bg-sun transition-all duration-300 group-hover/link:w-full group-focus-visible/link:w-full";
 
 const Arrow = () => (
@@ -45,7 +45,7 @@ export default function Footer() {
           {/* call to action */}
           <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
             <Reveal>
-              <p className="flex items-center gap-3 text-[0.72rem] font-bold uppercase tracking-[0.28em] text-sun">
+              <p className="flex items-center gap-3 text-[0.8rem] font-bold uppercase tracking-[0.28em] text-sun">
                 <span className="h-px w-10 bg-sun" />
                 Plan your trip
               </p>
@@ -73,7 +73,7 @@ export default function Footer() {
               <span className="grid h-4 w-4 place-items-center rounded-full border border-sun">
                 <span className="h-1.5 w-1.5 rounded-full bg-sun" />
               </span>
-              <span className="hidden text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-white/55 sm:block">
+              <span className="hidden text-[0.76rem] font-semibold uppercase tracking-[0.22em] text-white/55 sm:block">
                 Kandy <span className="text-white/35">· 7.29° N 80.63° E</span>
               </span>
             </span>
@@ -89,7 +89,7 @@ export default function Footer() {
           <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 md:mt-16 md:gap-x-10 lg:grid-cols-12 lg:gap-x-8">
             <Reveal className="col-span-2 md:col-span-1 lg:col-span-4">
               <Logo large />
-              <p className="mt-6 max-w-xs text-[0.95rem] leading-relaxed text-white/60">
+              <p className="mt-6 max-w-xs text-[1.03rem] leading-relaxed text-white/60">
                 {BUSINESS.tagline}. Tailor-made tours and day trips across Sri Lanka, led by local guides from Kandy.
               </p>
               <ul aria-label="Social media" className="mt-7 flex gap-3">
@@ -155,7 +155,7 @@ export default function Footer() {
 
             <Reveal delay={0.15} className="col-span-2 md:col-span-1 lg:col-span-3">
               <h3 className={heading}>Visit &amp; contact</h3>
-              <address className="mt-5 text-[0.95rem] not-italic leading-relaxed text-white/65">
+              <address className="mt-5 text-[1.03rem] not-italic leading-relaxed text-white/65">
                 {BUSINESS.address}
                 <br />
                 <a href={MAP} target="_blank" rel="noopener noreferrer" className="group/link mt-2 inline-flex items-center gap-2 text-sun transition-colors hover:text-sun-light">
@@ -165,9 +165,9 @@ export default function Footer() {
                   </span>
                 </a>
               </address>
-              <dl className="mt-6 grid gap-4 text-[0.95rem]">
+              <dl className="mt-6 grid gap-4 text-[1.03rem]">
                 <div>
-                  <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/40">Call</dt>
+                  <dt className="text-[0.76rem] font-semibold uppercase tracking-[0.2em] text-white/40">Call</dt>
                   <dd className="mt-1">
                     <a href={`tel:${BUSINESS.phoneTel}`} className="font-semibold text-white transition-colors hover:text-sun">
                       {BUSINESS.phoneDisplay}
@@ -175,7 +175,7 @@ export default function Footer() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/40">WhatsApp</dt>
+                  <dt className="text-[0.76rem] font-semibold uppercase tracking-[0.2em] text-white/40">WhatsApp</dt>
                   <dd className="mt-1">
                     <a href={WA} target="_blank" rel="noopener noreferrer" className="font-semibold text-white transition-colors hover:text-sun">
                       {BUSINESS.whatsappDisplay}
@@ -183,7 +183,7 @@ export default function Footer() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/40">Email</dt>
+                  <dt className="text-[0.76rem] font-semibold uppercase tracking-[0.2em] text-white/40">Email</dt>
                   <dd className="mt-1 break-words">
                     <a href={`mailto:${BUSINESS.email}`} className="font-semibold text-white transition-colors hover:text-sun">
                       {BUSINESS.email}

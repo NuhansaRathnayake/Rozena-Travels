@@ -36,7 +36,7 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
         <Photo src={img(d.photo, 1000)} alt={d.name} position={d.pos} className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent" />
         {label && (
-          <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-navy-900 backdrop-blur-md">
+          <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-[12.5px] font-bold uppercase tracking-wide text-navy-900 backdrop-blur-md">
             <svg viewBox="0 0 16 16" className="h-3 w-3 text-ocean" fill="currentColor" aria-hidden><path d="M8 0a5 5 0 0 0-5 5c0 3.6 5 11 5 11s5-7.4 5-11a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" /></svg>
             {label}
           </span>
@@ -45,14 +45,14 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
 
       <div className="flex min-w-0 flex-1 flex-col p-6 md:p-8 lg:p-9">
         <h3 className="font-display text-2xl font-semibold leading-tight text-navy-900 md:text-3xl">{d.name}</h3>
-        <p className="mt-2 text-[0.98rem] leading-relaxed text-navy-900/70">{info.about}</p>
+        <p className="mt-2 text-[1.06rem] leading-relaxed text-navy-900/70">{info.about}</p>
 
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           <div className="rounded-2xl bg-ocean/[0.08] p-4">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-ocean">Places to see</h4>
+            <h4 className="text-[12.5px] font-bold uppercase tracking-[0.2em] text-ocean">Places to see</h4>
             <ul className="mt-2.5 space-y-1.5">
               {info.see.map((x) => (
-                <li key={x} className="flex gap-2.5 text-[0.92rem] leading-snug text-navy-900/85">
+                <li key={x} className="flex gap-2.5 text-[1rem] leading-snug text-navy-900/85">
                   <span aria-hidden className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-ocean" />
                   {x}
                 </li>
@@ -60,10 +60,10 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
             </ul>
           </div>
           <div className="rounded-2xl bg-sun/[0.12] p-4">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-orange-700">Things to do</h4>
+            <h4 className="text-[12.5px] font-bold uppercase tracking-[0.2em] text-orange-700">Things to do</h4>
             <ul className="mt-2.5 space-y-1.5">
               {info.do.map((x) => (
-                <li key={x} className="flex gap-2.5 text-[0.92rem] leading-snug text-navy-900/85">
+                <li key={x} className="flex gap-2.5 text-[1rem] leading-snug text-navy-900/85">
                   <span aria-hidden className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
                   {x}
                 </li>
@@ -72,7 +72,7 @@ function DetailCard({ d, i }: { d: Dest; i: number }) {
           </div>
           {info.note && (
             <div className="rounded-2xl bg-navy-900/[0.05] p-4 text-sm leading-snug text-navy-900/85 md:col-span-2">
-              <h4 className="mb-1 text-[11px] font-bold uppercase tracking-[0.2em] text-navy-900/60">Good to know</h4>
+              <h4 className="mb-1 text-[12.5px] font-bold uppercase tracking-[0.2em] text-navy-900/60">Good to know</h4>
               {info.note}
             </div>
           )}

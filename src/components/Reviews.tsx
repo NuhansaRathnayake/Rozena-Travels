@@ -117,7 +117,7 @@ export default function Reviews() {
               transition={{ delay: Math.min(i, 5) * 0.06, duration: 0.6, ease: "easeOut" }}
               className="mb-6 break-inside-avoid rounded-2xl border border-navy-900/[0.08] bg-white p-7 shadow-[0_18px_40px_-30px_rgba(6,23,51,0.35)]"
             >
-              {c.rating ? <Stars n={c.rating} /> : c.title && <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-ocean">{c.title}</p>}
+              {c.rating ? <Stars n={c.rating} /> : c.title && <p className="text-[0.78rem] font-bold uppercase tracking-[0.2em] text-ocean">{c.title}</p>}
               <blockquote className="mt-4 font-display text-[1.2rem] leading-relaxed text-navy-950">
                 &ldquo;{c.quote}&rdquo;
                 {c.extra && <span className="mt-3 block text-navy-900/60">&ldquo;{c.extra}&rdquo;</span>}

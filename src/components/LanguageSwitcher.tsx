@@ -126,7 +126,7 @@ export default function LanguageSwitcher() {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex h-12 items-center gap-2.5 rounded-full border border-white/25 bg-white/10 pl-3.5 pr-3.5 text-[0.95rem] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl transition hover:bg-white/20 sm:pl-4 sm:pr-4"
+        className="flex h-12 items-center gap-2.5 rounded-full border border-white/25 bg-white/10 pl-3.5 pr-3.5 text-[1.03rem] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl transition hover:bg-white/20 sm:pl-4 sm:pr-4"
       >
         <Flag code={cur.code} className="h-[1.1rem] w-[1.65rem]" />
         <span className="hidden md:inline">{cur.native}</span>
@@ -160,8 +160,8 @@ export default function LanguageSwitcher() {
                     <span className="flex items-center gap-3">
                       <Flag code={l.code} className="h-[1.05rem] w-[1.55rem]" />
                       <span>
-                        <span className="block text-[0.95rem] font-semibold leading-tight">{l.native}</span>
-                        {l.native !== l.name && <span className="block text-[0.7rem] leading-tight text-white/45">{l.name}</span>}
+                        <span className="block text-[1.03rem] font-semibold leading-tight">{l.native}</span>
+                        {l.native !== l.name && <span className="block text-[0.78rem] leading-tight text-white/45">{l.name}</span>}
                       </span>
                     </span>
                     {active && (

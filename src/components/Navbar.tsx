@@ -13,7 +13,7 @@ export function Logo({ dark = false, large = false }: { dark?: boolean; large?: 
       <img src="/logo-icon.png" alt="" width={44} height={43} className={`w-auto drop-shadow-lg ${large ? "h-12 sm:h-16" : "h-11"}`} />
       <span className="leading-none">
         <span className={`block font-extrabold tracking-tight ${large ? "text-2xl sm:text-[1.7rem]" : "text-xl"} ${dark ? "text-navy-900" : "text-white"}`}>ROZENA</span>
-        <span className={`mt-1 flex items-center gap-1.5 font-bold text-ocean-light ${large ? "text-[0.68rem] tracking-[0.4em] sm:text-[0.74rem]" : "text-[0.6rem] tracking-[0.38em]"}`}>
+        <span className={`mt-1 flex items-center gap-1.5 font-bold text-ocean-light ${large ? "text-[0.76rem] tracking-[0.4em] sm:text-[0.82rem]" : "text-[0.72rem] tracking-[0.38em]"}`}>
           <i className="h-0.5 w-3 rounded bg-sun" />
           TRAVELS
           <i className="h-0.5 w-3 rounded bg-sun" />

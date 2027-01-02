@@ -27,7 +27,7 @@ function Stamp({ tour }: { tour: Tour }) {
         </svg>
         <div className="leading-none">
           <span className="font-display text-2xl font-semibold text-white sm:text-3xl">{tour.days}</span>
-          <span className="mt-1 block text-[0.55rem] font-bold uppercase tracking-[0.24em] text-sun-light">Days</span>
+          <span className="mt-1 block text-[0.74rem] font-bold uppercase tracking-[0.2em] text-sun-light">Days</span>
         </div>
       </div>
       <span className="my-2.5 w-px bg-gradient-to-b from-transparent via-white/35 to-transparent" />
@@ -37,7 +37,7 @@ function Stamp({ tour }: { tour: Tour }) {
         </svg>
         <div className="leading-none">
           <span className="font-display text-2xl font-semibold text-white sm:text-3xl">{nights}</span>
-          <span className="mt-1 block text-[0.55rem] font-bold uppercase tracking-[0.24em] text-white/60">Nights</span>
+          <span className="mt-1 block text-[0.74rem] font-bold uppercase tracking-[0.2em] text-white/60">Nights</span>
         </div>
       </div>
     </div>
@@ -101,11 +101,11 @@ function Card({
         </div>
 
         <div>
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-sun">{tour.subtitle}</p>
+          <p className="text-[0.76rem] font-bold uppercase tracking-[0.28em] text-sun">{tour.subtitle}</p>
           <h3 className="mt-3 font-display text-3xl font-semibold leading-[1.05] text-white sm:text-[2.6rem]">{tour.name}</h3>
           <div className="mt-5 flex flex-wrap gap-2">
             {tour.highlights.map((h) => (
-              <span key={h} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[0.7rem] font-semibold text-white/90 backdrop-blur-md">
+              <span key={h} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[0.78rem] font-semibold text-white/90 backdrop-blur-md">
                 {h}
               </span>
             ))}

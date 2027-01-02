@@ -44,12 +44,12 @@ function DetailCard({ a, n, i }: { a: Activity; n: number; i: number }) {
             <Icon className="absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 text-white/90 transition-transform duration-700 group-hover:scale-110" />
           </>
         )}
-        <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-navy-900 backdrop-blur-md">No. {pad(n)}</span>
+        <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-[12.5px] font-bold uppercase tracking-[0.2em] text-navy-900 backdrop-blur-md">No. {pad(n)}</span>
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-center p-6 md:p-8 lg:p-10">
         <h3 className="font-display text-2xl font-semibold leading-tight text-navy-900 md:text-3xl">{a.title}</h3>
-        <p className="mt-3 flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-ocean">
+        <p className="mt-3 flex items-center gap-2 text-[0.8rem] font-bold uppercase tracking-[0.16em] text-ocean">
           <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
             <circle cx="12" cy="9.5" r="2.5" />

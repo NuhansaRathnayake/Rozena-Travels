@@ -198,7 +198,7 @@ export default function Activities() {
                 <Icon className="h-7 w-7 md:h-9 md:w-9" />
               </span>
               <div className="min-w-0">
-                <p className="text-[0.68rem] font-bold uppercase tracking-[0.32em] text-sun [text-shadow:0_1px_8px_rgba(0,0,0,0.75)]">Activity {pad(active + 1)}</p>
+                <p className="text-[0.76rem] font-bold uppercase tracking-[0.32em] text-sun [text-shadow:0_1px_8px_rgba(0,0,0,0.75)]">Activity {pad(active + 1)}</p>
                 <h3 className="mt-1.5 font-display text-2xl font-semibold leading-tight text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.5)] md:text-4xl">{a.title}</h3>
               </div>
             </div>
@@ -243,7 +243,7 @@ export default function Activities() {
                   ) : (
                     <TIcon className="mx-auto h-9 w-9 text-white/90" />
                   )}
-                  <span className="absolute bottom-1 left-1.5 text-[0.6rem] font-bold tracking-[0.18em] text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">{pad(i + 1)}</span>
+                  <span className="absolute bottom-1 left-1.5 text-[0.72rem] font-bold tracking-[0.18em] text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">{pad(i + 1)}</span>
                 </button>
               );
             })}

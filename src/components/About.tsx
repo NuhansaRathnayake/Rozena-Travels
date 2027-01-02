@@ -39,7 +39,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.6, duration: 0.7 }}
-          className="absolute bottom-28 left-6 z-10 hidden rounded-full border border-white/70 bg-white/85 px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.25em] text-navy-900 shadow-lg backdrop-blur-md md:left-12 lg:block"
+          className="absolute bottom-28 left-6 z-10 hidden rounded-full border border-white/70 bg-white/85 px-4 py-2 text-[0.78rem] font-bold uppercase tracking-[0.25em] text-navy-900 shadow-lg backdrop-blur-md md:left-12 lg:block"
         >
           Temple of the Tooth · Kandy
         </motion.span>

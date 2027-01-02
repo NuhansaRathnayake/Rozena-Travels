@@ -314,8 +314,8 @@ export function CategoryTiles({
             <span className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors duration-300 ${on ? "bg-white/10 text-sun" : "bg-navy-900/[0.07] text-ocean group-hover:bg-navy-950/10 group-hover:text-navy-950"}`}>
               <CatIcon id={c.id} className="h-5 w-5" />
             </span>
-            <span className="relative text-[15px] font-semibold leading-tight">{c.title}</span>
-            <span className={`relative text-[11px] font-bold uppercase tracking-[0.14em] ${on ? "text-white/65" : "text-navy-900/50 group-hover:text-navy-950/70"}`}>
+            <span className="relative text-[16px] font-semibold leading-tight">{c.title}</span>
+            <span className={`relative text-[12.5px] font-bold uppercase tracking-[0.14em] ${on ? "text-white/65" : "text-navy-900/50 group-hover:text-navy-950/70"}`}>
               {n} {n === 1 ? "place" : "places"}
             </span>
           </button>

@@ -123,7 +123,7 @@ const Plane = ({ className = "" }: { className?: string }) => (
 
 const field =
   "w-full rounded-2xl border border-navy-900/15 bg-white px-5 py-3.5 text-navy-950 placeholder:text-navy-900/35 outline-none transition focus:border-sun focus:ring-4 focus:ring-sun/20";
-const label = "mb-2 block text-[0.7rem] font-bold uppercase tracking-[0.2em] text-navy-900/60";
+const label = "mb-2 block text-[0.78rem] font-bold uppercase tracking-[0.2em] text-navy-900/60";
 const chip = (on: boolean) =>
   `rounded-full border px-4 py-2 text-sm font-semibold transition ${
     on ? "border-sun bg-sun text-navy-950 shadow-md shadow-sun/30" : "border-navy-900/15 bg-white text-navy-900/80 hover:border-navy-900/40"
@@ -321,14 +321,14 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                 <span className="font-display text-lg font-semibold tracking-wide">
                   ROZENA <span className="text-sun">TRAVELS</span>
                 </span>
-                <span className="rounded-full border border-white/25 px-3 py-1 text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/80">Boarding pass</span>
+                <span className="rounded-full border border-white/25 px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.25em] text-white/80">Boarding pass</span>
               </div>
 
               {/* route */}
               <div className="mt-6 flex items-end justify-between lg:mt-10">
                 <div>
                   <p className="font-display text-4xl font-semibold leading-none lg:text-5xl">CMB</p>
-                  <p className="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/55">Bandaranaike</p>
+                  <p className="mt-1 text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-white/55">Bandaranaike</p>
                 </div>
                 <div className="relative mx-3 mb-3 h-6 flex-1 lg:mx-5">
                   <div className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-white/30" />
@@ -338,7 +338,7 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                 </div>
                 <div className="text-right">
                   <p className="font-display text-4xl font-semibold leading-none lg:text-5xl">LKA</p>
-                  <p className="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/55">Sri Lanka</p>
+                  <p className="mt-1 text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-white/55">Sri Lanka</p>
                 </div>
               </div>
 
@@ -351,19 +351,19 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                   ["Departure", to ? fmtDay(to) : "—", false],
                 ].map(([k, v, wide]) => (
                   <div key={k as string} className={`${wide ? "col-span-2" : ""} ${k === "Arrival" || k === "Departure" ? "max-lg:hidden" : ""}`}>
-                    <dt className="text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/45">{k}</dt>
+                    <dt className="text-[0.72rem] font-bold uppercase tracking-[0.25em] text-white/45">{k}</dt>
                     <dd className="mt-0.5 truncate font-display text-lg font-semibold text-white">{v}</dd>
                   </div>
                 ))}
                 {nights > 0 && (
                   <div className="max-lg:hidden">
-                    <dt className="text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/45">Nights</dt>
+                    <dt className="text-[0.72rem] font-bold uppercase tracking-[0.25em] text-white/45">Nights</dt>
                     <dd className="mt-0.5 font-display text-lg font-semibold text-sun">{nights}</dd>
                   </div>
                 )}
                 {planLabel && (
                   <div className="col-span-2 max-lg:hidden">
-                    <dt className="text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/45">{mode === "package" ? "Package" : "Plan"}</dt>
+                    <dt className="text-[0.72rem] font-bold uppercase tracking-[0.25em] text-white/45">{mode === "package" ? "Package" : "Plan"}</dt>
                     <dd className="mt-0.5 truncate text-sm font-semibold text-white/90">{planLabel}</dd>
                   </div>
                 )}
@@ -387,7 +387,7 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                     <span key={i} style={{ width: w * 1.4 }} className="h-full rounded-[1px] bg-white/75 transition-all duration-500" />
                   ))}
                 </div>
-                <p className="mt-2 text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-white/40">Kandy · Sri Lanka</p>
+                <p className="mt-2 text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-white/40">Kandy · Sri Lanka</p>
               </div>
             </div>
           </aside>
@@ -418,7 +418,7 @@ function PlanDialog({ onClose }: { onClose: () => void }) {
                         type="button"
                         disabled={i > step}
                         onClick={() => go(i)}
-                        className={`text-left text-[0.65rem] font-bold uppercase tracking-[0.2em] transition ${i === step ? "text-sun" : i < step ? "text-navy-900/70 hover:text-navy-950" : "text-navy-900/30"}`}
+                        className={`text-left text-[0.74rem] font-bold uppercase tracking-[0.2em] transition ${i === step ? "text-sun" : i < step ? "text-navy-900/70 hover:text-navy-950" : "text-navy-900/30"}`}
                       >
                         {String(i + 1).padStart(2, "0")} {s}
                       </button>
