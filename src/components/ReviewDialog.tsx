@@ -44,6 +44,12 @@ export default function ReviewDialog({ onClose, onPosted }: { onClose: () => voi
   const opened = useRef(Date.now());
   const first = useRef<HTMLInputElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  // the page around this dialog re-renders every few seconds (live reviews), which hands us a new onClose each time:
+  // keep it in a ref so the set-up below runs once and never moves the cursor while someone is typing
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  });
 
   const loadMe = async () => {
     try {
@@ -79,9 +85,8 @@ export default function ReviewDialog({ onClose, onPosted }: { onClose: () => voi
     const html = document.documentElement;
     const was = html.style.overflow;
     html.style.overflow = "hidden";
-    first.current?.focus();
     const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") closeRef.current();
       if (e.key === "Tab" && panel.current) {
         const f = [...panel.current.querySelectorAll<HTMLElement>("button, input, textarea")].filter((x) => !x.hasAttribute("disabled") && x.tabIndex >= 0);
         if (!f.length) return;
@@ -102,7 +107,13 @@ export default function ReviewDialog({ onClose, onPosted }: { onClose: () => voi
       html.style.overflow = was;
       back?.focus?.();
     };
-  }, [onClose]);
+  }, []);
+
+  // put the cursor in the first field once, when the form first appears (not on later re-renders)
+  const ready = me !== null;
+  useEffect(() => {
+    if (ready) first.current?.focus();
+  }, [ready]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -136,7 +147,7 @@ export default function ReviewDialog({ onClose, onPosted }: { onClose: () => voi
   const label = "block text-sm font-semibold text-navy-900";
 
   return createPortal(
-    <div className="fixed inset-0 z-[120] grid place-items-center overflow-y-auto bg-navy-950/60 p-4 backdrop-blur-sm" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-[120] grid place-items-center overflow-y-auto bg-navy-950/60 p-4 backdrop-blur-sm" onMouseDown={(e) => e.target === e.currentTarget && closeRef.current()}>
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="rv-title" data-lenis-prevent className="relative my-auto w-full max-w-lg rounded-[1.75rem] bg-white p-7 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] md:p-9">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full text-navy-900/60 transition hover:bg-navy-900/5 hover:text-navy-950">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
